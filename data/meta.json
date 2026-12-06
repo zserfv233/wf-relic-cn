@@ -26,30 +26,30 @@
   },
   "pvpSources": 45,
   "prices": {
-    "updatedAt": "2026-12-05T08:12:17.800Z",
-    "pricedCount": 2421,
+    "updatedAt": "2026-12-06T20:53:38.496Z",
+    "pricedCount": 2444,
     "totalCount": 2495,
-    "coverage": "97.0%",
+    "coverage": "98.0%",
     "categories": {
       "relics": {
-        "pricedCount": 589,
+        "pricedCount": 588,
         "totalCount": 603,
-        "coverage": "97.7%"
+        "coverage": "97.5%"
       },
       "rivens": {
-        "pricedCount": 8,
+        "pricedCount": 7,
         "totalCount": 8,
-        "coverage": "100.0%"
+        "coverage": "87.5%"
       },
       "arcanes": {
-        "pricedCount": 303,
+        "pricedCount": 322,
         "totalCount": 340,
-        "coverage": "89.1%"
+        "coverage": "94.7%"
       },
       "mods": {
-        "pricedCount": 1521,
+        "pricedCount": 1527,
         "totalCount": 1544,
-        "coverage": "98.5%"
+        "coverage": "98.9%"
       }
     }
   },
