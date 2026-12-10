@@ -54,13 +54,30 @@
     ]
   },
   {
+    "name": "10000X Chips",
+    "samplePlaces": [
+      "Fornax - Spy [Rot C]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot C]"
+    ]
+  },
+  {
+    "name": "1000X Chips",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Mayhem [Rot A]",
+      "Fornax - Survival [Rot A]",
+      "Fornax - Racket [Rot A]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot A]"
+    ]
+  },
+  {
     "name": "1000X Nano Spores",
     "samplePlaces": [
-      "Eris - Candiru (Caches) (Caches) [Rot A]",
-      "Eris - Lepis (Caches) (Caches) [Rot A]",
-      "Eris - Psoro (Caches) (Caches) [Rot A]",
-      "Eris - Viver (Caches) (Caches) [Rot A]",
-      "Eris - Naeglar (Caches) (Caches) [Rot A]"
+      "Eris Mortem - Candiru (Caches) (Caches) [Rot A]",
+      "Eris Mortem - Lepis (Caches) (Caches) [Rot A]",
+      "Eris Mortem - Psoro (Caches) (Caches) [Rot A]",
+      "Eris Mortem - Viver (Caches) (Caches) [Rot A]",
+      "Eris Mortem - Naeglar (Caches) (Caches) [Rot A]"
     ]
   },
   {
@@ -391,10 +408,11 @@
   {
     "name": "1500 Endo",
     "samplePlaces": [
-      "Level  60 - 65 Zariman Bounty [Rot C] (Final stage)",
-      "Level  65 - 70 Entrati Lab Bounty [Rot C] (Final stage)",
-      "Level  65 - 70 WF1999 Bounty [Rot C] (Final stage)",
-      "Arbitrations [Rot C]"
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Mayhem [Rot A]",
+      "Fornax - Survival [Rot A]",
+      "Fornax - Racket [Rot A]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot A]"
     ]
   },
   {
@@ -697,6 +715,16 @@
     ]
   },
   {
+    "name": "2000X Chips",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot B]",
+      "Fornax - Mayhem [Rot B]",
+      "Fornax - Survival [Rot B]",
+      "Fornax - Racket [Rot B]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot B]"
+    ]
+  },
+  {
     "name": "200X Carbides",
     "samplePlaces": [
       "Earth - Sover Strait (Extra) (Skirmish)",
@@ -897,7 +925,8 @@
       "Dark Refractory, Deimos - Recall: Hunhullus (The Perita Rebellion) [Rot A]",
       "Dark Refractory, Deimos - Recall: Dactolyst (The Perita Rebellion) [Rot A]",
       "Dark Refractory, Deimos - Recall: Vanguard (The Perita Rebellion) [Rot A]",
-      "Dark Refractory, Deimos - The Guilty (The Perita Rebellion) [Rot A]"
+      "Dark Refractory, Deimos - The Guilty (The Perita Rebellion) [Rot A]",
+      "Fornax - Void Cascade [Rot B]"
     ]
   },
   {
@@ -963,6 +992,16 @@
     "name": "2700 Endo",
     "samplePlaces": [
       "Level  85 - 90 WF1999 Bounty [Rot C] (Final stage)"
+    ]
+  },
+  {
+    "name": "2X 10,000 Bits Cache",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Mayhem [Rot A]",
+      "Fornax - Survival [Rot A]",
+      "Fornax - Racket [Rot A]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot A]"
     ]
   },
   {
@@ -1257,9 +1296,9 @@
     "samplePlaces": [
       "Venus - Vesper Relay (Extra) (Follie's Hunt) [Rot A]",
       "Uranus - Brutus (Ascension)",
-      "Level  70 - 75 Zariman Bounty [Rot C] (Final stage)",
-      "Level  90 - 95 Zariman Bounty [Rot C] (Final stage)",
-      "Level  110 - 115 Zariman Bounty [Rot C] (Final stage)"
+      "Fornax - Assassination",
+      "Fornax - Spy [Rot A]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot A]"
     ]
   },
   {
@@ -1380,9 +1419,11 @@
   {
     "name": "3500 Endo",
     "samplePlaces": [
-      "Nokko: Critter Liberation Rewards (Steel Path) [Rot B]",
-      "Nokko: Corporate Restructuring (Steel Path) [Rot B]",
-      "Nokko: Weed The Gardens Rewards (Steel Path) [Rot B]"
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Mayhem [Rot C]",
+      "Fornax - Survival [Rot C]",
+      "Fornax - Racket [Rot C]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot C]"
     ]
   },
   {
@@ -1400,11 +1441,11 @@
   {
     "name": "350X Plastids",
     "samplePlaces": [
-      "Eris - Candiru (Caches) (Caches) [Rot B]",
-      "Eris - Lepis (Caches) (Caches) [Rot B]",
-      "Eris - Psoro (Caches) (Caches) [Rot B]",
-      "Eris - Viver (Caches) (Caches) [Rot B]",
-      "Eris - Naeglar (Caches) (Caches) [Rot B]"
+      "Eris Mortem - Candiru (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Lepis (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Psoro (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Viver (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Naeglar (Caches) (Caches) [Rot B]"
     ]
   },
   {
@@ -1503,11 +1544,11 @@
   {
     "name": "3X Mutagen Sample",
     "samplePlaces": [
-      "Eris - Candiru (Caches) (Caches) [Rot B]",
-      "Eris - Lepis (Caches) (Caches) [Rot B]",
-      "Eris - Psoro (Caches) (Caches) [Rot B]",
-      "Eris - Viver (Caches) (Caches) [Rot B]",
-      "Eris - Naeglar (Caches) (Caches) [Rot B]"
+      "Eris Mortem - Candiru (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Lepis (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Psoro (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Viver (Caches) (Caches) [Rot B]",
+      "Eris Mortem - Naeglar (Caches) (Caches) [Rot B]"
     ]
   },
   {
@@ -1648,6 +1689,16 @@
     ]
   },
   {
+    "name": "4000X Chips",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Mayhem [Rot C]",
+      "Fornax - Survival [Rot C]",
+      "Fornax - Racket [Rot C]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot C]"
+    ]
+  },
+  {
     "name": "400X Alloy Plate",
     "samplePlaces": [
       "Saturn - Cephalon Capture (Conclave) [Rot B]",
@@ -1702,6 +1753,16 @@
       "Saturn - Mordo Cluster (Caches) (Caches)",
       "Saturn - Kasio's Rest (Skirmish)",
       "Saturn - Kasio's Rest (Caches) (Caches)"
+    ]
+  },
+  {
+    "name": "4X 10,000 Bits Cache",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot B]",
+      "Fornax - Mayhem [Rot B]",
+      "Fornax - Survival [Rot B]",
+      "Fornax - Racket [Rot B]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot B]"
     ]
   },
   {
@@ -1790,6 +1851,15 @@
     ]
   },
   {
+    "name": "5000X Chips",
+    "samplePlaces": [
+      "Fornax - Assassination",
+      "Fornax - Spy [Rot A]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot A]",
+      "Fornax - Elder Rustgarden To Lastbloom Lounge (Racket)"
+    ]
+  },
+  {
     "name": "500X Kuva",
     "samplePlaces": [
       "Recall: Ten-Zero Week 1",
@@ -1852,9 +1922,26 @@
     ]
   },
   {
+    "name": "5X 10,000 Bits Cache",
+    "samplePlaces": [
+      "Fornax - Assassination",
+      "Fornax - Spy [Rot A]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot A]",
+      "Fornax - Elder Rustgarden To Lastbloom Lounge (Racket)"
+    ]
+  },
+  {
     "name": "5X 10,000 Credits Cache",
     "samplePlaces": [
       "Neptune - Laomedeia (Disruption) [Rot C]"
+    ]
+  },
+  {
+    "name": "5X 5,000 Bits Cache",
+    "samplePlaces": [
+      "Perita - Ooid (Survival) [Rot A]",
+      "Perita - Coral (Defense) [Rot A]",
+      "Perita - Basalt (Convoy) [Rot A]"
     ]
   },
   {
@@ -2114,6 +2201,16 @@
     ]
   },
   {
+    "name": "6X 10,000 Bits Cache",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Mayhem [Rot C]",
+      "Fornax - Survival [Rot C]",
+      "Fornax - Racket [Rot C]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot C]"
+    ]
+  },
+  {
     "name": "6X Corrupted Holokey",
     "samplePlaces": [
       "Void Storm (Pluto)"
@@ -2354,6 +2451,14 @@
     ]
   },
   {
+    "name": "Apexis Gouger",
+    "samplePlaces": [
+      "Perita - Ooid (Survival) [Rot B]",
+      "Perita - Coral (Defense) [Rot B]",
+      "Perita - Basalt (Convoy) [Rot B]"
+    ]
+  },
+  {
     "name": "Arbucep Barrel Blueprint",
     "samplePlaces": [
       "Nokko: Corporate Restructuring Rewards [Rot B]",
@@ -2454,16 +2559,17 @@
     ]
   },
   {
-    "name": "Axi A21 Relic (Radiant)",
+    "name": "Axi A24 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot C]",
       "Void Storm (Veil Proxima)"
     ]
   },
   {
-    "name": "Axi A22 Relic (Radiant)",
+    "name": "Axi A25 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot C]",
+      "Level 50 - 60 PROFIT-TAKER - PHASE 4 [Rot C] (Final Stage)",
       "Void Storm (Veil Proxima)"
     ]
   },
@@ -2482,24 +2588,23 @@
     ]
   },
   {
-    "name": "Axi D6 Relic (Radiant)",
+    "name": "Axi C14 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot C]",
       "Void Storm (Veil Proxima)"
     ]
   },
   {
-    "name": "Axi P10 Relic (Radiant)",
+    "name": "Axi K13 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot C]",
       "Void Storm (Veil Proxima)"
     ]
   },
   {
-    "name": "Axi S21 Relic (Radiant)",
+    "name": "Axi K14 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot C]",
-      "Level 50 - 60 PROFIT-TAKER - PHASE 4 [Rot C] (Final Stage)",
       "Void Storm (Veil Proxima)"
     ]
   },
@@ -2553,6 +2658,16 @@
     "name": "Big Bytes Pizza",
     "samplePlaces": [
       "Level  105 - 110 WF1999 Bounty [Rot C] (Final stage)"
+    ]
+  },
+  {
+    "name": "Blattodea Skitter",
+    "samplePlaces": [
+      "Perita - Olivine (Exterminate)",
+      "Perita - Ooid (Survival) [Rot A]",
+      "Perita - Ooid (Survival) [Rot B]",
+      "Perita - Garnet (Assassination)",
+      "Perita - Silica (Mobile Defense)"
     ]
   },
   {
@@ -2695,6 +2810,16 @@
     ]
   },
   {
+    "name": "Coleoptera Lashalus",
+    "samplePlaces": [
+      "Perita - Olivine (Exterminate)",
+      "Perita - Ooid (Survival) [Rot A]",
+      "Perita - Silica (Mobile Defense)",
+      "Perita - Coral (Defense) [Rot A]",
+      "Perita - Basalt (Convoy) [Rot A]"
+    ]
+  },
+  {
     "name": "Connla Sprout",
     "samplePlaces": [
       "Duviri Full Experience",
@@ -2709,6 +2834,16 @@
       "Saturn - Team Annihilation (Conclave) [Rot B]",
       "Saturn - Team Annihilation (Extra) (Conclave) [Rot B]",
       "Saturn - Annihilation (Conclave) [Rot B]"
+    ]
+  },
+  {
+    "name": "Coprophage Feaster",
+    "samplePlaces": [
+      "Perita - Olivine (Exterminate)",
+      "Perita - Ooid (Survival) [Rot A]",
+      "Perita - Silica (Mobile Defense)",
+      "Perita - Coral (Defense) [Rot A]",
+      "Perita - Basalt (Convoy) [Rot A]"
     ]
   },
   {
@@ -2765,6 +2900,35 @@
     "name": "Cyte-09 Systems Blueprint",
     "samplePlaces": [
       "Level  75 - 80 WF1999 Bounty [Rot C] (Final stage)"
+    ]
+  },
+  {
+    "name": "Dabormu Blade Blueprint",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot B]",
+      "Fornax - Survival [Rot A]",
+      "Fornax - Survival [Rot C]",
+      "Fornax - Spy [Rot B]",
+      "Fornax - Spy [Rot C]"
+    ]
+  },
+  {
+    "name": "Dabormu Blueprint",
+    "samplePlaces": [
+      "Fornax - Spy [Rot C]",
+      "Fornax - Racket [Rot C]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot C]",
+      "Fornax - Manifold 90-Bf To Lastbloom Lounge (Mayhem) [Rot C]"
+    ]
+  },
+  {
+    "name": "Dabormu Handle Blueprint",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Survival [Rot B]",
+      "Fornax - Spy [Rot B]",
+      "Fornax - Spy [Rot C]"
     ]
   },
   {
@@ -3531,7 +3695,7 @@
       "Neptune - Nereid (Spy) [Rot C]",
       "Pluto - Oceanum (Spy) [Rot C]",
       "Pluto - Peregrine Axis (Skirmish) [Rot C]",
-      "Eris - Cyath (Spy) [Rot C]"
+      "Eris Mortem - Cyath (Spy) [Rot C]"
     ]
   },
   {
@@ -3862,16 +4026,15 @@
     ]
   },
   {
-    "name": "Lith A13 Relic (Radiant)",
+    "name": "Lith A14 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot A]",
-      "Level 40 - 60 PROFIT-TAKER - PHASE 1 [Rot C] (Final Stage)",
       "Void Storm (Earth)",
       "Void Storm (Venus)"
     ]
   },
   {
-    "name": "Lith C15 Relic (Radiant)",
+    "name": "Lith G15 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot A]",
       "Level 40 - 60 PROFIT-TAKER - PHASE 2 [Rot C] (Final Stage)",
@@ -3880,18 +4043,18 @@
     ]
   },
   {
-    "name": "Lith G14 Relic (Radiant)",
+    "name": "Lith P10 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot A]",
+      "Level 40 - 60 PROFIT-TAKER - PHASE 1 [Rot C] (Final Stage)",
       "Void Storm (Earth)",
       "Void Storm (Venus)"
     ]
   },
   {
-    "name": "Lith L8 Relic (Radiant)",
+    "name": "Lith R6 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot A]",
-      "Level 40 - 60 PROFIT-TAKER - PHASE 1 [Rot C] (Final Stage)",
       "Void Storm (Earth)",
       "Void Storm (Venus)"
     ]
@@ -3913,9 +4076,10 @@
     ]
   },
   {
-    "name": "Lith V11 Relic (Radiant)",
+    "name": "Lith V12 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot A]",
+      "Level 40 - 60 PROFIT-TAKER - PHASE 1 [Rot C] (Final Stage)",
       "Void Storm (Earth)",
       "Void Storm (Venus)"
     ]
@@ -3970,6 +4134,16 @@
     ]
   },
   {
+    "name": "Mantodea Imperatrix",
+    "samplePlaces": [
+      "Perita - Olivine (Exterminate)",
+      "Perita - Ooid (Survival) [Rot A]",
+      "Perita - Ooid (Survival) [Rot B]",
+      "Perita - Garnet (Assassination)",
+      "Perita - Silica (Mobile Defense)"
+    ]
+  },
+  {
     "name": "Mark",
     "samplePlaces": [
       "Venus - Vesper Relay (Follie's Hunt) [Rot A]"
@@ -3998,23 +4172,7 @@
     ]
   },
   {
-    "name": "Meso C11 Relic (Radiant)",
-    "samplePlaces": [
-      "Void Storm (Saturn)",
-      "Void Storm (Neptune)"
-    ]
-  },
-  {
-    "name": "Meso D8 Relic (Radiant)",
-    "samplePlaces": [
-      "Sanctuary - Elite Sanctuary Onslaught [Rot B]",
-      "Level 40 - 60 PROFIT-TAKER - PHASE 3 [Rot C] (Subsequent Completions)",
-      "Void Storm (Saturn)",
-      "Void Storm (Neptune)"
-    ]
-  },
-  {
-    "name": "Meso D9 Relic (Radiant)",
+    "name": "Meso D10 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot B]",
       "Void Storm (Saturn)",
@@ -4030,6 +4188,14 @@
     ]
   },
   {
+    "name": "Meso S16 Relic (Radiant)",
+    "samplePlaces": [
+      "Sanctuary - Elite Sanctuary Onslaught [Rot A]",
+      "Void Storm (Saturn)",
+      "Void Storm (Neptune)"
+    ]
+  },
+  {
     "name": "Meso V13 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot B]",
@@ -4038,9 +4204,17 @@
     ]
   },
   {
-    "name": "Meso V17 Relic (Radiant)",
+    "name": "Meso V18 Relic (Radiant)",
     "samplePlaces": [
-      "Sanctuary - Elite Sanctuary Onslaught [Rot A]",
+      "Sanctuary - Elite Sanctuary Onslaught [Rot B]",
+      "Level 40 - 60 PROFIT-TAKER - PHASE 3 [Rot C] (Subsequent Completions)",
+      "Void Storm (Saturn)",
+      "Void Storm (Neptune)"
+    ]
+  },
+  {
+    "name": "Meso V20 Relic (Radiant)",
+    "samplePlaces": [
       "Void Storm (Saturn)",
       "Void Storm (Neptune)"
     ]
@@ -4184,10 +4358,9 @@
     ]
   },
   {
-    "name": "Neo A16 Relic (Radiant)",
+    "name": "Neo A17 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot B]",
-      "Level 50 - 60 PROFIT-TAKER - PHASE 4 [Rot C] (Final Stage)",
       "Void Storm (Pluto)"
     ]
   },
@@ -4199,9 +4372,10 @@
     ]
   },
   {
-    "name": "Neo C11 Relic (Radiant)",
+    "name": "Neo C12 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot B]",
+      "Level 50 - 60 PROFIT-TAKER - PHASE 4 [Rot C] (Final Stage)",
       "Void Storm (Pluto)"
     ]
   },
@@ -4221,7 +4395,7 @@
     ]
   },
   {
-    "name": "Neo V13 Relic (Radiant)",
+    "name": "Neo R6 Relic (Radiant)",
     "samplePlaces": [
       "Sanctuary - Elite Sanctuary Onslaught [Rot C]",
       "Void Storm (Pluto)"
@@ -4272,25 +4446,25 @@
   {
     "name": "Nidus Chassis Blueprint",
     "samplePlaces": [
-      "Eris - Oestrus (Infested Salvage) [Rot A]",
-      "Eris - Oestrus (Infested Salvage) [Rot B]",
-      "Eris - Oestrus (Infested Salvage) [Rot C]"
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot A]",
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot B]",
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot C]"
     ]
   },
   {
     "name": "Nidus Neuroptics Blueprint",
     "samplePlaces": [
-      "Eris - Oestrus (Infested Salvage) [Rot A]",
-      "Eris - Oestrus (Infested Salvage) [Rot B]",
-      "Eris - Oestrus (Infested Salvage) [Rot C]"
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot A]",
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot B]",
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot C]"
     ]
   },
   {
     "name": "Nidus Systems Blueprint",
     "samplePlaces": [
-      "Eris - Oestrus (Infested Salvage) [Rot A]",
-      "Eris - Oestrus (Infested Salvage) [Rot B]",
-      "Eris - Oestrus (Infested Salvage) [Rot C]"
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot A]",
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot B]",
+      "Eris Mortem - Oestrus (Infested Salvage) [Rot C]"
     ]
   },
   {
@@ -4646,6 +4820,34 @@
     "name": "Quittance",
     "samplePlaces": [
       "Venus - Vesper Relay (Follie's Hunt) [Rot A]"
+    ]
+  },
+  {
+    "name": "Rain & Shine Blueprint",
+    "samplePlaces": [
+      "Fornax - Mayhem [Rot C]",
+      "Fornax - Survival [Rot C]",
+      "Fornax - Lastbloom Lounge To Manifold 90-Bf (Assassination) [Rot C]"
+    ]
+  },
+  {
+    "name": "Rain & Shine Left Gauntlet Blueprint",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot B]",
+      "Fornax - Mayhem [Rot A]",
+      "Fornax - Mayhem [Rot B]",
+      "Fornax - Mayhem [Rot C]",
+      "Fornax - Survival [Rot A]"
+    ]
+  },
+  {
+    "name": "Rain & Shine Right Gauntlet Blueprint",
+    "samplePlaces": [
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Mayhem [Rot A]",
+      "Fornax - Mayhem [Rot B]",
+      "Fornax - Mayhem [Rot C]"
     ]
   },
   {
@@ -5403,6 +5605,16 @@
     ]
   },
   {
+    "name": "Vespidae Lashalus",
+    "samplePlaces": [
+      "Perita - Ooid (Survival) [Rot B]",
+      "Perita - Ooid (Survival) [Rot C]",
+      "Perita - Coral (Defense) [Rot B]",
+      "Perita - Coral (Defense) [Rot C]",
+      "Perita - Basalt (Convoy) [Rot B]"
+    ]
+  },
+  {
     "name": "Vidar Engines Mk I",
     "samplePlaces": [
       "Venus - Bifrost Echo (Skirmish)",
@@ -5584,6 +5796,45 @@
     "name": "Voidplume Vane",
     "samplePlaces": [
       "Level  60 - 65 Zariman Bounty [Rot C] (Final stage)"
+    ]
+  },
+  {
+    "name": "Vondar Barrel Blueprint",
+    "samplePlaces": [
+      "Fornax - Assassination",
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Void Cascade [Rot B]",
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Survival [Rot C]"
+    ]
+  },
+  {
+    "name": "Vondar Blueprint",
+    "samplePlaces": [
+      "Fornax - Assassination",
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Manifold 90-Bf To Elder Rustgarden (Survival) [Rot C]",
+      "Fornax - Elder Rustgarden To Lastbloom Lounge (Racket)"
+    ]
+  },
+  {
+    "name": "Vondar Receiver Blueprint",
+    "samplePlaces": [
+      "Fornax - Assassination",
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Void Cascade [Rot B]",
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Survival [Rot B]"
+    ]
+  },
+  {
+    "name": "Vondar Stock Blueprint",
+    "samplePlaces": [
+      "Fornax - Assassination",
+      "Fornax - Void Cascade [Rot A]",
+      "Fornax - Void Cascade [Rot B]",
+      "Fornax - Void Cascade [Rot C]",
+      "Fornax - Survival [Rot A]"
     ]
   },
   {

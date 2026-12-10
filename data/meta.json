@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "phase": 4,
-  "builtAt": "2026-12-09T15:30:00.109Z",
+  "builtAt": "2026-12-10T17:18:09.731Z",
   "sources": {
     "deDropData": "https://drops.warframestat.us/data/all.json",
     "deDropTableOfficial": "https://www.warframe.com/droptables",
@@ -10,31 +10,31 @@
     "wfmApi": "https://api.warframe.market/v2"
   },
   "stats": {
-    "totalRelics": 800,
-    "obtainableRelics": 40,
-    "vaultedRelics": 760,
+    "totalRelics": 839,
+    "obtainableRelics": 62,
+    "vaultedRelics": 777,
     "unlistedRelics": 4,
-    "conflictRelics": 1,
-    "totalRewardItems": 607,
-    "totalArcanes": 170,
+    "conflictRelics": 57,
+    "totalRewardItems": 620,
+    "totalArcanes": 183,
     "totalRivens": 8,
-    "totalMods": 772,
-    "totalSources": 2399,
+    "totalMods": 799,
+    "totalSources": 2458,
     "bountySources": 299,
     "pvpSources": 45,
-    "unmatchedCount": 754
+    "unmatchedCount": 780
   },
   "pvpSources": 45,
   "prices": {
     "updatedAt": "2026-12-10T03:30:44.810Z",
     "pricedCount": 2401,
-    "totalCount": 2495,
-    "coverage": "96.2%",
+    "totalCount": 2586,
+    "coverage": "92.8%",
     "categories": {
       "relics": {
         "pricedCount": 588,
-        "totalCount": 603,
-        "coverage": "97.5%"
+        "totalCount": 614,
+        "coverage": "95.8%"
       },
       "rivens": {
         "pricedCount": 8,
@@ -43,13 +43,13 @@
       },
       "arcanes": {
         "pricedCount": 327,
-        "totalCount": 340,
-        "coverage": "96.2%"
+        "totalCount": 366,
+        "coverage": "89.3%"
       },
       "mods": {
         "pricedCount": 1478,
-        "totalCount": 1544,
-        "coverage": "95.7%"
+        "totalCount": 1598,
+        "coverage": "92.5%"
       }
     }
   },
@@ -58,8 +58,8 @@
     "stats": {
       "relics": {
         "name": "遗物 (Relics)",
-        "totalCount": 800,
-        "translatedCount": 800,
+        "totalCount": 839,
+        "translatedCount": 839,
         "asIsCount": 0,
         "fallbackCount": 0,
         "coverage": "100.0%",
@@ -67,17 +67,17 @@
       },
       "items": {
         "name": "物品 (Items)",
-        "totalCount": 607,
-        "translatedCount": 598,
+        "totalCount": 620,
+        "translatedCount": 609,
         "asIsCount": 0,
-        "fallbackCount": 9,
-        "coverage": "98.5%",
-        "effectiveCoverage": "98.5%"
+        "fallbackCount": 11,
+        "coverage": "98.2%",
+        "effectiveCoverage": "98.2%"
       },
       "arcanes": {
         "name": "赋能 (Arcanes)",
-        "totalCount": 170,
-        "translatedCount": 170,
+        "totalCount": 183,
+        "translatedCount": 183,
         "asIsCount": 0,
         "fallbackCount": 0,
         "coverage": "100.0%",
@@ -94,8 +94,8 @@
       },
       "mods": {
         "name": "Mod (Mods)",
-        "totalCount": 772,
-        "translatedCount": 771,
+        "totalCount": 799,
+        "translatedCount": 798,
         "asIsCount": 0,
         "fallbackCount": 1,
         "coverage": "99.9%",
@@ -103,12 +103,12 @@
       },
       "sources": {
         "name": "掉落来源 (Sources)",
-        "totalCount": 2399,
-        "translatedCount": 1283,
+        "totalCount": 2458,
+        "translatedCount": 1319,
         "asIsCount": 6,
-        "fallbackCount": 1110,
-        "coverage": "53.5%",
-        "effectiveCoverage": "53.7%"
+        "fallbackCount": 1133,
+        "coverage": "53.7%",
+        "effectiveCoverage": "53.9%"
       },
       "planets": {
         "name": "星球 (Planets)",
@@ -166,12 +166,12 @@
       }
     },
     "grandTotal": {
-      "total": 6275,
-      "translated": 3975,
+      "total": 6426,
+      "translated": 4101,
       "asIs": 185,
-      "fallback": 2115,
-      "rate": "63.3%",
-      "effectiveRate": "66.3%"
+      "fallback": 2140,
+      "rate": "63.8%",
+      "effectiveRate": "66.7%"
     },
     "abbreviatedCorrectionsCount": 451
   }
