@@ -1,7 +1,7 @@
 /**
- * js/app.js - 前端全功能交互主控制器（阶段 2 扩充）
- * 包含：遗物 / 赋能 / 紫卡 / Mod / 刷取来源 五大模块
- * 原生 ES Module，无外部构建依赖
+ * js/app.js - 前端全功能交互主控制器
+ * 包含：遗物 / 赋能 / 紫卡 / Mod / 刷取来源 / 我的库存（恢复码跨设备云同步 + 游戏截图 OCR 导入）
+ * 原生 ES Module，零构建框架依赖
  */
 
 import {
@@ -19,6 +19,32 @@ import {
 } from './lib/calculations.js';
 import { searchIndex } from './lib/search.js';
 import { filterSources, toggleHistoricalFilter, togglePvpFilter, renderDropSourcesGrouped } from './lib/sources.js';
+import {
+  RELIC_REFINEMENTS,
+  REFINEMENT_LABELS_ZH,
+  createEmptySnapshot,
+  normalizeSnapshot,
+  setEntryQuantity,
+  adjustEntryQuantity,
+  clearAllInventory,
+  applyBatchImport,
+  getEntryQuantity,
+  getEntityOwnedSummary,
+  buildCatalogLookup,
+  calculateInventoryValuation,
+  InventoryLocalStore
+} from './lib/inventory.js';
+import {
+  buildImportMatcher,
+  parseInventoryText,
+  recognizeInventoryScreenshots
+} from './lib/screenshot-import.js';
+import {
+  InventorySyncManager
+} from './lib/sync-client.js';
+
+const PAGE_STEP_MODS = 100;
+const PAGE_STEP_SOURCES = 80;
 
 // 应用全局状态
 const state = {
@@ -31,37 +57,65 @@ const state = {
   sources: [],
   prices: {},
   searchIndexData: [],
-  
+  catalogLookup: null,
+  importMatcher: null,
+
   // 当前活动视图
-  activeView: 'relics', // 'relics' | 'arcanes' | 'rivens' | 'mods' | 'sources'
-  
+  activeView: 'relics', // 'relics' | 'arcanes' | 'rivens' | 'mods' | 'sources' | 'inventory'
+
   // 遗物视图参数
   currentMode: 'obtainable',
   includeUnlisted: true, // A3: 默认在可获取中包含特殊来源安魂遗物
   currentTier: 'all',
   currentRelicSort: 'radiant_desc',
-  
+
   // 赋能与 Mod 视图参数
   currentArcaneSort: 'max_desc',
   currentModSort: 'max_desc',
   currentModRarity: 'all',
-  
+  modsDisplayLimit: PAGE_STEP_MODS,
+
   // 来源视图参数
   currentSourceCat: 'all',
   currentSourceType: 'all',
   currentSourceSort: 'exp_desc',
   sourcePvpOnly: false,
   sourceHistoricalOnly: false,
-  
+  sourcesDisplayLimit: PAGE_STEP_SOURCES,
+
+  // 全局只看已拥有过滤
+  ownedOnly: false,
+
   // 价格基准模式
   currentPriceType: 'sellMin', // 'sellMin' | 'buyMax'
-  
+
+  // 搜索键盘高亮索引
+  searchSelectedIdx: -1,
+
+  // 库存与云同步状态
+  inventorySnapshot: createEmptySnapshot(),
+  invCategory: 'all',
+  invFilterQuery: '',
+  invSort: 'total_desc',
+  showFullRecoveryCode: false,
+  stagedImports: [],
+  stagedUnmatched: [],
+
   // 活动弹窗
   activeModal: null // { type: 'relic'|'item'|'arcane'|'riven'|'mod'|'source', id: string }
 };
 
+const localStore = new InventoryLocalStore();
+let syncManager = null;
+
 // DOM 元素缓存
 const elements = {
+  // Brand & Header Sync
+  siteBrandHome: document.getElementById('site-brand-home'),
+  headerSyncBtn: document.getElementById('header-sync-btn'),
+  headerSyncText: document.getElementById('header-sync-text'),
+  navInventoryBadge: document.getElementById('nav-inventory-badge'),
+
   // Stats
   statTotalRelics: document.getElementById('stat-total-relics'),
   statTotalArcanes: document.getElementById('stat-total-arcanes'),
@@ -69,16 +123,18 @@ const elements = {
   statTotalMods: document.getElementById('stat-total-mods'),
   statTotalSources: document.getElementById('stat-total-sources'),
   statPriceCoverage: document.getElementById('stat-price-coverage'),
-  
+
   // Nav
   mainNav: document.getElementById('main-nav'),
-  
+
   // Search
   searchInput: document.getElementById('search-input'),
+  searchShortcutHint: document.getElementById('search-shortcut-hint'),
   searchClearBtn: document.getElementById('search-clear-btn'),
   searchDropdown: document.getElementById('search-dropdown'),
-  
+
   // Controls
+  toolbarContainer: document.getElementById('toolbar-container'),
   modeTabs: document.getElementById('mode-tabs'),
   sourceCatTabs: document.getElementById('source-cat-tabs'),
   tierFilters: document.getElementById('tier-filters'),
@@ -88,6 +144,7 @@ const elements = {
   priceModeToggle: document.getElementById('price-mode-toggle'),
   priceModeLabel: document.getElementById('price-mode-label'),
   unlistedToggle: document.getElementById('unlisted-toggle'),
+  ownedOnlyToggle: document.getElementById('owned-only-toggle'),
   filterResultCount: document.getElementById('filter-result-count'),
   formulaCallout: document.getElementById('formula-callout'),
   sourcePvpCallout: document.getElementById('source-pvp-callout'),
@@ -96,16 +153,75 @@ const elements = {
   sourceHistoricalCallout: document.getElementById('source-historical-callout'),
   sourceHistoricalCalloutText: document.getElementById('source-historical-callout-text'),
   historicalFilterBtn: document.getElementById('historical-filter-btn'),
-  
-  // Content Grid
+
+  // Content Grid & Load More
+  contentContainer: document.getElementById('content-container'),
   gridView: document.getElementById('grid-view'),
-  
-  // Modal
+  loadMoreContainer: document.getElementById('load-more-container'),
+  loadMoreBtn: document.getElementById('load-more-btn'),
+
+  // Inventory Workspace
+  inventoryPanel: document.getElementById('inventory-panel'),
+  invKpiPieces: document.getElementById('inv-kpi-pieces'),
+  invKpiBreakdown: document.getElementById('inv-kpi-breakdown'),
+  invKpiSell: document.getElementById('inv-kpi-sell'),
+  invKpiBuy: document.getElementById('inv-kpi-buy'),
+  invKpiUnpriced: document.getElementById('inv-kpi-unpriced'),
+  invKpiSyncStatus: document.getElementById('inv-kpi-sync-status'),
+  invKpiSyncTime: document.getElementById('inv-kpi-sync-time'),
+  invQuickSyncBtn: document.getElementById('inv-quick-sync-btn'),
+
+  // Cloud Sync Hub
+  syncSetupView: document.getElementById('sync-setup-view'),
+  syncConnectedView: document.getElementById('sync-connected-view'),
+  btnCreateVault: document.getElementById('btn-create-vault'),
+  inputConnectCode: document.getElementById('input-connect-code'),
+  btnConnectVault: document.getElementById('btn-connect-vault'),
+  btnToggleCodeMask: document.getElementById('btn-toggle-code-mask'),
+  displayRecoveryCode: document.getElementById('display-recovery-code'),
+  btnCopyCode: document.getElementById('btn-copy-code'),
+  btnCopyPortableToken: document.getElementById('btn-copy-portable-token'),
+  btnSyncNow: document.getElementById('btn-sync-now'),
+  btnDisconnectSync: document.getElementById('btn-disconnect-sync'),
+  syncEndpointWarning: document.getElementById('sync-endpoint-warning'),
+  syncAdvancedDetails: document.getElementById('sync-advanced-details'),
+  inputWorkerEndpoint: document.getElementById('input-worker-endpoint'),
+  btnSaveEndpoint: document.getElementById('btn-save-endpoint'),
+  inputGistToken: document.getElementById('input-gist-token'),
+  btnConnectGist: document.getElementById('btn-connect-gist'),
+  btnExportJson: document.getElementById('btn-export-json'),
+  inputImportJson: document.getElementById('input-import-json'),
+
+  // Screenshot OCR & Text Import Hub
+  ocrDropzone: document.getElementById('ocr-dropzone'),
+  inputOcrFiles: document.getElementById('input-ocr-files'),
+  ocrProgressBox: document.getElementById('ocr-progress-box'),
+  ocrProgressText: document.getElementById('ocr-progress-text'),
+  ocrProgressFill: document.getElementById('ocr-progress-fill'),
+  textareaImportRaw: document.getElementById('textarea-import-raw'),
+  btnParseText: document.getElementById('btn-parse-text'),
+  importStagingBox: document.getElementById('import-staging-box'),
+  stagingSummaryTitle: document.getElementById('staging-summary-title'),
+  btnClearStaging: document.getElementById('btn-clear-staging'),
+  stagingTbody: document.getElementById('staging-tbody'),
+  stagingUnmatchedNote: document.getElementById('staging-unmatched-note'),
+  btnConfirmImportAdd: document.getElementById('btn-confirm-import-add'),
+  btnConfirmImportSet: document.getElementById('btn-confirm-import-set'),
+
+  // Inventory List Management
+  invCatFilters: document.getElementById('inv-cat-filters'),
+  invFilterInput: document.getElementById('inv-filter-input'),
+  invSortSelect: document.getElementById('inv-sort-select'),
+  btnClearAllInventory: document.getElementById('btn-clear-all-inventory'),
+  inventoryListContainer: document.getElementById('inventory-list-container'),
+
+  // Modal & Toast
   detailModal: document.getElementById('detail-modal'),
   modalHeaderContent: document.getElementById('modal-header-content'),
   modalBodyContent: document.getElementById('modal-body-content'),
   modalCloseBtn: document.getElementById('modal-close-btn'),
-  
+  toastContainer: document.getElementById('toast-container'),
+
   // Footer
   footerDataTime: document.getElementById('footer-data-time'),
   footerPriceTime: document.getElementById('footer-price-time'),
@@ -113,12 +229,30 @@ const elements = {
 };
 
 /**
+ * 轻提示通知
+ */
+function showToast(message, type = 'info', durationMs = 3000) {
+  if (!elements.toastContainer) return;
+  const el = document.createElement('div');
+  el.className = `toast-item ${type === 'success' ? 'toast-success' : (type === 'gold' ? 'toast-gold' : (type === 'error' ? 'toast-error' : ''))}`;
+  el.textContent = message;
+  elements.toastContainer.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(6px)';
+    el.style.transition = 'all 0.2s ease';
+    setTimeout(() => el.remove(), 220);
+  }, durationMs);
+}
+
+/**
  * 格式化 ISO 日期时间
  */
-function formatDateTime(isoStr) {
-  if (!isoStr) return '暂无数据';
+function formatDateTime(isoOrTs) {
+  if (!isoOrTs) return '暂无数据';
   try {
-    const d = new Date(isoStr);
+    const d = new Date(isoOrTs);
+    if (Number.isNaN(d.getTime())) return String(isoOrTs);
     return d.toLocaleString('zh-CN', {
       year: 'numeric',
       month: '2-digit',
@@ -128,7 +262,7 @@ function formatDateTime(isoStr) {
       hour12: false
     });
   } catch {
-    return isoStr;
+    return String(isoOrTs);
   }
 }
 
@@ -168,11 +302,38 @@ export function formatRarity(rarity) {
 }
 
 /**
- * 初始化数据加载
+ * 获取当前设备友好名称
+ */
+function detectDeviceLabel() {
+  if (typeof navigator === 'undefined') return 'Web';
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS 设备';
+  if (/Android/i.test(ua)) return 'Android 手机';
+  if (/Macintosh/i.test(ua)) return 'Mac 电脑';
+  if (/Windows/i.test(ua)) return 'Windows 电脑';
+  return '浏览器设备';
+}
+
+/**
+ * 初始化数据加载与库存/云同步引擎
  */
 async function init() {
   try {
-    const [metaRes, pricesRes, relicsRes, arcanesRes, rivensRes, modsRes, sourcesRes, searchIndexRes] = await Promise.all([
+    // 先加载同步本地库存缓存（0 延迟展示角标）
+    state.inventorySnapshot = localStore.loadSync();
+
+    const [
+      metaRes,
+      pricesRes,
+      relicsRes,
+      arcanesRes,
+      rivensRes,
+      modsRes,
+      sourcesRes,
+      searchIndexRes,
+      syncConfigRes,
+      persistedSnap
+    ] = await Promise.all([
       fetch('./data/meta.json').then(r => r.json()),
       fetch('./data/prices.json').then(r => r.json()).catch(() => ({ items: {} })),
       fetch('./data/relics.json').then(r => r.json()),
@@ -180,7 +341,9 @@ async function init() {
       fetch('./data/rivens.json').then(r => r.json()).catch(() => []),
       fetch('./data/mods.json').then(r => r.json()).catch(() => []),
       fetch('./data/sources.json').then(r => r.json()).catch(() => []),
-      fetch('./data/search-index.json').then(r => r.json())
+      fetch('./data/search-index.json').then(r => r.json()),
+      fetch('./config/sync-config.json').then(r => r.json()).catch(() => ({})),
+      localStore.load()
     ]);
 
     state.meta = metaRes;
@@ -192,22 +355,210 @@ async function init() {
     state.mods = modsRes;
     state.sources = sourcesRes;
     state.searchIndexData = searchIndexRes || [];
+    state.inventorySnapshot = persistedSnap;
+
+    state.catalogLookup = buildCatalogLookup({
+      relics: state.relics,
+      items: state.items,
+      arcanes: state.arcanes,
+      rivens: state.rivens,
+      mods: state.mods
+    });
+    state.importMatcher = buildImportMatcher({
+      relics: state.relics,
+      items: state.items,
+      arcanes: state.arcanes,
+      rivens: state.rivens,
+      mods: state.mods
+    });
+
+    // 初始化云同步管理器
+    syncManager = new InventorySyncManager({
+      defaultEndpoint: syncConfigRes.workerEndpoint || '',
+      debounceMs: syncConfigRes.autoSyncDebounceMs || 1000,
+      getLocalSnapshot: () => state.inventorySnapshot,
+      applyMergedSnapshot: async (merged, info) => {
+        state.inventorySnapshot = await localStore.save(merged);
+        refreshInventoryBadgesAndActiveUI();
+        if (info?.source === 'cloud_pull') {
+          showToast('☁️ 已同步最新跨设备库存', 'success', 2200);
+        }
+      },
+      onStatusChange: (syncState) => {
+        renderSyncStatusUI(syncState);
+      }
+    });
 
     updateStatsBar();
     updateFooterInfo();
     setupEventListeners();
     updateSortDropdownOptions();
+    refreshInventoryBadgesAndActiveUI({ skipViewRender: true });
+    renderSyncStatusUI(syncManager.getState());
     handleHashRouting();
     renderCurrentView();
+
+    // 若已配置云同步，启动后静默拉取合并一次远端最新库存
+    if (syncManager.isConfigured()) {
+      syncManager.syncNow({ pushIfNew: true }).catch(() => {});
+    }
   } catch (err) {
     console.error('加载数据失败:', err);
     elements.gridView.innerHTML = `
       <div class="empty-state">
         <h3 style="color: #ef4444;">数据加载失败</h3>
         <p>未能成功获取数据，请检查网络连接或确认数据构建已完成。</p>
-        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #94a3b8;">错误详情: ${err.message}</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #94a3b8;">错误详情: ${escapeHtml(err.message)}</p>
       </div>
     `;
+  }
+}
+
+/**
+ * 统一更新本地库存并触发保存 + 防抖云同步 + 局部/当前视图刷新
+ */
+function mutateInventory(mutatorFn, { rerenderModal = false, rerenderGrid = true } = {}) {
+  const next = mutatorFn(state.inventorySnapshot);
+  state.inventorySnapshot = localStore.saveSync(next);
+  localStore.save(next).catch(() => {});
+  if (syncManager) syncManager.schedulePush();
+
+  updateNavInventoryBadge();
+  if (state.activeView === 'inventory') {
+    renderInventoryView();
+  } else if (rerenderGrid) {
+    renderCurrentView();
+  }
+
+  if (rerenderModal && state.activeModal) {
+    reopenActiveModal();
+  }
+}
+
+function reopenActiveModal() {
+  if (!state.activeModal) return;
+  const { type, id } = state.activeModal;
+  if (type === 'relic') openRelicModal(id);
+  else if (type === 'item') openItemModal(id);
+  else if (type === 'arcane') openArcaneModal(id);
+  else if (type === 'riven') openRivenModal(id);
+  else if (type === 'mod') openModModal(id);
+  else if (type === 'source') openSourceModal(id);
+}
+
+function updateNavInventoryBadge() {
+  if (!elements.navInventoryBadge) return;
+  let total = 0;
+  for (const entry of Object.values(state.inventorySnapshot?.entries || {})) {
+    if (!entry.deleted && entry.qty > 0) total += entry.qty;
+  }
+  if (total > 0) {
+    elements.navInventoryBadge.textContent = total > 9999 ? '9999+' : String(total);
+    elements.navInventoryBadge.style.display = 'inline-flex';
+  } else {
+    elements.navInventoryBadge.style.display = 'none';
+  }
+}
+
+function refreshInventoryBadgesAndActiveUI({ skipViewRender = false } = {}) {
+  updateNavInventoryBadge();
+  if (!skipViewRender) {
+    renderCurrentView();
+    if (state.activeModal) reopenActiveModal();
+  }
+}
+
+/**
+ * 渲染顶栏与库存页内的云同步状态指示器
+ */
+function renderSyncStatusUI(syncState) {
+  if (!syncState) return;
+  const { status, provider, recoveryCode, endpoint, gistId, lastSyncedAt, lastError } = syncState;
+
+  // 1. 顶栏状态胶囊
+  if (elements.headerSyncBtn && elements.headerSyncText) {
+    elements.headerSyncBtn.className = `sync-status-pill status-${status}`;
+    const statusTextMap = {
+      disconnected: '云同步: 未开启',
+      needs_endpoint: '云同步: 待填服务地址',
+      pending: '云同步: 准备上传...',
+      syncing: '云同步: 同步中...',
+      synced: provider === 'gist' ? '云同步: Gist 已同步' : '云同步: 已同步',
+      offline_queued: '云同步: 离线待传',
+      error: '云同步: 连接异常'
+    };
+    elements.headerSyncText.textContent = statusTextMap[status] || '云同步';
+  }
+
+  // 2. 库存页 KPI 卡片
+  if (elements.invKpiSyncStatus) {
+    const badgeMap = {
+      disconnected: { text: '未绑定云库存', cls: '' },
+      needs_endpoint: { text: '已生成恢复码 · 待配节点', cls: 'warning' },
+      pending: { text: '变更待上传...', cls: 'syncing' },
+      syncing: { text: '正在与云端同步...', cls: 'syncing' },
+      synced: { text: provider === 'gist' ? '✓ Gist 云端实时同步' : '✓ 多端实时云同步已就绪', cls: 'synced' },
+      offline_queued: { text: '离线队列保护中', cls: 'warning' },
+      error: { text: '同步连接受阻', cls: 'error' }
+    };
+    const b = badgeMap[status] || { text: status, cls: '' };
+    elements.invKpiSyncStatus.className = `inv-sync-badge ${b.cls}`;
+    elements.invKpiSyncStatus.textContent = b.text;
+
+    if (elements.invQuickSyncBtn) {
+      elements.invQuickSyncBtn.style.display = syncState.isConfigured ? 'inline-flex' : 'none';
+    }
+
+    if (elements.invKpiSyncTime) {
+      if (lastError) {
+        elements.invKpiSyncTime.textContent = `提示: ${lastError}`;
+      } else if (lastSyncedAt) {
+        elements.invKpiSyncTime.textContent = `上次云端同步: ${formatDateTime(lastSyncedAt)}`;
+      } else if (status === 'needs_endpoint') {
+        elements.invKpiSyncTime.textContent = '请在下方「云端服务节点设置」填入 Worker 地址或启用免服务器 Gist 通道';
+      } else {
+        elements.invKpiSyncTime.textContent = '保存一次恢复码，电脑与手机即可共享同一份库存';
+      }
+    }
+  }
+
+  // 3. 切换未连接 / 已连接面板视图
+  const hasBinding = Boolean(recoveryCode) || (provider === 'gist' && Boolean(gistId));
+  if (elements.syncSetupView && elements.syncConnectedView) {
+    elements.syncSetupView.style.display = hasBinding ? 'none' : 'flex';
+    elements.syncConnectedView.style.display = hasBinding ? 'flex' : 'none';
+  }
+
+  if (hasBinding && elements.displayRecoveryCode) {
+    const codeToShow = provider === 'gist'
+      ? `GIST-${gistId.slice(0, 12)}`
+      : recoveryCode;
+    if (state.showFullRecoveryCode || provider === 'gist') {
+      elements.displayRecoveryCode.textContent = codeToShow;
+      if (elements.btnToggleCodeMask) elements.btnToggleCodeMask.textContent = '隐藏恢复码';
+    } else {
+      const tail = recoveryCode.slice(-4);
+      elements.displayRecoveryCode.textContent = `WF-••••-••••-••••-${tail}`;
+      if (elements.btnToggleCodeMask) elements.btnToggleCodeMask.textContent = '显示完整';
+    }
+  }
+
+  if (elements.inputWorkerEndpoint && document.activeElement !== elements.inputWorkerEndpoint) {
+    elements.inputWorkerEndpoint.value = endpoint || '';
+  }
+
+  if (elements.syncEndpointWarning) {
+    if (status === 'needs_endpoint') {
+      elements.syncEndpointWarning.style.display = 'block';
+      elements.syncEndpointWarning.innerHTML =
+        '⚡ <strong>还差最后一步激活跨端云存储：</strong>你的专属恢复码已在本地生成！请展开下方「⚙️ 云端服务节点设置」，填入 Cloudflare Worker 地址，或粘贴 GitHub Gist Token 免部署立即同步。';
+      if (elements.syncAdvancedDetails) elements.syncAdvancedDetails.open = true;
+    } else if (status === 'error' && lastError) {
+      elements.syncEndpointWarning.style.display = 'block';
+      elements.syncEndpointWarning.textContent = `⚠️ 云同步异常：${lastError}（本地改动已安全保存，网络恢复后将自动合并）`;
+    } else {
+      elements.syncEndpointWarning.style.display = 'none';
+    }
   }
 }
 
@@ -252,6 +603,8 @@ function updateFooterInfo() {
  * 切换主导航视图
  */
 function switchView(viewName) {
+  const validViews = new Set(['relics', 'arcanes', 'rivens', 'mods', 'sources', 'inventory']);
+  if (!validViews.has(viewName)) viewName = 'relics';
   state.activeView = viewName;
 
   // 更新导航按钮激活状态
@@ -259,18 +612,26 @@ function switchView(viewName) {
     btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
   });
 
+  if (viewName === 'inventory') {
+    if (elements.toolbarContainer) elements.toolbarContainer.style.display = 'none';
+    if (elements.contentContainer) elements.contentContainer.style.display = 'none';
+    if (elements.inventoryPanel) elements.inventoryPanel.style.display = 'flex';
+    renderInventoryView();
+    return;
+  }
+
+  if (elements.toolbarContainer) elements.toolbarContainer.style.display = 'flex';
+  if (elements.contentContainer) elements.contentContainer.style.display = 'block';
+  if (elements.inventoryPanel) elements.inventoryPanel.style.display = 'none';
+
   // 控制各视图专属过滤工具栏的显隐
   document.querySelectorAll('.view-control').forEach(el => {
     el.style.display = 'none';
   });
 
-  if (viewName === 'relics') {
-    document.querySelectorAll('.view-relics').forEach(el => el.style.display = '');
-  } else if (viewName === 'sources') {
-    document.querySelectorAll('.view-sources').forEach(el => el.style.display = '');
-  } else if (viewName === 'mods') {
-    document.querySelectorAll('.view-mods').forEach(el => el.style.display = '');
-  }
+  document.querySelectorAll(`.view-${viewName}`).forEach(el => {
+    el.style.display = '';
+  });
 
   updateSortDropdownOptions();
   renderCurrentView();
@@ -287,6 +648,7 @@ function updateSortDropdownOptions() {
       <option value="intact_desc">期望白金: 完整 (高到低)</option>
       <option value="exceptional_desc">期望白金: 优良 (高到低)</option>
       <option value="flawless_desc">期望白金: 无暇 (高到低)</option>
+      <option value="owned_desc">库存数量: 多到少</option>
       <option value="name_asc">名称: A-Z 顺序</option>
     `;
     elements.sortSelect.value = state.currentRelicSort;
@@ -294,6 +656,7 @@ function updateSortDropdownOptions() {
     optionsHtml = `
       <option value="max_desc">满级价格: 高到低</option>
       <option value="r0_desc">0级价格: 高到低</option>
+      <option value="owned_desc">库存数量: 多到少</option>
       <option value="name_asc">名称: A-Z 顺序</option>
       <option value="sources_desc">掉落来源数: 多到少</option>
     `;
@@ -318,6 +681,7 @@ function updateSortDropdownOptions() {
  * 统一渲染当前视图内容
  */
 function renderCurrentView() {
+  if (elements.loadMoreContainer) elements.loadMoreContainer.style.display = 'none';
   switch (state.activeView) {
     case 'relics':
       renderRelicsView();
@@ -334,7 +698,71 @@ function renderCurrentView() {
     case 'sources':
       renderSourcesView();
       break;
+    case 'inventory':
+      renderInventoryView();
+      break;
   }
+}
+
+/**
+ * 渲染卡片底部快捷入库控件 HTML
+ */
+function renderCardQuickStepperHtml({ kind, id, defaultVariant = '', summaryText = '' }) {
+  const curQty = getEntryQuantity(state.inventorySnapshot, kind, id, defaultVariant);
+  const entitySummary = getEntityOwnedSummary(state.inventorySnapshot, kind, id);
+  const labelHtml = summaryText
+    ? `<span class="owned-summary-pill ${entitySummary.total > 0 ? 'has-qty' : ''}">${summaryText}</span>`
+    : `<span class="owned-summary-pill ${entitySummary.total > 0 ? 'has-qty' : ''}">${entitySummary.total > 0 ? `🎒 已拥有 ×${entitySummary.total}` : '未入库'}</span>`;
+
+  const controlHtml = curQty > 0
+    ? `
+      <div class="qty-stepper" data-stop-card="1">
+        <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="${kind}" data-inv-id="${escapeHtml(id)}" data-inv-variant="${escapeHtml(defaultVariant)}" aria-label="减少数量">−</button>
+        <span class="qty-step-val">${curQty}</span>
+        <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="${kind}" data-inv-id="${escapeHtml(id)}" data-inv-variant="${escapeHtml(defaultVariant)}" aria-label="增加数量">+</button>
+      </div>
+    `
+    : `
+      <button type="button" class="qty-add-quick-btn" data-stop-card="1" data-inv-delta="1" data-inv-kind="${kind}" data-inv-id="${escapeHtml(id)}" data-inv-variant="${escapeHtml(defaultVariant)}">
+        + 入库
+      </button>
+    `;
+
+  return `
+    <div class="card-inv-footer" data-stop-card="1">
+      ${labelHtml}
+      ${controlHtml}
+    </div>
+  `;
+}
+
+/**
+ * 在容器上绑定快捷库存加减按钮事件
+ */
+function bindQuickStepperEvents(container, { rerenderModal = false, rerenderGrid = true } = {}) {
+  if (!container) return;
+  container.querySelectorAll('[data-stop-card]').forEach(el => {
+    el.addEventListener('click', (e) => e.stopPropagation());
+  });
+
+  container.querySelectorAll('[data-inv-delta]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const kind = btn.getAttribute('data-inv-kind');
+      const id = btn.getAttribute('data-inv-id');
+      const variant = btn.getAttribute('data-inv-variant') || '';
+      const delta = Number(btn.getAttribute('data-inv-delta') || 0);
+      if (!kind || !id || !delta) return;
+
+      mutateInventory((snap) => adjustEntryQuantity(snap, {
+        kind,
+        id,
+        variant,
+        delta,
+        deviceLabel: detectDeviceLabel()
+      }), { rerenderModal, rerenderGrid });
+    });
+  });
 }
 
 /* ==========================================================================
@@ -359,6 +787,11 @@ function renderRelicsView() {
     list = list.filter(r => r.tier === state.currentTier);
   }
 
+  // 2b. 只看已拥有过滤
+  if (state.ownedOnly) {
+    list = list.filter(r => getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.id).total > 0);
+  }
+
   // 3. 计算期望白金
   list.forEach(r => {
     r._expValues = calculateAllRefinementValues(r.rewards, state.prices, { priceType });
@@ -366,11 +799,17 @@ function renderRelicsView() {
 
   // 4. 排序 (使用 Raw 未取整值)
   list.sort((a, b) => {
-    const valA = a._expValues;
-    const valB = b._expValues;
     if (state.currentRelicSort === 'name_asc') {
       return a.name.localeCompare(b.name, undefined, { numeric: true });
     }
+    if (state.currentRelicSort === 'owned_desc') {
+      const ownA = getEntityOwnedSummary(state.inventorySnapshot, 'relic', a.id).total;
+      const ownB = getEntityOwnedSummary(state.inventorySnapshot, 'relic', b.id).total;
+      if (ownB !== ownA) return ownB - ownA;
+      return a.name.localeCompare(b.name, undefined, { numeric: true });
+    }
+    const valA = a._expValues;
+    const valB = b._expValues;
     const key = state.currentRelicSort.replace('_desc', '');
     const aNum = valA[key]?.expectedValueRaw ?? valA[key]?.expectedValue ?? -1;
     const bNum = valB[key]?.expectedValueRaw ?? valB[key]?.expectedValue ?? -1;
@@ -383,7 +822,7 @@ function renderRelicsView() {
     elements.gridView.innerHTML = `
       <div class="empty-state">
         <h3>未找到符合条件的遗物</h3>
-        <p>尝试切换纪元或选择“全部遗物”。</p>
+        <p>${state.ownedOnly ? '你的库存中暂未收录符合当前筛选条件的遗物，可关闭「只看已拥有」或前往库存页导入。' : '尝试切换纪元或选择“全部遗物”。'}</p>
       </div>
     `;
     return;
@@ -394,9 +833,9 @@ function renderRelicsView() {
     if (r.dataConflict) {
       badgeHtml = `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);" title="${escapeHtml(r.dataConflictNote || '')}">⚠️ 资料冲突</span>`;
     } else if (r.unlisted) {
-      badgeHtml = `<span class="badge badge-unlisted" title="${r.statusReason || ''}">特殊来源</span>`;
+      badgeHtml = `<span class="badge badge-unlisted" title="${escapeHtml(r.statusReason || '')}">特殊来源</span>`;
     } else if (r.conflict) {
-      badgeHtml = `<span class="badge badge-conflict" title="${r.conflictNote || ''}">⚠️ 存疑</span>`;
+      badgeHtml = `<span class="badge badge-conflict" title="${escapeHtml(r.conflictNote || '')}">⚠️ 存疑</span>`;
     } else if (!r.vaulted) {
       badgeHtml = `<span class="badge badge-obtainable">可获取</span>`;
     } else {
@@ -411,48 +850,62 @@ function renderRelicsView() {
     const rareReward = r.rewards.find(x => x.rarity === 'Rare');
     const uncRewards = r.rewards.filter(x => x.rarity === 'Uncommon');
 
+    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.id);
+    let ownedText = '未拥有';
+    if (owned.total > 0) {
+      const parts = RELIC_REFINEMENTS
+        .filter(ref => owned.variants[ref] > 0)
+        .map(ref => `${REFINEMENT_LABELS_ZH[ref][0]}${owned.variants[ref]}`);
+      ownedText = `🎒 已拥有 ×${owned.total}${parts.length > 0 ? ` (${parts.join('·')})` : ''}`;
+    }
+
     return `
-      <div class="relic-card" data-relic-id="${r.id}">
-        <div class="card-header">
-          <div class="relic-title-area">
-            <span class="relic-zh-name">${escapeHtml(r.zhName)}</span>
-            <span class="relic-en-name">${escapeHtml(r.name)}</span>
+      <div class="relic-card tier-${escapeHtml(r.tier)} ${owned.total > 0 ? 'is-owned' : ''}" data-relic-id="${r.id}">
+        <div>
+          <div class="card-header">
+            <div class="relic-title-area">
+              <span class="relic-zh-name">${escapeHtml(r.zhName)}</span>
+              <span class="relic-en-name">${escapeHtml(r.name)}</span>
+            </div>
+            <div>${badgeHtml}</div>
           </div>
-          <div>${badgeHtml}</div>
+
+          <div class="card-expected-value">
+            <span class="plat-label">单开期望 (光辉 / 完整)</span>
+            <span class="plat-badge">
+              ${expRadStr} <span style="color: var(--text-muted); font-weight: 400; font-size: 0.85rem;">/ ${expIntStr}</span>
+            </span>
+          </div>
+
+          <div class="rewards-preview">
+            ${rareReward ? `
+              <div class="reward-preview-item reward-preview-rare">
+                <span class="reward-name" title="${escapeHtml(rareReward.zhName)}">★ ${rareReward.quantity > 1 ? `<span class="quantity-tag">×${rareReward.quantity}</span>` : ''}${escapeHtml(rareReward.zhName)}</span>
+                <span>${rareReward.chances.radiant !== null ? `${rareReward.chances.radiant}%` : `${rareReward.chances.intact}%`}</span>
+              </div>
+            ` : ''}
+            ${uncRewards.slice(0, 2).map(u => `
+              <div class="reward-preview-item reward-preview-uncommon">
+                <span class="reward-name" title="${escapeHtml(u.zhName)}">◆ ${u.quantity > 1 ? `<span class="quantity-tag">×${u.quantity}</span>` : ''}${escapeHtml(u.zhName)}</span>
+                <span>${u.chances.radiant !== null ? `${u.chances.radiant}%` : `${u.chances.intact}%`}</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
 
-        <div class="card-expected-value">
-          <span class="plat-label">单人单次开启期望 (光辉 / 完整):</span>
-          <span class="plat-badge">
-            ${expRadStr} / ${expIntStr}
-          </span>
-        </div>
-
-        <div class="rewards-preview">
-          ${rareReward ? `
-            <div class="reward-preview-item reward-preview-rare">
-              <span class="reward-name" title="${escapeHtml(rareReward.zhName)}">★ ${rareReward.quantity > 1 ? `<span class="quantity-tag">×${rareReward.quantity}</span>` : ''}${escapeHtml(rareReward.zhName)}</span>
-              <span>${rareReward.chances.radiant}%</span>
-            </div>
-          ` : ''}
-          ${uncRewards.slice(0, 2).map(u => `
-            <div class="reward-preview-item reward-preview-uncommon">
-              <span class="reward-name" title="${escapeHtml(u.zhName)}">◆ ${u.quantity > 1 ? `<span class="quantity-tag">×${u.quantity}</span>` : ''}${escapeHtml(u.zhName)}</span>
-              <span>${u.chances.radiant}%</span>
-            </div>
-          `).join('')}
-        </div>
+        ${renderCardQuickStepperHtml({ kind: 'relic', id: r.id, defaultVariant: 'intact', summaryText: ownedText })}
       </div>
     `;
   }).join('');
 
   elements.gridView.innerHTML = cardsHtml;
 
-  elements.gridView.querySelectorAll('.relic-card').forEach(card => {
+  elements.gridView.querySelectorAll('.relic-card[data-relic-id]').forEach(card => {
     card.addEventListener('click', () => {
       openRelicModal(card.getAttribute('data-relic-id'));
     });
   });
+  bindQuickStepperEvents(elements.gridView);
 }
 
 /* ==========================================================================
@@ -462,8 +915,17 @@ function renderArcanesView() {
   const priceType = state.currentPriceType;
   let list = [...state.arcanes];
 
+  if (state.ownedOnly) {
+    list = list.filter(a => getEntityOwnedSummary(state.inventorySnapshot, 'arcane', a.slug).total > 0);
+  }
+
   // 排序
   list.sort((a, b) => {
+    if (state.currentArcaneSort === 'owned_desc') {
+      const ownA = getEntityOwnedSummary(state.inventorySnapshot, 'arcane', a.slug).total;
+      const ownB = getEntityOwnedSummary(state.inventorySnapshot, 'arcane', b.slug).total;
+      if (ownB !== ownA) return ownB - ownA;
+    }
     const pMaxA = getItemPrice(a.slug, a.maxRank, state.prices, priceType) ?? -1;
     const pMaxB = getItemPrice(b.slug, b.maxRank, state.prices, priceType) ?? -1;
     const p0A = getItemPrice(a.slug, 0, state.prices, priceType) ?? -1;
@@ -477,6 +939,16 @@ function renderArcanesView() {
 
   elements.filterResultCount.textContent = `共 ${list.length} 个赋能`;
 
+  if (list.length === 0) {
+    elements.gridView.innerHTML = `
+      <div class="empty-state">
+        <h3>暂无已入库的赋能</h3>
+        <p>关闭「只看已拥有」即可浏览全部 170 个赋能并点击「+ 入库」。</p>
+      </div>
+    `;
+    return;
+  }
+
   elements.gridView.innerHTML = list.map(arc => {
     const entry0 = getPriceEntry(arc.slug, 0, state.prices);
     const entryMax = getPriceEntry(arc.slug, arc.maxRank, state.prices);
@@ -487,39 +959,41 @@ function renderArcanesView() {
     const pMaxBuy = getItemPrice(arc.slug, arc.maxRank, state.prices, 'buyMax');
     const perR0Sell = (N !== null && pMaxSell !== null) ? Number((pMaxSell / N).toFixed(2)) : null;
     const perR0Buy = (N !== null && pMaxBuy !== null) ? Number((pMaxBuy / N).toFixed(2)) : null;
+    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'arcane', arc.slug);
 
     return `
-      <div class="relic-card" data-arcane-id="${arc.slug}">
-        <div class="card-header">
-          <div class="relic-title-area">
-            <span class="relic-zh-name">${escapeHtml(arc.zhName)}</span>
-            <span class="relic-en-name">${escapeHtml(arc.name)}</span>
+      <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-arcane-id="${arc.slug}">
+        <div>
+          <div class="card-header">
+            <div class="relic-title-area">
+              <span class="relic-zh-name">${escapeHtml(arc.zhName)}</span>
+              <span class="relic-en-name">${escapeHtml(arc.name)}</span>
+            </div>
+            <span class="badge" style="background: rgba(234, 179, 8, 0.15); color: #fbbf24; border: 1px solid rgba(234, 179, 8, 0.3);">
+              最高 Rank ${arc.maxRank}
+            </span>
           </div>
-          <span class="badge" style="background: rgba(234, 179, 8, 0.15); color: #fbbf24; border: 1px solid rgba(234, 179, 8, 0.3);">
-            最高 Rank ${arc.maxRank}
-          </span>
+
+          <div class="card-expected-value" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+              <span class="plat-label">0 级参考价格:</span>
+              <span class="plat-badge" style="font-size: 0.95rem;">${formatPriceDisplay(price0, entry0)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+              <span class="plat-label">满级 (Rank ${arc.maxRank}) 价格:</span>
+              <span class="plat-badge" style="font-size: 0.95rem; color: var(--gold-light);">${formatPriceDisplay(priceMax, entryMax)}</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--cyan-primary); margin-top: 0.15rem; width: 100%;">
+              满级折合每个 0 级 ≈ ${perR0Sell !== null ? `${perR0Sell} ☿` : '—'}（卖）/ ${perR0Buy !== null ? `${perR0Buy} ☿` : '—'}（买）
+            </div>
+          </div>
+
+          <div style="font-size: 0.78rem; color: var(--text-muted);">
+            📍 包含 <strong>${arc.dropSources.length}</strong> 处直接掉落来源
+          </div>
         </div>
 
-        <div class="card-expected-value" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
-          <div style="display: flex; justify-content: space-between; width: 100%;">
-            <span class="plat-label">0 级参考价格:</span>
-            <span class="plat-badge" style="font-size: 0.95rem;">${formatPriceDisplay(price0, entry0)}</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; width: 100%;">
-            <span class="plat-label">满级 (Rank ${arc.maxRank}) 价格:</span>
-            <span class="plat-badge" style="font-size: 0.95rem; color: var(--gold-light);">${formatPriceDisplay(priceMax, entryMax)}</span>
-          </div>
-          <div style="font-size: 0.75rem; color: var(--cyan-primary); margin-top: 0.2rem; width: 100%;">
-            满级折合每个 0 级 ≈ ${perR0Sell !== null ? `${perR0Sell} ☿` : '—'}（卖）/ ${perR0Buy !== null ? `${perR0Buy} ☿` : '—'}（买）
-          </div>
-          <div style="font-size: 0.7rem; color: var(--text-muted);">
-            与直接卖 0 级是两种策略，未计凑齐成本与价差
-          </div>
-        </div>
-
-        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
-          📍 包含 <strong>${arc.dropSources.length}</strong> 处直接掉落来源
-        </div>
+        ${renderCardQuickStepperHtml({ kind: 'arcane', id: arc.slug, defaultVariant: 'r0' })}
       </div>
     `;
   }).join('');
@@ -529,6 +1003,7 @@ function renderArcanesView() {
       openArcaneModal(card.getAttribute('data-arcane-id'));
     });
   });
+  bindQuickStepperEvents(elements.gridView);
 }
 
 /* ==========================================================================
@@ -538,6 +1013,10 @@ function renderRivensView() {
   const priceType = state.currentPriceType;
   let list = [...state.rivens];
 
+  if (state.ownedOnly) {
+    list = list.filter(r => getEntityOwnedSummary(state.inventorySnapshot, 'riven', r.slug).total > 0);
+  }
+
   list.sort((a, b) => {
     const pA = getItemPrice(a.slug, null, state.prices, priceType) ?? -1;
     const pB = getItemPrice(b.slug, null, state.prices, priceType) ?? -1;
@@ -546,36 +1025,51 @@ function renderRivensView() {
 
   elements.filterResultCount.textContent = `共 ${list.length} 种未开紫卡类型`;
 
+  if (list.length === 0) {
+    elements.gridView.innerHTML = `
+      <div class="empty-state">
+        <h3>暂无已入库的未开紫卡</h3>
+        <p>关闭「只看已拥有」即可查看全部未开紫卡类型。</p>
+      </div>
+    `;
+    return;
+  }
+
   elements.gridView.innerHTML = list.map(riv => {
     const rivenEntry = getPriceEntry(riv.slug, null, state.prices);
     const price = rivenEntry ? rivenEntry[priceType] : null;
     const topSources = riv.dropSources.slice(0, 3);
+    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'riven', riv.slug);
 
     return `
-      <div class="relic-card" data-riven-id="${riv.slug}">
-        <div class="card-header">
-          <div class="relic-title-area">
-            <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
-            <span class="relic-en-name">${escapeHtml(riv.name)}</span>
-          </div>
-          <span class="badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">
-            未开紫卡
-          </span>
-        </div>
-
-        <div class="card-expected-value">
-          <span class="plat-label">市场交易价:</span>
-          <span class="plat-badge">${formatPriceDisplay(price, rivenEntry)}</span>
-        </div>
-
-        <div class="rewards-preview">
-          ${topSources.map(s => `
-            <div class="reward-preview-item" style="color: var(--text-secondary);">
-              <span class="reward-name" title="${escapeHtml(s.nameZh || s.nameEn)}">📍 ${escapeHtml(s.nameZh || s.nameEn)}</span>
-              <span style="color: var(--cyan-primary);">${s.chance}%</span>
+      <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-riven-id="${riv.slug}">
+        <div>
+          <div class="card-header">
+            <div class="relic-title-area">
+              <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
+              <span class="relic-en-name">${escapeHtml(riv.name)}</span>
             </div>
-          `).join('')}
+            <span class="badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">
+              未开紫卡
+            </span>
+          </div>
+
+          <div class="card-expected-value">
+            <span class="plat-label">市场交易价:</span>
+            <span class="plat-badge">${formatPriceDisplay(price, rivenEntry)}</span>
+          </div>
+
+          <div class="rewards-preview">
+            ${topSources.map(s => `
+              <div class="reward-preview-item" style="color: var(--text-secondary);">
+                <span class="reward-name" title="${escapeHtml(s.nameZh || s.nameEn)}">📍 ${escapeHtml(s.nameZh || s.nameEn)}</span>
+                <span style="color: var(--cyan-primary);">${s.chance}%</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
+
+        ${renderCardQuickStepperHtml({ kind: 'riven', id: riv.slug, defaultVariant: '' })}
       </div>
     `;
   }).join('');
@@ -585,6 +1079,7 @@ function renderRivensView() {
       openRivenModal(card.getAttribute('data-riven-id'));
     });
   });
+  bindQuickStepperEvents(elements.gridView);
 }
 
 /* ==========================================================================
@@ -600,8 +1095,17 @@ function renderModsView() {
     list = list.filter(m => m.tags?.some(t => t.toLowerCase() === rLower));
   }
 
+  if (state.ownedOnly) {
+    list = list.filter(m => getEntityOwnedSummary(state.inventorySnapshot, 'mod', m.slug).total > 0);
+  }
+
   // 排序
   list.sort((a, b) => {
+    if (state.currentModSort === 'owned_desc') {
+      const ownA = getEntityOwnedSummary(state.inventorySnapshot, 'mod', a.slug).total;
+      const ownB = getEntityOwnedSummary(state.inventorySnapshot, 'mod', b.slug).total;
+      if (ownB !== ownA) return ownB - ownA;
+    }
     const pMaxA = getItemPrice(a.slug, a.maxRank, state.prices, priceType) ?? -1;
     const pMaxB = getItemPrice(b.slug, b.maxRank, state.prices, priceType) ?? -1;
     const p0A = getItemPrice(a.slug, 0, state.prices, priceType) ?? -1;
@@ -615,59 +1119,76 @@ function renderModsView() {
 
   elements.filterResultCount.textContent = `共 ${list.length} 个具备掉落来源的 Mod`;
 
-  // 渲染前 100 个卡片，其余支持分页或按需滚动
-  const displayList = list.slice(0, 100);
+  if (list.length === 0) {
+    elements.gridView.innerHTML = `
+      <div class="empty-state">
+        <h3>未找到符合条件的 Mod</h3>
+        <p>${state.ownedOnly ? '关闭「只看已拥有」即可浏览全部掉落 Mod。' : '尝试切换稀有度筛选条件。'}</p>
+      </div>
+    `;
+    return;
+  }
+
+  const displayList = list.slice(0, state.modsDisplayLimit);
 
   elements.gridView.innerHTML = displayList.map(m => {
     const entry0 = getPriceEntry(m.slug, 0, state.prices);
     const entryMax = getPriceEntry(m.slug, m.maxRank, state.prices);
     const p0 = getItemPrice(m.slug, 0, state.prices, priceType);
     const pMax = getItemPrice(m.slug, m.maxRank, state.prices, priceType);
+    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'mod', m.slug);
 
     return `
-      <div class="relic-card" data-mod-id="${m.slug}">
-        <div class="card-header">
-          <div class="relic-title-area">
-            <span class="relic-zh-name">${escapeHtml(m.zhName)}</span>
-            <span class="relic-en-name">${escapeHtml(m.name)}</span>
+      <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-mod-id="${m.slug}">
+        <div>
+          <div class="card-header">
+            <div class="relic-title-area">
+              <span class="relic-zh-name">${escapeHtml(m.zhName)}</span>
+              <span class="relic-en-name">${escapeHtml(m.name)}</span>
+            </div>
+            <span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">
+              Rank ${m.maxRank}
+            </span>
           </div>
-          <span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">
-            Rank ${m.maxRank}
-          </span>
+
+          <div class="card-expected-value" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+              <span class="plat-label">0 级参考价格:</span>
+              <span class="plat-badge" style="font-size: 0.95rem;">${formatPriceDisplay(p0, entry0)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+              <span class="plat-label">满级 (Rank ${m.maxRank}) 价格:</span>
+              <span class="plat-badge" style="font-size: 0.95rem; color: var(--gold-light);">${formatPriceDisplay(pMax, entryMax)}</span>
+            </div>
+          </div>
+
+          <div style="font-size: 0.78rem; color: var(--text-muted);">
+            📍 包含 <strong>${m.dropSources.length}</strong> 处掉落来源（敌人/任务）
+          </div>
         </div>
 
-        <div class="card-expected-value" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
-          <div style="display: flex; justify-content: space-between; width: 100%;">
-            <span class="plat-label">0 级参考价格:</span>
-            <span class="plat-badge" style="font-size: 0.95rem;">${formatPriceDisplay(p0, entry0)}</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; width: 100%;">
-            <span class="plat-label">满级 (Rank ${m.maxRank}) 价格:</span>
-            <span class="plat-badge" style="font-size: 0.95rem; color: var(--gold-light);">${formatPriceDisplay(pMax, entryMax)}</span>
-          </div>
-        </div>
-
-        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
-          📍 包含 <strong>${m.dropSources.length}</strong> 处掉落来源（敌人/任务）
-        </div>
+        ${renderCardQuickStepperHtml({ kind: 'mod', id: m.slug, defaultVariant: 'r0' })}
       </div>
     `;
   }).join('');
+
+  if (elements.loadMoreContainer && elements.loadMoreBtn && list.length > displayList.length) {
+    elements.loadMoreContainer.style.display = 'flex';
+    elements.loadMoreBtn.textContent = `加载更多 Mod（已显示 ${displayList.length} / ${list.length}）`;
+  }
 
   elements.gridView.querySelectorAll('[data-mod-id]').forEach(card => {
     card.addEventListener('click', () => {
       openModModal(card.getAttribute('data-mod-id'));
     });
   });
+  bindQuickStepperEvents(elements.gridView);
 }
 
 /* ==========================================================================
    5. 刷取来源视图 (Drop Sources View)
    ========================================================================== */
 function renderSourcesView() {
-  const priceType = state.currentPriceType;
-
-  // 使用纯函数统一进行类型、奖励分类以及 PvP/历史活动模式过滤
   let list = filterSources(state.sources, {
     type: state.currentSourceType,
     category: state.currentSourceCat,
@@ -699,7 +1220,6 @@ function renderSourcesView() {
     }
   }
 
-  // 3. 计算期望白金 (同时计算卖单与买单，分开展示)
   list.forEach(src => {
     if (src.type === 'enemy') {
       src._expSell = calculateEnemyExpectedValue(src.enemyModDropChance, src.rewards, state.prices, { priceType: 'sellMin' });
@@ -710,7 +1230,6 @@ function renderSourcesView() {
     }
   });
 
-  // 4. 排序 (默认推荐使用 confident 未取整值，若无则使用 Raw 值；受污染来源退出收益排序)
   list.sort((a, b) => {
     if (a.contaminated && !b.contaminated) return 1;
     if (!a.contaminated && b.contaminated) return -1;
@@ -730,8 +1249,7 @@ function renderSourcesView() {
 
   elements.filterResultCount.textContent = `共 ${list.length} 处掉落来源`;
 
-  // 渲染前 80 个高期望来源
-  const displayList = list.slice(0, 80);
+  const displayList = list.slice(0, state.sourcesDisplayLimit);
 
   elements.gridView.innerHTML = displayList.map(src => {
     const isEnemy = src.type === 'enemy';
@@ -746,8 +1264,6 @@ function renderSourcesView() {
 
     const buyExpVal = src._expBuy.expectedValue;
     const buyExpStr = buyExpVal !== null ? `${buyExpVal} ☿` : '—';
-    const buyConfVal = src._expBuy.expectedValueConfident;
-    const hasBuyLowConf = src._expBuy.lowConfidenceCount > 0;
 
     let subNote;
     if (isEnemy) {
@@ -777,7 +1293,7 @@ function renderSourcesView() {
 
     let lowConfBadge = '';
     if (hasSellLowConf) {
-      lowConfBadge = `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.72rem;" title="包含有效去重卖家不足 3 人的低置信挂单（warframe.market /top 接口每侧最多返回 5 条在线订单，仅为样本，不代表全市场卖家数）">「低置信」含 ${src._expSell.lowConfidenceCount} 项</span>`;
+      lowConfBadge = `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.72rem;" title="包含有效去重卖家不足 3 人的低置信挂单">「低置信」含 ${src._expSell.lowConfidenceCount} 项</span>`;
     }
 
     return `
@@ -820,11 +1336,347 @@ function renderSourcesView() {
     `;
   }).join('');
 
+  if (elements.loadMoreContainer && elements.loadMoreBtn && list.length > displayList.length) {
+    elements.loadMoreContainer.style.display = 'flex';
+    elements.loadMoreBtn.textContent = `加载更多来源（已显示 ${displayList.length} / ${list.length}）`;
+  }
+
   elements.gridView.querySelectorAll('[data-source-id]').forEach(card => {
     card.addEventListener('click', () => {
       openSourceModal(card.getAttribute('data-source-id'));
     });
   });
+}
+
+/* ==========================================================================
+   6. 统一库存、云同步与截图识别面板 (Inventory View)
+   ========================================================================== */
+function renderInventoryView() {
+  if (!state.catalogLookup) return;
+  const valuation = calculateInventoryValuation(state.inventorySnapshot, state.catalogLookup, state.prices);
+
+  // 1. 更新顶部 KPI
+  if (elements.invKpiPieces) {
+    elements.invKpiPieces.innerHTML = `${valuation.totalPieces} <small>件</small>`;
+  }
+  if (elements.invKpiBreakdown) {
+    const c = valuation.categories;
+    const parts = [
+      c.relic.count > 0 ? `遗物 ${c.relic.count}` : null,
+      c.item.count > 0 ? `Prime部件 ${c.item.count}` : null,
+      c.arcane.count > 0 ? `赋能 ${c.arcane.count}` : null,
+      c.riven.count > 0 ? `紫卡 ${c.riven.count}` : null,
+      c.mod.count > 0 ? `Mod ${c.mod.count}` : null
+    ].filter(Boolean);
+    elements.invKpiBreakdown.textContent = parts.length > 0
+      ? `共 ${valuation.distinctCount} 种条目 · ${parts.join(' · ')}`
+      : '共 0 种条目 · 可在任意卡片点「+ 入库」或使用截图导入';
+  }
+  if (elements.invKpiSell) {
+    elements.invKpiSell.innerHTML = `${valuation.totalSell.toFixed(2)} <small>☿</small>`;
+  }
+  if (elements.invKpiBuy) {
+    elements.invKpiBuy.innerHTML = `${valuation.totalBuy.toFixed(2)} <small>☿</small>`;
+  }
+  if (elements.invKpiUnpriced) {
+    elements.invKpiUnpriced.textContent = valuation.unpricedEntries > 0
+      ? `含 ${valuation.unpricedEntries} 种暂无市场挂单的条目（未计入总价）`
+      : '所有已入库可交易条目均已匹配最新市场价';
+  }
+
+  // 2. 筛选并排序库存列表
+  let list = valuation.items;
+  if (state.invCategory !== 'all') {
+    list = list.filter(it => it.kind === state.invCategory);
+  }
+  if (state.invFilterQuery) {
+    const q = state.invFilterQuery.trim().toLowerCase();
+    list = list.filter(it =>
+      it.zhName.toLowerCase().includes(q) ||
+      it.enName.toLowerCase().includes(q) ||
+      it.id.toLowerCase().includes(q) ||
+      (it.variantLabel && it.variantLabel.toLowerCase().includes(q))
+    );
+  }
+
+  const useBuy = state.currentPriceType === 'buyMax';
+  list.sort((a, b) => {
+    const subA = (useBuy ? a.subtotalBuy : a.subtotalSell) ?? -1;
+    const subB = (useBuy ? b.subtotalBuy : b.subtotalSell) ?? -1;
+    const unitA = (useBuy ? a.unitBuy : a.unitSell) ?? -1;
+    const unitB = (useBuy ? b.unitBuy : b.unitSell) ?? -1;
+
+    if (state.invSort === 'total_desc') return subB - subA || b.qty - a.qty;
+    if (state.invSort === 'unit_desc') return unitB - unitA || b.qty - a.qty;
+    if (state.invSort === 'qty_desc') return b.qty - a.qty || subB - subA;
+    if (state.invSort === 'recent_desc') return (b.updatedAt || 0) - (a.updatedAt || 0);
+    return a.zhName.localeCompare(b.zhName, 'zh-CN');
+  });
+
+  if (!elements.inventoryListContainer) return;
+
+  if (list.length === 0) {
+    elements.inventoryListContainer.innerHTML = `
+      <div class="empty-state">
+        <h3>${valuation.totalPieces === 0 ? '你的库存还是空的' : '没有符合筛选条件的库存藏品'}</h3>
+        <p>${valuation.totalPieces === 0
+          ? '可以在上方上传/粘贴游戏截图一键识别入库、输入已有恢复码找回跨设备库存，或在遗物/赋能/紫卡卡片上点击「+ 入库」。'
+          : '请尝试切换分类标签或清空库存筛选词。'}</p>
+      </div>
+    `;
+    return;
+  }
+
+  const kindTagMap = {
+    relic: { text: '遗物', cls: 'tag-relic' },
+    item: { text: 'Prime 部件', cls: 'tag-item' },
+    arcane: { text: '赋能', cls: 'tag-arcane' },
+    riven: { text: '未开紫卡', cls: 'tag-riven' },
+    mod: { text: 'Mod', cls: 'tag-mod' }
+  };
+
+  elements.inventoryListContainer.innerHTML = list.map(item => {
+    const kTag = kindTagMap[item.kind] || { text: item.kind, cls: 'tag-item' };
+    const unitVal = useBuy ? item.unitBuy : item.unitSell;
+    const subVal = useBuy ? item.subtotalBuy : item.subtotalSell;
+    const unitDisplay = item.isExpectedVal
+      ? (unitVal !== null ? `${unitVal} ☿ (单开期望)` : '—')
+      : formatPriceDisplay(unitVal, item.priceEntry);
+    const subDisplay = subVal !== null ? `${subVal.toFixed(2)} ☿` : '—';
+
+    return `
+      <div class="inv-item-card" data-entry-key="${escapeHtml(item.key)}">
+        <div class="inv-item-top">
+          <div style="min-width: 0;">
+            <div class="inv-item-title" data-open-kind="${item.kind}" data-open-id="${escapeHtml(item.id)}">
+              ${escapeHtml(item.zhName)}
+            </div>
+            <div class="inv-item-en">${escapeHtml(item.enName)}</div>
+          </div>
+          <div style="display: flex; gap: 0.35rem; align-items: center; flex-shrink: 0;">
+            ${item.variantLabel ? `<span class="badge" style="background: rgba(255,255,255,0.06); color: var(--gold-light); border: 1px solid var(--border-subtle);">${escapeHtml(item.variantLabel)}</span>` : ''}
+            <span class="candidate-tag ${kTag.cls}">${kTag.text}</span>
+          </div>
+        </div>
+
+        <div class="inv-item-valuation">
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.74rem;">单件: </span>
+            <span style="color: var(--text-secondary); font-weight: 600;">${unitDisplay}</span>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.74rem;">小计: </span>
+            <strong style="color: var(--gold-light); font-size: 0.94rem;">${subDisplay}</strong>
+          </div>
+        </div>
+
+        <div class="inv-item-bottom">
+          <button type="button" class="btn-text-link" style="color: #fca5a5;" data-remove-kind="${item.kind}" data-remove-id="${escapeHtml(item.id)}" data-remove-variant="${escapeHtml(item.variant)}">
+            移除
+          </button>
+          <div class="qty-stepper">
+            <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="${item.kind}" data-inv-id="${escapeHtml(item.id)}" data-inv-variant="${escapeHtml(item.variant)}" aria-label="减少">−</button>
+            <input
+              type="number"
+              min="0"
+              max="999999"
+              class="inv-qty-input"
+              value="${item.qty}"
+              data-set-kind="${item.kind}"
+              data-set-id="${escapeHtml(item.id)}"
+              data-set-variant="${escapeHtml(item.variant)}"
+              aria-label="编辑数量"
+            >
+            <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="${item.kind}" data-inv-id="${escapeHtml(item.id)}" data-inv-variant="${escapeHtml(item.variant)}" aria-label="增加">+</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  bindQuickStepperEvents(elements.inventoryListContainer, { rerenderGrid: true });
+
+  // 点击标题打开对应详情弹窗
+  elements.inventoryListContainer.querySelectorAll('[data-open-kind]').forEach(el => {
+    el.addEventListener('click', () => {
+      const k = el.getAttribute('data-open-kind');
+      const id = el.getAttribute('data-open-id');
+      if (k === 'relic') openRelicModal(id);
+      else if (k === 'item') openItemModal(id);
+      else if (k === 'arcane') openArcaneModal(id);
+      else if (k === 'riven') openRivenModal(id);
+      else if (k === 'mod') openModModal(id);
+    });
+  });
+
+  // 直接输入数字设置数量
+  elements.inventoryListContainer.querySelectorAll('.inv-qty-input').forEach(inp => {
+    inp.addEventListener('change', (e) => {
+      const kind = inp.getAttribute('data-set-kind');
+      const id = inp.getAttribute('data-set-id');
+      const variant = inp.getAttribute('data-set-variant') || '';
+      const val = Math.max(0, Math.floor(Number(e.target.value) || 0));
+      mutateInventory((snap) => setEntryQuantity(snap, {
+        kind,
+        id,
+        variant,
+        qty: val,
+        deviceLabel: detectDeviceLabel()
+      }));
+    });
+  });
+
+  // 移除单条
+  elements.inventoryListContainer.querySelectorAll('[data-remove-kind]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const kind = btn.getAttribute('data-remove-kind');
+      const id = btn.getAttribute('data-remove-id');
+      const variant = btn.getAttribute('data-remove-variant') || '';
+      mutateInventory((snap) => setEntryQuantity(snap, {
+        kind,
+        id,
+        variant,
+        qty: 0,
+        deviceLabel: detectDeviceLabel()
+      }));
+    });
+  });
+}
+
+/**
+ * 渲染截图/文本识别预览暂存表格
+ */
+function renderImportStagingTable() {
+  if (!elements.importStagingBox || !elements.stagingTbody) return;
+  const rows = state.stagedImports;
+  const unmatched = state.stagedUnmatched;
+
+  if (rows.length === 0 && unmatched.length === 0) {
+    elements.importStagingBox.style.display = 'none';
+    return;
+  }
+
+  elements.importStagingBox.style.display = 'flex';
+  const totalPieces = rows.reduce((acc, r) => acc + (Number(r.qty) || 0), 0);
+  elements.stagingSummaryTitle.textContent = `识别到 ${rows.length} 种物品（合计 ${totalPieces} 件）`;
+
+  elements.stagingTbody.innerHTML = rows.map((row, idx) => {
+    let variantCell = '<span style="color: var(--text-muted);">标准</span>';
+    if (row.kind === 'relic') {
+      variantCell = `
+        <select class="select-control input-sm" data-stage-variant-idx="${idx}">
+          ${RELIC_REFINEMENTS.map(ref => `<option value="${ref}" ${row.variant === ref ? 'selected' : ''}>${REFINEMENT_LABELS_ZH[ref]}</option>`).join('')}
+        </select>
+      `;
+    } else if (row.kind === 'arcane' || row.kind === 'mod') {
+      const maxR = row.maxRank || 5;
+      variantCell = `
+        <select class="select-control input-sm" data-stage-variant-idx="${idx}">
+          <option value="r0" ${row.variant === 'r0' ? 'selected' : ''}>0 级 (R0)</option>
+          <option value="r${maxR}" ${row.variant === `r${maxR}` ? 'selected' : ''}>满级 (R${maxR})</option>
+        </select>
+      `;
+    }
+
+    return `
+      <tr>
+        <td>
+          <div style="font-weight: 600; color: var(--text-primary);">${escapeHtml(row.zhName)}</div>
+          <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(row.enName)}</div>
+        </td>
+        <td>${variantCell}</td>
+        <td>
+          <input type="number" min="1" max="99999" class="staging-qty-input" data-stage-qty-idx="${idx}" value="${row.qty}">
+        </td>
+        <td style="text-align: right;">
+          <button type="button" class="btn-text-link" style="color: #fca5a5;" data-stage-del-idx="${idx}">✕</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  if (elements.stagingUnmatchedNote) {
+    if (unmatched.length > 0) {
+      elements.stagingUnmatchedNote.style.display = 'block';
+      elements.stagingUnmatchedNote.textContent = `已自动过滤 ${unmatched.length} 行非物品文本/未匹配行：${unmatched.slice(0, 4).join(' · ')}${unmatched.length > 4 ? ' ...' : ''}`;
+    } else {
+      elements.stagingUnmatchedNote.style.display = 'none';
+    }
+  }
+
+  elements.stagingTbody.querySelectorAll('[data-stage-variant-idx]').forEach(sel => {
+    sel.addEventListener('change', (e) => {
+      const i = Number(sel.getAttribute('data-stage-variant-idx'));
+      if (state.stagedImports[i]) state.stagedImports[i].variant = e.target.value;
+    });
+  });
+
+  elements.stagingTbody.querySelectorAll('[data-stage-qty-idx]').forEach(inp => {
+    inp.addEventListener('change', (e) => {
+      const i = Number(inp.getAttribute('data-stage-qty-idx'));
+      if (state.stagedImports[i]) {
+        state.stagedImports[i].qty = Math.max(1, Math.min(99999, Math.floor(Number(e.target.value) || 1)));
+        renderImportStagingTable();
+      }
+    });
+  });
+
+  elements.stagingTbody.querySelectorAll('[data-stage-del-idx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.getAttribute('data-stage-del-idx'));
+      state.stagedImports.splice(i, 1);
+      renderImportStagingTable();
+    });
+  });
+}
+
+async function handleScreenshotFiles(files) {
+  const imageFiles = Array.from(files || []).filter(f => f.type && f.type.startsWith('image/'));
+  if (imageFiles.length === 0) return;
+
+  if (state.activeView !== 'inventory') {
+    switchView('inventory');
+  }
+
+  if (elements.ocrProgressBox) {
+    elements.ocrProgressBox.style.display = 'block';
+    elements.ocrProgressFill.style.width = '8%';
+    elements.ocrProgressText.textContent = '正在准备截图识别...';
+  }
+
+  try {
+    const recognizedText = await recognizeInventoryScreenshots(imageFiles, {
+      onProgress: ({ progress, message }) => {
+        if (elements.ocrProgressBox) {
+          elements.ocrProgressFill.style.width = `${Math.max(8, Math.round(progress * 100))}%`;
+          elements.ocrProgressText.textContent = message;
+        }
+      }
+    });
+
+    if (elements.textareaImportRaw) {
+      elements.textareaImportRaw.value = recognizedText.trim();
+    }
+
+    const parsed = parseInventoryText(recognizedText, state.importMatcher);
+    state.stagedImports = parsed.matched;
+    state.stagedUnmatched = parsed.unmatched;
+    renderImportStagingTable();
+
+    if (parsed.matched.length > 0) {
+      showToast(`📸 已从截图识别出 ${parsed.matched.length} 种物品，请确认数量后导入`, 'gold', 3500);
+    } else {
+      showToast('未能从截图中自动匹配到已知物品，可在文本框微调后重试', 'error', 3800);
+      const details = document.getElementById('text-import-details');
+      if (details) details.open = true;
+    }
+  } catch (err) {
+    showToast(err.message || '截图识别失败', 'error', 4200);
+  } finally {
+    setTimeout(() => {
+      if (elements.ocrProgressBox) elements.ocrProgressBox.style.display = 'none';
+    }, 600);
+  }
 }
 
 /* ==========================================================================
@@ -848,9 +1700,9 @@ export function openRelicModal(relicId) {
   if (relic.dataConflict) {
     badgeHtml = `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);" title="${escapeHtml(relic.dataConflictNote || '')}">⚠️ 资料冲突</span>`;
   } else if (relic.unlisted) {
-    badgeHtml = `<span class="badge badge-unlisted" title="${relic.statusReason}">特殊来源 (永不入库)</span>`;
+    badgeHtml = `<span class="badge badge-unlisted" title="${escapeHtml(relic.statusReason || '')}">特殊来源 (永不入库)</span>`;
   } else if (relic.conflict) {
-    badgeHtml = `<span class="badge badge-conflict" title="${relic.conflictNote}">⚠️ 状态存疑</span>`;
+    badgeHtml = `<span class="badge badge-conflict" title="${escapeHtml(relic.conflictNote || '')}">⚠️ 状态存疑</span>`;
   } else if (!relic.vaulted) {
     badgeHtml = `<span class="badge badge-obtainable">可获取</span>`;
   } else {
@@ -865,6 +1717,28 @@ export function openRelicModal(relicId) {
     </div>
     <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
       纪元: <strong>${relic.tierZh} (${relic.tier})</strong> · 中文来源: ${relic.zhSource}
+    </div>
+  `;
+
+  // 四档精炼快捷库存条
+  const relicInvBarHtml = `
+    <div class="modal-inv-bar">
+      <span class="modal-inv-bar-label">🎒 我的遗物库存（实时云同步）：</span>
+      <div class="modal-inv-variants">
+        ${RELIC_REFINEMENTS.map(ref => {
+          const q = getEntryQuantity(state.inventorySnapshot, 'relic', relic.id, ref);
+          return `
+            <div class="modal-variant-chip">
+              <span>${REFINEMENT_LABELS_ZH[ref]}</span>
+              <div class="qty-stepper">
+                <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="relic" data-inv-id="${escapeHtml(relic.id)}" data-inv-variant="${ref}">−</button>
+                <span class="qty-step-val">${q}</span>
+                <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="relic" data-inv-id="${escapeHtml(relic.id)}" data-inv-variant="${ref}">+</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
     </div>
   `;
 
@@ -900,6 +1774,7 @@ export function openRelicModal(relicId) {
 
   const rowsHtml = relic.rewards.map(rew => {
     const slug = rew.marketSlug;
+    const itemKey = slug && state.items[slug] ? slug : null;
     const isUntrad = isUntradeableItem(rew);
     const priceEntry = slug ? getPriceEntry(slug, null, state.prices) : null;
     let priceCellHtml;
@@ -912,6 +1787,17 @@ export function openRelicModal(relicId) {
       const buyPrice = priceEntry?.buyMax !== null && priceEntry?.buyMax !== undefined ? `${priceEntry.buyMax} ☿` : '<span style="color: var(--text-muted); font-size: 0.85em;">暂无挂单</span>';
       priceCellHtml = `${sellPrice} / <span style="font-size: 0.85rem; color: var(--text-muted);">${buyPrice}</span>`;
     }
+
+    const partQty = itemKey ? getEntryQuantity(state.inventorySnapshot, 'item', itemKey, '') : 0;
+    const partStepperHtml = itemKey && !isUntrad
+      ? `
+        <div class="qty-stepper">
+          <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="item" data-inv-id="${escapeHtml(itemKey)}" data-inv-variant="">−</button>
+          <span class="qty-step-val">${partQty}</span>
+          <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="item" data-inv-id="${escapeHtml(itemKey)}" data-inv-variant="">+</button>
+        </div>
+      `
+      : '<span style="color: var(--text-muted); font-size: 0.75rem;">—</span>';
 
     return `
       <tr>
@@ -935,6 +1821,7 @@ export function openRelicModal(relicId) {
         <td>${rew.chances.exceptional !== null ? `${rew.chances.exceptional}%` : '不适用'}</td>
         <td>${rew.chances.flawless !== null ? `${rew.chances.flawless}%` : '不适用'}</td>
         <td style="font-weight: 600; color: var(--cyan-primary);">${rew.chances.radiant !== null ? `${rew.chances.radiant}%` : '不适用'}</td>
+        <td>${partStepperHtml}</td>
       </tr>
     `;
   }).join('');
@@ -945,11 +1832,12 @@ export function openRelicModal(relicId) {
     return expObj.expectedValue !== null ? `${expObj.expectedValue} ☿` : '—';
   };
   const missingIntact = expValues.intact.missingCount;
-  const missingWarning = expValues.intact.incomplete 
+  const missingWarning = expValues.intact.incomplete
     ? `<div class="dashboard-note warning-text">⚠️ 「不完整估值」遗物中有 ${missingIntact} 个可交易奖励暂无市场挂单，已计价概率合计 ${expValues.intact.pricedProbability}%。</div>`
     : '';
 
   elements.modalBodyContent.innerHTML = `
+    ${relicInvBarHtml}
     ${alertBanner}
 
     <div style="overflow-x: auto;">
@@ -963,6 +1851,7 @@ export function openRelicModal(relicId) {
             <th>优良</th>
             <th>无暇</th>
             <th>光辉</th>
+            <th>部件库存</th>
           </tr>
         </thead>
         <tbody>
@@ -999,7 +1888,7 @@ export function openRelicModal(relicId) {
       </div>
 
       ${missingWarning}
-      <div class="dashboard-note" style="margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
+      <div class="dashboard-note">
         💡 价格取 warframe.market /v2/orders/item/{slug}/top 返回订单中的最低卖价/最高收购价，仅代表抓取时刻；遗物期望值不含 Forma 等不可交易物。
       </div>
     </div>
@@ -1011,6 +1900,7 @@ export function openRelicModal(relicId) {
     });
   });
 
+  bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
   elements.detailModal.classList.add('active');
 }
 
@@ -1027,6 +1917,7 @@ export function openItemModal(itemKey) {
   const priceEntry = item.marketSlug ? getPriceEntry(item.marketSlug, null, state.prices) : null;
   const sellMin = formatPriceDisplay(priceEntry?.sellMin, priceEntry);
   const buyMax = formatPriceDisplay(priceEntry?.buyMax, priceEntry);
+  const ownedQty = getEntryQuantity(state.inventorySnapshot, 'item', itemKey, '');
 
   elements.modalHeaderContent.innerHTML = `
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
@@ -1038,26 +1929,41 @@ export function openItemModal(itemKey) {
     </div>
   `;
 
-  const relicRows = (item.relics || []).map(r => `
-    <tr>
-      <td>
-        <a class="item-link relic-nav-link" data-relic-id="${r.relicId}">
-          ${escapeHtml(r.relicZhName)} (${escapeHtml(r.relicName)})
-        </a>
-      </td>
-      <td>${r.tierZh} (${r.tier})</td>
-      <td>
-        <span class="badge ${r.unlisted ? 'badge-unlisted' : (!r.vaulted ? 'badge-obtainable' : 'badge-vaulted')}">
-          ${r.unlisted ? '特殊来源' : (!r.vaulted ? '可获取' : '已入库')}
-        </span>
-      </td>
-      <td>${r.quantity > 1 ? `<span class="quantity-tag">×${r.quantity}</span>` : ''}${formatRarity(r.rarity)}</td>
-      <td>${r.chances.intact}%</td>
-      <td>${r.chances.radiant}%</td>
-    </tr>
-  `).join('');
+  const relicRows = (item.relics || []).map(r => {
+    const ownedRelic = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.relicId);
+    return `
+      <tr>
+        <td>
+          <a class="item-link relic-nav-link" data-relic-id="${r.relicId}">
+            ${escapeHtml(r.relicZhName)} (${escapeHtml(r.relicName)})
+          </a>
+          ${ownedRelic.total > 0 ? `<span class="badge" style="margin-left: 0.35rem; background: var(--gold-soft); color: var(--gold-light);">库存 ×${ownedRelic.total}</span>` : ''}
+        </td>
+        <td>${r.tierZh} (${r.tier})</td>
+        <td>
+          <span class="badge ${r.unlisted ? 'badge-unlisted' : (!r.vaulted ? 'badge-obtainable' : 'badge-vaulted')}">
+            ${r.unlisted ? '特殊来源' : (!r.vaulted ? '可获取' : '已入库')}
+          </span>
+        </td>
+        <td>${r.quantity > 1 ? `<span class="quantity-tag">×${r.quantity}</span>` : ''}${formatRarity(r.rarity)}</td>
+        <td>${r.chances.intact}%</td>
+        <td>${r.chances.radiant}%</td>
+      </tr>
+    `;
+  }).join('');
 
   elements.modalBodyContent.innerHTML = `
+    <div class="modal-inv-bar">
+      <span class="modal-inv-bar-label">🎒 我的部件库存：</span>
+      <div class="modal-inv-variants">
+        <div class="qty-stepper">
+          <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="item" data-inv-id="${escapeHtml(itemKey)}" data-inv-variant="">−</button>
+          <span class="qty-step-val">${ownedQty}</span>
+          <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="item" data-inv-id="${escapeHtml(itemKey)}" data-inv-variant="">+</button>
+        </div>
+      </div>
+    </div>
+
     <div class="item-price-box">
       <div class="price-metric">
         <div class="metric-label">当前最低卖价</div>
@@ -1097,6 +2003,7 @@ export function openItemModal(itemKey) {
     });
   });
 
+  bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
   elements.detailModal.classList.add('active');
 }
 
@@ -1123,6 +2030,9 @@ export function openArcaneModal(slug) {
   const perR0Sell = (N !== null && pMaxSell !== null) ? Number((pMaxSell / N).toFixed(2)) : null;
   const perR0Buy = (N !== null && pMaxBuy !== null) ? Number((pMaxBuy / N).toFixed(2)) : null;
 
+  const qtyR0 = getEntryQuantity(state.inventorySnapshot, 'arcane', slug, 'r0');
+  const qtyMax = getEntryQuantity(state.inventorySnapshot, 'arcane', slug, `r${arc.maxRank}`);
+
   const dropSourcesHtml = renderDropSourcesGrouped(arc.dropSources, {
     itemType: 'arcane',
     showRotation: true,
@@ -1141,6 +2051,28 @@ export function openArcaneModal(slug) {
   `;
 
   elements.modalBodyContent.innerHTML = `
+    <div class="modal-inv-bar">
+      <span class="modal-inv-bar-label">🎒 我的赋能库存：</span>
+      <div class="modal-inv-variants">
+        <div class="modal-variant-chip">
+          <span>0 级 (R0)</span>
+          <div class="qty-stepper">
+            <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="arcane" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r0">−</button>
+            <span class="qty-step-val">${qtyR0}</span>
+            <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="arcane" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r0">+</button>
+          </div>
+        </div>
+        <div class="modal-variant-chip">
+          <span>满级 (R${arc.maxRank})</span>
+          <div class="qty-stepper">
+            <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="arcane" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r${arc.maxRank}">−</button>
+            <span class="qty-step-val">${qtyMax}</span>
+            <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="arcane" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r${arc.maxRank}">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="item-price-box">
       <div class="price-metric">
         <div class="metric-label">0 级参考价格</div>
@@ -1167,6 +2099,7 @@ export function openArcaneModal(slug) {
     });
   });
 
+  bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
   elements.detailModal.classList.add('active');
 }
 
@@ -1182,6 +2115,7 @@ export function openRivenModal(slug) {
 
   const rivenEntry = getPriceEntry(slug, null, state.prices);
   const price = rivenEntry ? rivenEntry[state.currentPriceType] : null;
+  const ownedQty = getEntryQuantity(state.inventorySnapshot, 'riven', slug, '');
 
   const dropSourcesHtml = renderDropSourcesGrouped(riv.dropSources, {
     itemType: 'riven',
@@ -1201,6 +2135,15 @@ export function openRivenModal(slug) {
   `;
 
   elements.modalBodyContent.innerHTML = `
+    <div class="modal-inv-bar">
+      <span class="modal-inv-bar-label">🎒 我的未开紫卡库存：</span>
+      <div class="qty-stepper">
+        <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="riven" data-inv-id="${escapeHtml(slug)}" data-inv-variant="">−</button>
+        <span class="qty-step-val">${ownedQty}</span>
+        <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="riven" data-inv-id="${escapeHtml(slug)}" data-inv-variant="">+</button>
+      </div>
+    </div>
+
     <div class="item-price-box">
       <div class="price-metric">
         <div class="metric-label">当前参考市场价格</div>
@@ -1219,6 +2162,7 @@ export function openRivenModal(slug) {
     });
   });
 
+  bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
   elements.detailModal.classList.add('active');
 }
 
@@ -1236,6 +2180,9 @@ export function openModModal(slug) {
   const entryMax = getPriceEntry(slug, mod.maxRank, state.prices);
   const p0 = getItemPrice(slug, 0, state.prices, state.currentPriceType);
   const pMax = getItemPrice(slug, mod.maxRank, state.prices, state.currentPriceType);
+
+  const qtyR0 = getEntryQuantity(state.inventorySnapshot, 'mod', slug, 'r0');
+  const qtyMax = getEntryQuantity(state.inventorySnapshot, 'mod', slug, `r${mod.maxRank}`);
 
   const dropSourcesHtml = renderDropSourcesGrouped(mod.dropSources, {
     itemType: 'mod',
@@ -1256,6 +2203,30 @@ export function openModModal(slug) {
   `;
 
   elements.modalBodyContent.innerHTML = `
+    <div class="modal-inv-bar">
+      <span class="modal-inv-bar-label">🎒 我的 Mod 库存：</span>
+      <div class="modal-inv-variants">
+        <div class="modal-variant-chip">
+          <span>0 级 (R0)</span>
+          <div class="qty-stepper">
+            <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="mod" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r0">−</button>
+            <span class="qty-step-val">${qtyR0}</span>
+            <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="mod" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r0">+</button>
+          </div>
+        </div>
+        ${mod.maxRank > 0 ? `
+          <div class="modal-variant-chip">
+            <span>满级 (R${mod.maxRank})</span>
+            <div class="qty-stepper">
+              <button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="mod" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r${mod.maxRank}">−</button>
+              <span class="qty-step-val">${qtyMax}</span>
+              <button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="mod" data-inv-id="${escapeHtml(slug)}" data-inv-variant="r${mod.maxRank}">+</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+
     <div class="item-price-box">
       <div class="price-metric">
         <div class="metric-label">0 级参考价格</div>
@@ -1278,6 +2249,7 @@ export function openModModal(slug) {
     });
   });
 
+  bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
   elements.detailModal.classList.add('active');
 }
 
@@ -1293,13 +2265,12 @@ export function openSourceModal(sourceId) {
 
   const isEnemy = src.type === 'enemy';
   const priceType = state.currentPriceType;
-  const expSell = isEnemy 
+  const expSell = isEnemy
     ? calculateEnemyExpectedValue(src.enemyModDropChance, src.rewards, state.prices, { priceType: 'sellMin' })
     : calculateSourceExpectedValue(src.rewards, state.prices, { priceType: 'sellMin' });
-  const expBuy = isEnemy 
+  const expBuy = isEnemy
     ? calculateEnemyExpectedValue(src.enemyModDropChance, src.rewards, state.prices, { priceType: 'buyMax' })
     : calculateSourceExpectedValue(src.rewards, state.prices, { priceType: 'buyMax' });
-  const expData = priceType === 'buyMax' ? expBuy : expSell;
 
   const rows = src.rewards.map(r => {
     const isUntrad = isUntradeableItem(r);
@@ -1320,12 +2291,9 @@ export function openSourceModal(sourceId) {
       }
     }
 
-    let priceDisplay;
-    if (isUntrad) {
-      priceDisplay = '<span style="color: var(--text-muted);">不可交易 (0 ☿)</span>';
-    } else {
-      priceDisplay = formatPriceDisplay(price, priceEntry);
-    }
+    const priceDisplay = isUntrad
+      ? '<span style="color: var(--text-muted);">不可交易 (0 ☿)</span>'
+      : formatPlat(price, ' ☿', priceEntry);
 
     return `
       <tr>
@@ -1590,15 +2558,18 @@ export function openSourceModal(sourceId) {
 function closeModal() {
   elements.detailModal.classList.remove('active');
   state.activeModal = null;
-  history.pushState(null, '', window.location.pathname);
+  const viewHash = state.activeView !== 'relics' ? `#view=${state.activeView}` : window.location.pathname;
+  history.pushState(null, '', viewHash);
 }
 
 /**
- * 全局搜索输入与下拉候选
+ * 全局搜索输入与下拉候选（支持键盘上下选择与直接 +1 入库）
  */
 function handleSearchInput(e) {
   const query = e.target.value.trim();
+  state.searchSelectedIdx = -1;
   elements.searchClearBtn.style.display = query ? 'block' : 'none';
+  if (elements.searchShortcutHint) elements.searchShortcutHint.style.display = query ? 'none' : '';
 
   if (!query) {
     elements.searchDropdown.classList.remove('active');
@@ -1626,37 +2597,68 @@ function handleSearchInput(e) {
     source: { text: '来源', cls: 'tag-source' }
   };
 
-  elements.searchDropdown.innerHTML = results.map(item => {
+  elements.searchDropdown.innerHTML = results.map((item) => {
     const metaTag = tagMap[item.type] || { text: '条目', cls: 'tag-item' };
+    const canStock = item.type !== 'source';
+    const owned = canStock ? getEntityOwnedSummary(state.inventorySnapshot, item.type, item.id).total : 0;
+    const defVariant = item.type === 'relic' ? 'intact' : ((item.type === 'arcane' || item.type === 'mod') ? 'r0' : '');
+
     return `
-      <div class="search-item-candidate" data-type="${item.type}" data-id="${item.id}">
+      <div class="search-item-candidate" data-type="${item.type}" data-id="${escapeHtml(item.id)}">
         <div class="candidate-info">
-          <span class="candidate-title">${escapeHtml(item.zhName || item.name)}</span>
+          <span class="candidate-title">${escapeHtml(item.zhName || item.name)}${owned > 0 ? ` <span style="color: var(--gold-light); font-size: 0.75rem;">(已拥有 ×${owned})</span>` : ''}</span>
           <span class="candidate-sub">${escapeHtml(item.name)}</span>
         </div>
-        <span class="candidate-tag ${metaTag.cls}">${metaTag.text}</span>
+        <div class="candidate-right">
+          ${canStock ? `<button type="button" class="qty-add-quick-btn" data-stop-card="1" data-search-add-kind="${item.type}" data-search-add-id="${escapeHtml(item.id)}" data-search-add-var="${defVariant}">+1</button>` : ''}
+          <span class="candidate-tag ${metaTag.cls}">${metaTag.text}</span>
+        </div>
       </div>
     `;
   }).join('');
 
   elements.searchDropdown.classList.add('active');
 
-  elements.searchDropdown.querySelectorAll('.search-item-candidate').forEach(cand => {
-    cand.addEventListener('click', () => {
-      const type = cand.getAttribute('data-type');
-      const id = cand.getAttribute('data-id');
-      elements.searchDropdown.classList.remove('active');
-      elements.searchInput.value = '';
-      elements.searchClearBtn.style.display = 'none';
-
-      if (type === 'relic') openRelicModal(id);
-      else if (type === 'arcane') openArcaneModal(id);
-      else if (type === 'riven') openRivenModal(id);
-      else if (type === 'mod') openModModal(id);
-      else if (type === 'source') openSourceModal(id);
-      else openItemModal(id);
+  elements.searchDropdown.querySelectorAll('[data-search-add-kind]').forEach(btn => {
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const k = btn.getAttribute('data-search-add-kind');
+      const id = btn.getAttribute('data-search-add-id');
+      const v = btn.getAttribute('data-search-add-var') || '';
+      mutateInventory((snap) => adjustEntryQuantity(snap, {
+        kind: k,
+        id,
+        variant: v,
+        delta: 1,
+        deviceLabel: detectDeviceLabel()
+      }));
+      showToast('🎒 已 +1 加入我的库存', 'gold', 1800);
+      handleSearchInput({ target: elements.searchInput });
     });
   });
+
+  elements.searchDropdown.querySelectorAll('.search-item-candidate').forEach(cand => {
+    cand.addEventListener('click', () => {
+      openSearchCandidate(cand);
+    });
+  });
+}
+
+function openSearchCandidate(cand) {
+  if (!cand) return;
+  const type = cand.getAttribute('data-type');
+  const id = cand.getAttribute('data-id');
+  elements.searchDropdown.classList.remove('active');
+  elements.searchInput.value = '';
+  elements.searchClearBtn.style.display = 'none';
+  if (elements.searchShortcutHint) elements.searchShortcutHint.style.display = '';
+
+  if (type === 'relic') openRelicModal(id);
+  else if (type === 'arcane') openArcaneModal(id);
+  else if (type === 'riven') openRivenModal(id);
+  else if (type === 'mod') openModModal(id);
+  else if (type === 'source') openSourceModal(id);
+  else openItemModal(id);
 }
 
 /**
@@ -1686,13 +2688,51 @@ function handleHashRouting() {
 }
 
 /**
+ * 复制文本到剪贴板
+ */
+async function copyToClipboard(text, successMsg = '已复制到剪贴板') {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg, 'success');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(successMsg, 'success');
+  }
+}
+
+/**
  * 设置各类事件监听
  */
 function setupEventListeners() {
+  // 品牌标题与顶部云同步按钮
+  if (elements.siteBrandHome) {
+    elements.siteBrandHome.addEventListener('click', () => {
+      switchView('relics');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if (elements.headerSyncBtn) {
+    elements.headerSyncBtn.addEventListener('click', () => {
+      switchView('inventory');
+      window.location.hash = 'view=inventory';
+    });
+  }
+
   // 顶部分类导航切换
   elements.mainNav.querySelectorAll('.nav-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      switchView(btn.getAttribute('data-view'));
+      const v = btn.getAttribute('data-view');
+      switchView(v);
+      if (v === 'inventory') {
+        history.replaceState(null, '', '#view=inventory');
+      } else if (window.location.hash.startsWith('#view=')) {
+        history.replaceState(null, '', window.location.pathname);
+      }
     });
   });
 
@@ -1712,12 +2752,21 @@ function setupEventListeners() {
     renderCurrentView();
   });
 
+  // 只看已拥有开关
+  if (elements.ownedOnlyToggle) {
+    elements.ownedOnlyToggle.addEventListener('change', (e) => {
+      state.ownedOnly = e.target.checked;
+      renderCurrentView();
+    });
+  }
+
   // 来源奖励分类切换
   elements.sourceCatTabs.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       elements.sourceCatTabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.currentSourceCat = btn.getAttribute('data-scat');
+      state.sourcesDisplayLimit = PAGE_STEP_SOURCES;
       renderCurrentView();
     });
   });
@@ -1738,16 +2787,18 @@ function setupEventListeners() {
       elements.sourceTypeFilters.querySelectorAll('.tier-btn[data-stype]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.currentSourceType = btn.getAttribute('data-stype');
+      state.sourcesDisplayLimit = PAGE_STEP_SOURCES;
       renderCurrentView();
     });
   });
 
-  // PvP 切换按钮 (点击只看 PvP 来源，再点回到非 PvP 视图；与历史活动互斥)
+  // PvP 切换按钮
   if (elements.pvpFilterBtn) {
     elements.pvpFilterBtn.addEventListener('click', () => {
       const updated = togglePvpFilter(state);
       state.sourcePvpOnly = updated.sourcePvpOnly;
       state.sourceHistoricalOnly = updated.sourceHistoricalOnly;
+      state.sourcesDisplayLimit = PAGE_STEP_SOURCES;
       elements.pvpFilterBtn.classList.toggle('active', state.sourcePvpOnly);
       elements.pvpFilterBtn.classList.toggle('pvp-active', state.sourcePvpOnly);
       if (elements.historicalFilterBtn) {
@@ -1757,12 +2808,13 @@ function setupEventListeners() {
     });
   }
 
-  // 历史活动切换按钮 (点击只看历史活动来源，再点回到默认视图；与 PvP 互斥)
+  // 历史活动切换按钮
   if (elements.historicalFilterBtn) {
     elements.historicalFilterBtn.addEventListener('click', () => {
       const updated = toggleHistoricalFilter(state);
       state.sourceHistoricalOnly = updated.sourceHistoricalOnly;
       state.sourcePvpOnly = updated.sourcePvpOnly;
+      state.sourcesDisplayLimit = PAGE_STEP_SOURCES;
       elements.historicalFilterBtn.classList.toggle('active', state.sourceHistoricalOnly);
       if (elements.pvpFilterBtn) {
         elements.pvpFilterBtn.classList.toggle('active', state.sourcePvpOnly);
@@ -1778,9 +2830,22 @@ function setupEventListeners() {
       elements.modRarityFilters.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.currentModRarity = btn.getAttribute('data-mrarity');
+      state.modsDisplayLimit = PAGE_STEP_MODS;
       renderCurrentView();
     });
   });
+
+  // 加载更多按钮
+  if (elements.loadMoreBtn) {
+    elements.loadMoreBtn.addEventListener('click', () => {
+      if (state.activeView === 'mods') {
+        state.modsDisplayLimit += PAGE_STEP_MODS;
+      } else if (state.activeView === 'sources') {
+        state.sourcesDisplayLimit += PAGE_STEP_SOURCES;
+      }
+      renderCurrentView();
+    });
+  }
 
   // 排序下拉
   elements.sortSelect.addEventListener('change', (e) => {
@@ -1797,21 +2862,37 @@ function setupEventListeners() {
     state.currentPriceType = e.target.checked ? 'buyMax' : 'sellMin';
     elements.priceModeLabel.textContent = e.target.checked ? '价格基准: 最高收购价' : '价格基准: 最低卖价';
     renderCurrentView();
-    if (state.activeModal) {
-      const { type, id } = state.activeModal;
-      if (type === 'relic') openRelicModal(id);
-      else if (type === 'arcane') openArcaneModal(id);
-      else if (type === 'riven') openRivenModal(id);
-      else if (type === 'mod') openModModal(id);
-      else if (type === 'source') openSourceModal(id);
+    if (state.activeModal) reopenActiveModal();
+  });
+
+  // 搜索输入与键盘快捷键
+  elements.searchInput.addEventListener('input', handleSearchInput);
+  elements.searchInput.addEventListener('keydown', (e) => {
+    if (!elements.searchDropdown.classList.contains('active')) return;
+    const cands = Array.from(elements.searchDropdown.querySelectorAll('.search-item-candidate'));
+    if (cands.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      state.searchSelectedIdx = (state.searchSelectedIdx + 1) % cands.length;
+      cands.forEach((c, i) => c.classList.toggle('selected', i === state.searchSelectedIdx));
+      cands[state.searchSelectedIdx]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      state.searchSelectedIdx = (state.searchSelectedIdx - 1 + cands.length) % cands.length;
+      cands.forEach((c, i) => c.classList.toggle('selected', i === state.searchSelectedIdx));
+      cands[state.searchSelectedIdx]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = cands[state.searchSelectedIdx >= 0 ? state.searchSelectedIdx : 0];
+      openSearchCandidate(target);
     }
   });
 
-  // 搜索事件
-  elements.searchInput.addEventListener('input', handleSearchInput);
   elements.searchClearBtn.addEventListener('click', () => {
     elements.searchInput.value = '';
     elements.searchClearBtn.style.display = 'none';
+    if (elements.searchShortcutHint) elements.searchShortcutHint.style.display = '';
     elements.searchDropdown.classList.remove('active');
   });
 
@@ -1828,6 +2909,16 @@ function setupEventListeners() {
   });
 
   document.addEventListener('keydown', (e) => {
+    // 全局 "/" 或 Ctrl+K / Cmd+K 聚焦搜索框
+    const tag = document.activeElement?.tagName;
+    const isEditing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (!isEditing && e.key === '/')) {
+      e.preventDefault();
+      elements.searchInput.focus();
+      elements.searchInput.select();
+      return;
+    }
+
     if (e.key === 'Escape') {
       if (elements.searchDropdown.classList.contains('active')) {
         elements.searchDropdown.classList.remove('active');
@@ -1838,6 +2929,310 @@ function setupEventListeners() {
   });
 
   window.addEventListener('popstate', handleHashRouting);
+
+  // =========================================================================
+  // 云同步面板交互绑定
+  // =========================================================================
+  if (elements.btnCreateVault) {
+    elements.btnCreateVault.addEventListener('click', async () => {
+      elements.btnCreateVault.disabled = true;
+      try {
+        state.showFullRecoveryCode = true;
+        const customEp = elements.inputWorkerEndpoint?.value?.trim() || undefined;
+        const res = await syncManager.createNewCloudVault({ customEndpoint: customEp });
+        if (res.needsEndpoint) {
+          showToast(`已生成恢复码 ${res.recoveryCode}，请配置云端节点或 Gist 激活远端存储`, 'gold', 4000);
+        } else {
+          showToast(`✨ 云同步已开启！请保存你的专属恢复码`, 'success', 3800);
+        }
+      } catch (err) {
+        showToast(err.message || '开启云同步失败', 'error', 3800);
+      } finally {
+        elements.btnCreateVault.disabled = false;
+      }
+    });
+  }
+
+  if (elements.btnConnectVault) {
+    elements.btnConnectVault.addEventListener('click', async () => {
+      const codeInput = elements.inputConnectCode?.value?.trim() || '';
+      if (!codeInput) {
+        showToast('请先输入恢复码或手机连接口令', 'error');
+        return;
+      }
+      elements.btnConnectVault.disabled = true;
+      try {
+        const customEp = elements.inputWorkerEndpoint?.value?.trim() || undefined;
+        const res = await syncManager.connectWithCode(codeInput, { customEndpoint: customEp });
+        elements.inputConnectCode.value = '';
+        if (res.needsEndpoint) {
+          showToast('恢复码校验通过！请在下方填入云端服务节点地址以拉取库存', 'gold', 4000);
+        } else {
+          const val = calculateInventoryValuation(state.inventorySnapshot, state.catalogLookup, state.prices);
+          showToast(`☁️ 连接成功！当前云库存共 ${val.totalPieces} 件藏品`, 'success', 3500);
+          renderInventoryView();
+        }
+      } catch (err) {
+        showToast(err.message || '恢复码连接失败', 'error', 4000);
+      } finally {
+        elements.btnConnectVault.disabled = false;
+      }
+    });
+  }
+
+  if (elements.btnToggleCodeMask) {
+    elements.btnToggleCodeMask.addEventListener('click', () => {
+      state.showFullRecoveryCode = !state.showFullRecoveryCode;
+      renderSyncStatusUI(syncManager.getState());
+    });
+  }
+
+  if (elements.btnCopyCode) {
+    elements.btnCopyCode.addEventListener('click', () => {
+      const st = syncManager.getState();
+      const text = st.provider === 'gist' ? st.portableToken : st.recoveryCode;
+      if (text) copyToClipboard(text, '🔑 恢复码已复制，请妥善保存！');
+    });
+  }
+
+  if (elements.btnCopyPortableToken) {
+    elements.btnCopyPortableToken.addEventListener('click', () => {
+      const st = syncManager.getState();
+      if (st.portableToken) {
+        copyToClipboard(st.portableToken, '📱 已复制手机一键连接口令！在手机打开网站粘贴即可同步');
+      }
+    });
+  }
+
+  const triggerManualSync = async () => {
+    try {
+      await syncManager.syncNow({ pushIfNew: true });
+      renderInventoryView();
+      showToast('☁️ 已与云端完成双向同步', 'success', 2200);
+    } catch (err) {
+      showToast(err.message || '同步失败', 'error', 3500);
+    }
+  };
+
+  if (elements.btnSyncNow) elements.btnSyncNow.addEventListener('click', triggerManualSync);
+  if (elements.invQuickSyncBtn) elements.invQuickSyncBtn.addEventListener('click', triggerManualSync);
+
+  if (elements.btnDisconnectSync) {
+    elements.btnDisconnectSync.addEventListener('click', () => {
+      syncManager.disconnect();
+      state.showFullRecoveryCode = false;
+      showToast('已断开本机的云同步绑定（本地库存仍完整保留）');
+    });
+  }
+
+  if (elements.btnSaveEndpoint) {
+    elements.btnSaveEndpoint.addEventListener('click', () => {
+      const ep = elements.inputWorkerEndpoint?.value?.trim() || '';
+      syncManager.setEndpoint(ep);
+      showToast(ep ? '已保存 Cloudflare Worker 同步服务地址' : '已清除自定义服务地址', 'success');
+    });
+  }
+
+  if (elements.btnConnectGist) {
+    elements.btnConnectGist.addEventListener('click', async () => {
+      const token = elements.inputGistToken?.value?.trim() || '';
+      if (!token) {
+        showToast('请先粘贴包含 gist 权限的 GitHub Token', 'error');
+        return;
+      }
+      elements.btnConnectGist.disabled = true;
+      try {
+        await syncManager.setupGistVault({ gistToken: token });
+        elements.inputGistToken.value = '';
+        showToast('✨ GitHub Gist 免服务器云同步已激活！可点击复制手机连接口令绑手机', 'success', 4000);
+      } catch (err) {
+        showToast(err.message || '启用 Gist 同步失败', 'error', 4000);
+      } finally {
+        elements.btnConnectGist.disabled = false;
+      }
+    });
+  }
+
+  // JSON 本地导出 / 导入兜底
+  if (elements.btnExportJson) {
+    elements.btnExportJson.addEventListener('click', () => {
+      const dataStr = JSON.stringify(state.inventorySnapshot, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wf-relic-cn-inventory-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已导出库存 JSON 备份文件', 'success');
+    });
+  }
+
+  if (elements.inputImportJson) {
+    elements.inputImportJson.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const raw = JSON.parse(text);
+        const importedSnap = normalizeSnapshot(raw);
+        const entries = Object.values(importedSnap.entries).filter(x => !x.deleted && x.qty > 0);
+        mutateInventory((snap) => applyBatchImport(snap, entries, {
+          mode: 'set',
+          deviceLabel: detectDeviceLabel()
+        }));
+        showToast(`已成功导入 ${entries.length} 种库存记录`, 'success');
+      } catch (err) {
+        showToast(`JSON 文件解析失败: ${err.message}`, 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+  }
+
+  // =========================================================================
+  // 截图 OCR & 文本清单导入交互绑定
+  // =========================================================================
+  if (elements.ocrDropzone && elements.inputOcrFiles) {
+    elements.ocrDropzone.addEventListener('click', () => elements.inputOcrFiles.click());
+    elements.ocrDropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        elements.inputOcrFiles.click();
+      }
+    });
+    elements.inputOcrFiles.addEventListener('change', (e) => {
+      if (e.target.files?.length) {
+        handleScreenshotFiles(e.target.files);
+        e.target.value = '';
+      }
+    });
+
+    elements.ocrDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      elements.ocrDropzone.classList.add('dragover');
+    });
+    elements.ocrDropzone.addEventListener('dragleave', () => {
+      elements.ocrDropzone.classList.remove('dragover');
+    });
+    elements.ocrDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      elements.ocrDropzone.classList.remove('dragover');
+      if (e.dataTransfer?.files?.length) {
+        handleScreenshotFiles(e.dataTransfer.files);
+      }
+    });
+  }
+
+  // 全局粘贴截图支持 (在库存页或焦点不在普通输入框时直接 Ctrl+V 粘贴截图)
+  document.addEventListener('paste', (e) => {
+    const items = Array.from(e.clipboardData?.items || []);
+    const imageItems = items.filter(it => it.type && it.type.startsWith('image/'));
+    if (imageItems.length > 0) {
+      e.preventDefault();
+      const files = imageItems.map(it => it.getAsFile()).filter(Boolean);
+      handleScreenshotFiles(files);
+    }
+  });
+
+  if (elements.btnParseText) {
+    elements.btnParseText.addEventListener('click', () => {
+      const rawText = elements.textareaImportRaw?.value || '';
+      if (!rawText.trim()) {
+        showToast('请先输入或粘贴物品清单文本', 'error');
+        return;
+      }
+      const parsed = parseInventoryText(rawText, state.importMatcher);
+      state.stagedImports = parsed.matched;
+      state.stagedUnmatched = parsed.unmatched;
+      renderImportStagingTable();
+      if (parsed.matched.length > 0) {
+        showToast(`🔍 已匹配 ${parsed.matched.length} 种条目，确认后点击下方导入按钮`, 'gold');
+      } else {
+        showToast('未匹配到已知物品，请检查名称拼写（如：古纪 A1 遗物 x5）', 'error');
+      }
+    });
+  }
+
+  if (elements.btnClearStaging) {
+    elements.btnClearStaging.addEventListener('click', () => {
+      state.stagedImports = [];
+      state.stagedUnmatched = [];
+      renderImportStagingTable();
+    });
+  }
+
+  const confirmStagedImport = (mode) => {
+    if (state.stagedImports.length === 0) return;
+    const count = state.stagedImports.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+    const itemsCopy = [...state.stagedImports];
+    state.stagedImports = [];
+    state.stagedUnmatched = [];
+    renderImportStagingTable();
+    mutateInventory((snap) => applyBatchImport(snap, itemsCopy, {
+      mode,
+      deviceLabel: detectDeviceLabel()
+    }));
+    showToast(`🎒 已${mode === 'set' ? '覆盖设置' : '累加导入'} ${itemsCopy.length} 种（共 ${count} 件）藏品！`, 'success', 3200);
+  };
+
+  if (elements.btnConfirmImportAdd) {
+    elements.btnConfirmImportAdd.addEventListener('click', () => confirmStagedImport('add'));
+  }
+  if (elements.btnConfirmImportSet) {
+    elements.btnConfirmImportSet.addEventListener('click', () => confirmStagedImport('set'));
+  }
+
+  // =========================================================================
+  // 库存列表筛选、排序与清空事件
+  // =========================================================================
+  if (elements.invCatFilters) {
+    elements.invCatFilters.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        elements.invCatFilters.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.invCategory = btn.getAttribute('data-icat');
+        renderInventoryView();
+      });
+    });
+  }
+
+  if (elements.invFilterInput) {
+    elements.invFilterInput.addEventListener('input', (e) => {
+      state.invFilterQuery = e.target.value;
+      renderInventoryView();
+    });
+  }
+
+  if (elements.invSortSelect) {
+    elements.invSortSelect.addEventListener('change', (e) => {
+      state.invSort = e.target.value;
+      renderInventoryView();
+    });
+  }
+
+  if (elements.btnClearAllInventory) {
+    elements.btnClearAllInventory.addEventListener('click', () => {
+      const val = calculateInventoryValuation(state.inventorySnapshot, state.catalogLookup, state.prices);
+      if (val.totalPieces === 0) return;
+      if (window.confirm(`确定要清空当前全部 ${val.totalPieces} 件库存藏品吗？（若已开启云同步，云端库存也会同步清空）`)) {
+        mutateInventory((snap) => clearAllInventory(snap, { deviceLabel: detectDeviceLabel() }));
+        showToast('已清空库存');
+      }
+    });
+  }
+
+  // 切回标签页或网络恢复时自动拉取云端最新库存（手机改完切回电脑浏览器即刻无感刷新！）
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && syncManager?.isConfigured()) {
+      syncManager.syncNow({ pushIfNew: false }).catch(() => {});
+    }
+  });
+  window.addEventListener('online', () => {
+    if (syncManager?.isConfigured()) {
+      syncManager.syncNow({ pushIfNew: true }).catch(() => {});
+    }
+  });
 }
 
 /**
@@ -1853,4 +3248,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', init);
+}

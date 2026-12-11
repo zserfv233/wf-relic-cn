@@ -4,6 +4,7 @@
   "description": "Warframe 遗物与掉落查询（纯静态全中文 Web 应用）",
   "type": "module",
   "scripts": {
+    "dev": "node scripts/local-sync-server.mjs --port 8788",
     "build:data": "node scripts/build-data.mjs --raw /workspace/wf-relic-cn-raw",
     "fetch:prices": "node scripts/fetch-prices.mjs",
     "test": "node --test"

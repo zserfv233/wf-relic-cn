@@ -3,52 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Warframe 遗物与掉落查询 | 纯静态全中文</title>
-  <meta name="description" content="Warframe 遗物、赋能、紫卡、Mod 与刷取来源掉落查询平台，全中文界面、即时拼音搜索、期望白金计算、官方掉落表实时核对。">
+  <title>Warframe 遗物与掉落查询 | 全中文数据与云库存平台</title>
+  <meta name="description" content="Warframe 遗物、赋能、紫卡、Mod、刷取来源查询与跨设备云同步库存管理平台，支持即时拼音搜索、期望白金计算、游戏截图识别导入。">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☿</text></svg>">
 </head>
 <body>
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container">
-      <div class="header-top">
-        <div class="site-title">
+  <!-- Ambient Void Background Glow -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Brand & Telemetry Bar (Scrolls naturally so sticky nav stays compact on mobile & desktop) -->
+  <div class="brand-topbar">
+    <div class="container brand-topbar-inner">
+      <div class="brand-identity">
+        <div class="site-title" id="site-brand-home" role="button" tabindex="0" title="返回遗物查询首页">
           <span class="logo-icon">☿</span>
-          <span>Warframe 遗物与掉落查询</span>
-        </div>
-        <div class="stats-bar" id="stats-bar">
-          <div class="stat-pill">遗物: <strong id="stat-total-relics">-</strong></div>
-          <div class="stat-pill">赋能: <strong id="stat-total-arcanes">-</strong></div>
-          <div class="stat-pill">紫卡: <strong id="stat-total-rivens">-</strong></div>
-          <div class="stat-pill">Mod: <strong id="stat-total-mods">-</strong></div>
-          <div class="stat-pill">来源: <strong id="stat-total-sources">-</strong></div>
-          <div class="stat-pill">价格覆盖: <strong id="stat-price-coverage">-</strong></div>
+          <div class="brand-text-group">
+            <span class="brand-main-title">Warframe 遗物与掉落查询</span>
+            <span class="brand-subtitle">OROKIN ARCHIVE · 实时市场估值与跨设备云库存</span>
+          </div>
         </div>
       </div>
 
+      <div class="topbar-right">
+        <div class="stats-bar" id="stats-bar">
+          <div class="stat-pill">遗物 <strong id="stat-total-relics">-</strong></div>
+          <div class="stat-pill">赋能 <strong id="stat-total-arcanes">-</strong></div>
+          <div class="stat-pill">紫卡 <strong id="stat-total-rivens">-</strong></div>
+          <div class="stat-pill">Mod <strong id="stat-total-mods">-</strong></div>
+          <div class="stat-pill">来源 <strong id="stat-total-sources">-</strong></div>
+          <div class="stat-pill">价格覆盖 <strong id="stat-price-coverage">-</strong></div>
+        </div>
+
+        <button type="button" id="header-sync-btn" class="sync-status-pill status-disconnected" title="点击打开跨设备云同步与库存面板">
+          <span class="sync-dot" id="header-sync-dot"></span>
+          <span id="header-sync-text">云同步: 未开启</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation & Global Search Shell -->
+  <header class="site-header">
+    <div class="container header-sticky-inner">
       <!-- Main Navigation Tabs -->
-      <nav class="main-nav" id="main-nav">
-        <button class="nav-tab-btn active" data-view="relics">📦 遗物查询</button>
-        <button class="nav-tab-btn" data-view="arcanes">💎 赋能一览</button>
-        <button class="nav-tab-btn" data-view="rivens">🔮 未开紫卡</button>
-        <button class="nav-tab-btn" data-view="mods">⚡ 掉落 Mod</button>
-        <button class="nav-tab-btn" data-view="sources">🗺️ 刷取来源</button>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <button class="nav-tab-btn active" data-view="relics" type="button">
+          <span class="nav-icon">📦</span><span>遗物查询</span>
+        </button>
+        <button class="nav-tab-btn" data-view="arcanes" type="button">
+          <span class="nav-icon">💎</span><span>赋能一览</span>
+        </button>
+        <button class="nav-tab-btn" data-view="rivens" type="button">
+          <span class="nav-icon">🔮</span><span>未开紫卡</span>
+        </button>
+        <button class="nav-tab-btn" data-view="mods" type="button">
+          <span class="nav-icon">⚡</span><span>掉落 Mod</span>
+        </button>
+        <button class="nav-tab-btn" data-view="sources" type="button">
+          <span class="nav-icon">🗺️</span><span>刷取来源</span>
+        </button>
+        <button class="nav-tab-btn nav-tab-inventory" data-view="inventory" type="button">
+          <span class="nav-icon">🎒</span><span>我的库存</span>
+          <span id="nav-inventory-badge" class="nav-count-badge" style="display: none;">0</span>
+        </button>
       </nav>
 
       <!-- Top Search Box -->
       <div class="search-wrapper">
         <div class="search-input-container">
           <span class="search-icon">🔍</span>
-          <input 
-            type="text" 
-            id="search-input" 
-            class="search-input" 
-            placeholder="全局搜索（遗物/赋能/紫卡/Mod/任务节点，支持中文、英文、拼音如 shiren、首字母如 sr、缩写如 aps / tpsb）..." 
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="搜索遗物 / Prime部件 / 赋能 / 紫卡 / Mod / 节点（支持中文、英文、拼音 shiren、首字母 sr、缩写 aps）..."
             autocomplete="off"
             spellcheck="false"
           >
-          <button id="search-clear-btn" class="search-clear-btn" title="清空搜索">✕</button>
+          <kbd class="search-shortcut-hint" id="search-shortcut-hint" title="按 / 或 Ctrl+K 快速搜索">/</kbd>
+          <button id="search-clear-btn" class="search-clear-btn" type="button" title="清空搜索">✕</button>
         </div>
         <div id="search-dropdown" class="search-dropdown"></div>
       </div>
@@ -56,40 +90,49 @@
   </header>
 
   <!-- Main Content -->
-  <main class="container">
-    <!-- Toolbar Controls -->
+  <main class="container main-content">
+    <!-- Query Views Toolbar Controls (Hidden when in Inventory view) -->
     <div class="toolbar" id="toolbar-container">
       <!-- Row 1: View Specific Filters & Price Mode Switcher -->
       <div class="toolbar-row">
         <!-- Relic Mode Tabs (only in relics view) -->
         <div class="tab-group view-control view-relics" id="mode-tabs">
-          <button class="tab-btn active" data-mode="obtainable">可获取（现存掉落）</button>
-          <button class="tab-btn" data-mode="all">全部遗物（含已入库）</button>
+          <button class="tab-btn active" data-mode="obtainable" type="button">可获取（现存掉落）</button>
+          <button class="tab-btn" data-mode="all" type="button">全部遗物（含已入库）</button>
         </div>
 
         <!-- Sources Category Filter (only in sources view) -->
         <div class="tab-group view-control view-sources" id="source-cat-tabs" style="display: none;">
-          <button class="tab-btn active" data-scat="all">全部掉落物</button>
-          <button class="tab-btn" data-scat="arcane">赋能来源</button>
-          <button class="tab-btn" data-scat="riven">紫卡来源</button>
-          <button class="tab-btn" data-scat="mod">Mod 来源</button>
-          <button class="tab-btn" data-scat="relic">遗物来源</button>
+          <button class="tab-btn active" data-scat="all" type="button">全部掉落物</button>
+          <button class="tab-btn" data-scat="arcane" type="button">赋能来源</button>
+          <button class="tab-btn" data-scat="riven" type="button">紫卡来源</button>
+          <button class="tab-btn" data-scat="mod" type="button">Mod 来源</button>
+          <button class="tab-btn" data-scat="relic" type="button">遗物来源</button>
         </div>
 
-        <!-- Global Price Mode Switcher & Sort -->
+        <!-- Global Price Mode Switcher, Owned Filter & Sort -->
         <div class="options-group">
+          <!-- Only Owned Filter (for relics / arcanes / rivens / mods) -->
+          <label class="toggle-switch view-control view-relics view-arcanes view-rivens view-mods" id="owned-only-toggle-container" title="只显示你当前库存中已拥有的条目">
+            <span class="switch-label">
+              <input type="checkbox" id="owned-only-toggle" class="switch-input">
+              <span class="switch-slider"></span>
+            </span>
+            <span class="toggle-text">只看已拥有</span>
+          </label>
+
           <!-- Unlisted Relics Toggle (A3) -->
           <label class="toggle-switch view-control view-relics" id="unlisted-toggle-container" title="是否在可获取模式中包含 DE 掉落表未列出但游戏机制可获得的安魂遗物">
             <span class="switch-label">
               <input type="checkbox" id="unlisted-toggle" class="switch-input" checked>
               <span class="switch-slider"></span>
             </span>
-            <span style="font-size: 0.8rem; color: var(--text-secondary);">含特殊来源(安魂遗物)</span>
+            <span class="toggle-text">含特殊来源(安魂遗物)</span>
           </label>
 
           <!-- Price Mode Toggle Switch -->
           <label class="toggle-switch" title="切换期望白金计算所用的市场基准价格">
-            <span id="price-mode-label">价格基准: 最低卖价</span>
+            <span id="price-mode-label" class="toggle-text">价格基准: 最低卖价</span>
             <span class="switch-label">
               <input type="checkbox" id="price-mode-toggle" class="switch-input">
               <span class="switch-slider"></span>
@@ -107,36 +150,36 @@
       <div class="toolbar-row">
         <!-- Relic Tier Group -->
         <div class="tier-group view-control view-relics" id="tier-filters">
-          <button class="tier-btn active" data-tier="all">全部纪元</button>
-          <button class="tier-btn" data-tier="Lith">古纪 Lith</button>
-          <button class="tier-btn" data-tier="Meso">前纪 Meso</button>
-          <button class="tier-btn" data-tier="Neo">中纪 Neo</button>
-          <button class="tier-btn" data-tier="Axi">后纪 Axi</button>
-          <button class="tier-btn" data-tier="Requiem">安魂 Requiem</button>
-          <button class="tier-btn" data-tier="Vanguard">先锋 Vanguard</button>
+          <button class="tier-btn active" data-tier="all" type="button">全部纪元</button>
+          <button class="tier-btn" data-tier="Lith" type="button">古纪 Lith</button>
+          <button class="tier-btn" data-tier="Meso" type="button">前纪 Meso</button>
+          <button class="tier-btn" data-tier="Neo" type="button">中纪 Neo</button>
+          <button class="tier-btn" data-tier="Axi" type="button">后纪 Axi</button>
+          <button class="tier-btn" data-tier="Requiem" type="button">安魂 Requiem</button>
+          <button class="tier-btn" data-tier="Vanguard" type="button">先锋 Vanguard</button>
         </div>
 
         <!-- Sources Type Group -->
         <div class="tier-group view-control view-sources" id="source-type-filters" style="display: none;">
-          <button class="tier-btn active" data-stype="all">全部来源类型</button>
-          <button class="tier-btn" data-stype="mission">星图任务</button>
-          <button class="tier-btn" data-stype="enemy">敌人击杀</button>
-          <button class="tier-btn" data-stype="bounty">平原赏金</button>
-          <button class="tier-btn" data-stype="transient">特殊来源</button>
+          <button class="tier-btn active" data-stype="all" type="button">全部来源类型</button>
+          <button class="tier-btn" data-stype="mission" type="button">星图任务</button>
+          <button class="tier-btn" data-stype="enemy" type="button">敌人击杀</button>
+          <button class="tier-btn" data-stype="bounty" type="button">平原赏金</button>
+          <button class="tier-btn" data-stype="transient" type="button">特殊来源</button>
           <button class="tier-btn pvp-toggle-btn" id="pvp-filter-btn" type="button" title="点击切换查看武形秘仪 PvP 掉落">⚔️ PvP</button>
           <button class="tier-btn historical-toggle-btn" id="historical-filter-btn" type="button" title="点击切换查看历史活动掉落">📜 历史活动</button>
         </div>
 
         <!-- Mod Rarity Filter -->
         <div class="tier-group view-control view-mods" id="mod-rarity-filters" style="display: none;">
-          <button class="tier-btn active" data-mrarity="all">全部稀有度</button>
-          <button class="tier-btn" data-mrarity="Common">常见</button>
-          <button class="tier-btn" data-mrarity="Uncommon">罕见</button>
-          <button class="tier-btn" data-mrarity="Rare">稀有</button>
-          <button class="tier-btn" data-mrarity="Legendary">传说</button>
+          <button class="tier-btn active" data-mrarity="all" type="button">全部稀有度</button>
+          <button class="tier-btn" data-mrarity="Common" type="button">常见</button>
+          <button class="tier-btn" data-mrarity="Uncommon" type="button">罕见</button>
+          <button class="tier-btn" data-mrarity="Rare" type="button">稀有</button>
+          <button class="tier-btn" data-mrarity="Legendary" type="button">传说</button>
         </div>
 
-        <div id="filter-result-count" class="stat-pill">正在加载数据...</div>
+        <div id="filter-result-count" class="stat-pill result-count-pill">正在加载数据...</div>
       </div>
 
       <!-- Formula Notice Bar (Especially for Sources & Enemy Drops) -->
@@ -145,12 +188,12 @@
       </div>
 
       <!-- Sources PvP Notice Bar -->
-      <div id="source-pvp-callout" class="formula-banner view-control view-sources" style="display: none; margin-top: 0.5rem;">
+      <div id="source-pvp-callout" class="formula-banner view-control view-sources" style="display: none;">
         <span id="source-pvp-callout-text">💡 <strong>提示：</strong>当前页面不包含 PvP 来源，可点击「PvP」按钮查看。</span>
       </div>
 
       <!-- Sources Historical Event Notice Bar (Decision 8) -->
-      <div id="source-historical-callout" class="formula-banner view-control view-sources" style="display: none; margin-top: 0.5rem;">
+      <div id="source-historical-callout" class="formula-banner view-control view-sources" style="display: none;">
         <span id="source-historical-callout-text">💡 <strong>提示：</strong>当前页面默认隐藏历史活动来源，可点击「📜 历史活动」按钮查看。</span>
       </div>
 
@@ -160,7 +203,7 @@
       </div>
     </div>
 
-    <!-- Dynamic Content View Container -->
+    <!-- Dynamic Query Grid View Container -->
     <div id="content-container">
       <div id="grid-view" class="relic-grid">
         <div class="empty-state">
@@ -168,7 +211,246 @@
           <p>正在读取全量遗物、赋能、紫卡、Mod 与掉落来源数据，请稍候。</p>
         </div>
       </div>
+      <div id="load-more-container" class="load-more-container" style="display: none;">
+        <button type="button" id="load-more-btn" class="btn btn-secondary">加载更多</button>
+      </div>
     </div>
+
+    <!-- Unified Inventory, Cloud Sync & Screenshot Import Panel -->
+    <section id="inventory-panel" class="inventory-workspace" style="display: none;" aria-label="我的库存与跨设备云同步">
+      <!-- 1. Portfolio Summary Hero KPI Strip -->
+      <div class="inv-kpi-grid" id="inv-kpi-grid">
+        <div class="inv-kpi-card">
+          <div class="inv-kpi-label">库存总藏品</div>
+          <div class="inv-kpi-value" id="inv-kpi-pieces">0 <small>件</small></div>
+          <div class="inv-kpi-sub" id="inv-kpi-breakdown">共 0 种条目 · 本地双重防丢已启用</div>
+        </div>
+        <div class="inv-kpi-card kpi-plat">
+          <div class="inv-kpi-label">卖单参考总估值 (最低卖价)</div>
+          <div class="inv-kpi-value" id="inv-kpi-sell">0 <small>☿</small></div>
+          <div class="inv-kpi-sub">遗物按对应精炼档单人开启期望计入</div>
+        </div>
+        <div class="inv-kpi-card kpi-gold">
+          <div class="inv-kpi-label">买单即时变现估值 (最高买价)</div>
+          <div class="inv-kpi-value" id="inv-kpi-buy">0 <small>☿</small></div>
+          <div class="inv-kpi-sub" id="inv-kpi-unpriced">全部条目均已有市场参考价</div>
+        </div>
+        <div class="inv-kpi-card kpi-sync">
+          <div class="inv-kpi-label">跨设备云同步状态</div>
+          <div class="inv-kpi-sync-row">
+            <span class="inv-sync-badge" id="inv-kpi-sync-status">未连接云端</span>
+            <button type="button" id="inv-quick-sync-btn" class="btn btn-xs btn-outline" style="display: none;">🔄 立即同步</button>
+          </div>
+          <div class="inv-kpi-sub" id="inv-kpi-sync-time">保存一次恢复码，电脑与手机即可共享同一份库存</div>
+        </div>
+      </div>
+
+      <!-- 2. Unified Cloud Sync Hub & Screenshot/Text Import Hub -->
+      <div class="inv-hub-grid">
+        <!-- Left Hub: Cloud Sync & Multi-Device Connection -->
+        <div class="hub-card" id="sync-hub-card">
+          <div class="hub-card-header">
+            <div>
+              <h3 class="hub-card-title">☁️ 跨设备云同步 & 恢复码</h3>
+              <p class="hub-card-desc">每份云库存拥有专属恢复码。保存一次后，手机与电脑输入同一恢复码即可自动同步，清理浏览器数据也能一键找回。</p>
+            </div>
+          </div>
+
+          <!-- Disconnected State -->
+          <div id="sync-setup-view" class="sync-view-box">
+            <div class="sync-action-primary">
+              <button type="button" id="btn-create-vault" class="btn btn-gold btn-block">
+                ✨ 生成新恢复码并开启云同步
+              </button>
+            </div>
+            <div class="sync-divider"><span>或者在手机 / 新浏览器连接已有云库存</span></div>
+            <div class="sync-connect-form">
+              <input
+                type="text"
+                id="input-connect-code"
+                class="input-control code-font"
+                placeholder="输入恢复码 (WF-XXXX-XXXX-XXXX-XXXX) 或跨设备连接口令"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button type="button" id="btn-connect-vault" class="btn btn-cyan">🔗 连接并恢复</button>
+            </div>
+          </div>
+
+          <!-- Connected State -->
+          <div id="sync-connected-view" class="sync-view-box" style="display: none;">
+            <div class="recovery-code-box">
+              <div class="recovery-code-label">
+                <span>🔑 我的云库存恢复码（请妥善保存一次）</span>
+                <button type="button" id="btn-toggle-code-mask" class="btn-text-link">显示完整</button>
+              </div>
+              <div class="recovery-code-display-row">
+                <code id="display-recovery-code" class="recovery-code-value">WF-••••-••••-••••-••••</code>
+                <button type="button" id="btn-copy-code" class="btn btn-sm btn-gold">📋 复制恢复码</button>
+              </div>
+              <div class="recovery-actions-row">
+                <button type="button" id="btn-copy-portable-token" class="btn btn-xs btn-outline" title="包含云端节点地址与凭证的一键连接口令，在手机端直接粘贴即可连接">
+                  📱 复制手机一键连接口令
+                </button>
+                <button type="button" id="btn-sync-now" class="btn btn-xs btn-outline">
+                  🔄 立即同步
+                </button>
+                <button type="button" id="btn-disconnect-sync" class="btn btn-xs btn-danger-ghost">
+                  断开本机绑定
+                </button>
+              </div>
+            </div>
+            <div id="sync-endpoint-warning" class="sync-alert-box" style="display: none;"></div>
+          </div>
+
+          <!-- Cloud Endpoint / Gist Fallback / Local Backup Drawer -->
+          <details class="hub-details" id="sync-advanced-details">
+            <summary>⚙️ 云端服务节点设置 & 本地文件导入导出</summary>
+            <div class="hub-details-body">
+              <div class="form-group">
+                <label class="form-label" for="input-worker-endpoint">Cloudflare Worker 云同步服务地址</label>
+                <div class="input-action-row">
+                  <input
+                    type="url"
+                    id="input-worker-endpoint"
+                    class="input-control"
+                    placeholder="https://wf-relic-cn-sync.<你的子域名>.workers.dev"
+                    autocomplete="off"
+                  >
+                  <button type="button" id="btn-save-endpoint" class="btn btn-sm btn-secondary">保存地址</button>
+                </div>
+                <p class="form-hint">仓库已内置 <code>workers/inventory-sync</code>（Cloudflare Worker + KV），部署后填入地址即可通过短恢复码自动跨端同步。</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-gist-token">免服务器备选：GitHub Gist 私密云同步</label>
+                <div class="input-action-row">
+                  <input
+                    type="password"
+                    id="input-gist-token"
+                    class="input-control"
+                    placeholder="粘贴仅勾选 gist 权限的 GitHub Token (ghp_...)"
+                    autocomplete="off"
+                  >
+                  <button type="button" id="btn-connect-gist" class="btn btn-sm btn-secondary">启用 Gist 同步</button>
+                </div>
+                <p class="form-hint">无需部署任何服务器，直接在 GitHub Pages 上将库存加密保存在你的私密 Gist，连接后点「复制手机一键连接口令」即可绑手机。</p>
+              </div>
+
+              <div class="backup-file-row">
+                <button type="button" id="btn-export-json" class="btn btn-xs btn-outline">⬇️ 导出 JSON 备份文件</button>
+                <label class="btn btn-xs btn-outline file-btn-label">
+                  ⬆️ 导入 JSON 备份文件
+                  <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+                </label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Right Hub: Screenshot OCR & Smart Text Batch Import -->
+        <div class="hub-card" id="import-hub-card">
+          <div class="hub-card-header">
+            <div>
+              <h3 class="hub-card-title">📸 截图识别 & 文本批量导入</h3>
+              <p class="hub-card-desc">上传或直接 Ctrl+V 粘贴游戏仓库/遗物界面截图（支持中英文客户端），自动识别名称与数量，确认后一键入库并云端同步。</p>
+            </div>
+          </div>
+
+          <!-- Screenshot Dropzone -->
+          <div id="ocr-dropzone" class="ocr-dropzone" tabindex="0" role="button" aria-label="上传或粘贴游戏截图进行识别">
+            <input type="file" id="input-ocr-files" accept="image/*" multiple hidden>
+            <div class="ocr-dropzone-icon">🖼️</div>
+            <div class="ocr-dropzone-title">点击选择游戏截图、拖拽图片至此，或按 <kbd>Ctrl+V</kbd> / <kbd>⌘V</kbd> 粘贴截图</div>
+            <div class="ocr-dropzone-sub">自动增强深色 UI 文字对比度 · 支持多张截图连读（例如 <code>Lith A1 Relic x5</code> / <code>古纪 A1 遗物 x5</code>）</div>
+          </div>
+
+          <!-- OCR Progress Bar -->
+          <div id="ocr-progress-box" class="ocr-progress-box" style="display: none;">
+            <div class="ocr-progress-text" id="ocr-progress-text">正在识别游戏截图...</div>
+            <div class="ocr-progress-track">
+              <div class="ocr-progress-fill" id="ocr-progress-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <!-- Text List Quick Recognition -->
+          <details class="hub-details" id="text-import-details">
+            <summary>📝 粘贴或编辑文本清单直接识别（秒速匹配）</summary>
+            <div class="hub-details-body">
+              <textarea
+                id="textarea-import-raw"
+                class="textarea-control"
+                rows="3"
+                placeholder="每行或分号分隔，支持中英文，例如：&#10;Lith A1 Relic x5&#10;后纪 S3 遗物 [光辉] x2&#10;侍刃 Prime 蓝图 x1&#10;赋能·充沛 (满级) x1"
+              ></textarea>
+              <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+                <button type="button" id="btn-parse-text" class="btn btn-sm btn-cyan">🔍 解析文本清单</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Interactive Staging Table for Recognized Items -->
+          <div id="import-staging-box" class="import-staging-box" style="display: none;">
+            <div class="staging-header">
+              <span id="staging-summary-title" class="staging-title">识别结果预览</span>
+              <button type="button" id="btn-clear-staging" class="btn-text-link">清空预览</button>
+            </div>
+            <div class="staging-table-wrap">
+              <table class="staging-table">
+                <thead>
+                  <tr>
+                    <th>匹配条目</th>
+                    <th>精炼/等级</th>
+                    <th>数量</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="staging-tbody"></tbody>
+              </table>
+            </div>
+            <div id="staging-unmatched-note" class="staging-unmatched" style="display: none;"></div>
+            <div class="staging-actions">
+              <button type="button" id="btn-confirm-import-add" class="btn btn-sm btn-gold">➕ 累加导入库存</button>
+              <button type="button" id="btn-confirm-import-set" class="btn btn-sm btn-secondary" title="将识别到的条目数量直接设为本次数值">🔄 覆盖同名数量</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Inventory Filter Toolbar & Items List -->
+      <div class="inv-list-section">
+        <div class="inv-toolbar">
+          <div class="tier-group" id="inv-cat-filters">
+            <button type="button" class="tier-btn active" data-icat="all">全部藏品</button>
+            <button type="button" class="tier-btn" data-icat="relic">📦 遗物</button>
+            <button type="button" class="tier-btn" data-icat="item">⚙️ Prime 部件</button>
+            <button type="button" class="tier-btn" data-icat="arcane">💎 赋能</button>
+            <button type="button" class="tier-btn" data-icat="riven">🔮 未开紫卡</button>
+            <button type="button" class="tier-btn" data-icat="mod">⚡ Mod</button>
+          </div>
+
+          <div class="inv-toolbar-controls">
+            <input
+              type="text"
+              id="inv-filter-input"
+              class="input-control input-sm"
+              placeholder="筛选我的库存..."
+              autocomplete="off"
+            >
+            <select id="inv-sort-select" class="select-control">
+              <option value="total_desc">按总估值: 高到低</option>
+              <option value="unit_desc">按单件价值: 高到低</option>
+              <option value="qty_desc">按拥有数量: 多到少</option>
+              <option value="recent_desc">按最近修改</option>
+              <option value="name_asc">按名称 A-Z</option>
+            </select>
+            <button type="button" id="btn-clear-all-inventory" class="btn btn-sm btn-danger-ghost" title="清空所有库存条目">🗑️ 清空</button>
+          </div>
+        </div>
+
+        <div id="inventory-list-container" class="inv-cards-grid"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Detail Modal -->
@@ -176,11 +458,14 @@
     <div class="modal-content">
       <div class="modal-header">
         <div id="modal-header-content"></div>
-        <button id="modal-close-btn" class="modal-close-btn" aria-label="关闭窗口">×</button>
+        <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="关闭窗口">×</button>
       </div>
       <div id="modal-body-content" class="modal-body"></div>
     </div>
   </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Footer / About Section -->
   <footer class="site-footer">
@@ -202,14 +487,15 @@
           <p>• 数据构建时间: <span id="footer-data-time">-</span></p>
           <p>• 价格更新时间: <span id="footer-price-time">-</span></p>
           <p>• 市场价格覆盖率: <span id="footer-price-coverage">-</span></p>
-          <div id="footer-price-categories" style="font-size: 0.8rem; color: var(--text-muted); margin: 0.25rem 0 0.5rem 0.75rem;"></div>
+          <div id="footer-price-categories" class="footer-cat-list"></div>
           <p>• 价格口径说明: 价格取 warframe.market /v2/orders/item/{slug}/top 返回订单中的最低卖价/最高收购价，仅代表抓取时刻；遗物期望值不含 Forma 等不可交易物。warframe.market /top 接口每侧最多返回 5 条在线订单，仅为样本，不代表全市场卖家数。价格缺失物品显示“暂无挂单”，期望值显示“—”并提示缺价。</p>
         </div>
 
         <div class="footer-col">
-          <h4>入库与特殊来源机制</h4>
+          <h4>入库、云同步与特殊来源机制</h4>
           <p>• <strong>主判定依据</strong>: DE 官方掉落表现存任务与赏金轮次。</p>
           <p>• <strong>特殊来源 (unlisted)</strong>: 安魂遗物 (Requiem I/II/III/IV) 来自赤毒虹吸器/赤毒洪流，DE 掉落表未直接列出，按游戏机制永不入库，默认归入可获取模式，可手动筛选排除。</p>
+          <p>• <strong>跨设备云库存</strong>: 恢复码通过浏览器原生 SHA-256 单向派生同步凭证，原始恢复码永不上传，支持多端逐条目时间戳无损合并。</p>
           <p>• <strong>开源许可</strong>: 遵循 MIT License；拼音检索使用 <a href="https://github.com/zh-lx/pinyin-pro" target="_blank" rel="noopener">pinyin-pro</a> (MIT)。</p>
         </div>
       </div>

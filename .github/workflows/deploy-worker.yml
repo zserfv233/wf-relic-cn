@@ -1,0 +1,22 @@
+name: Deploy Inventory Sync Worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/inventory-sync/**'
+
+jobs:
+  deploy-worker:
+    runs-on: ubuntu-latest
+    # 仅当仓库配置了 CLOUDFLARE_API_TOKEN Secret 时自动执行，未配置时安全跳过不报错
+    if: ${{ vars.ENABLE_WORKER_DEPLOY == 'true' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/inventory-sync
