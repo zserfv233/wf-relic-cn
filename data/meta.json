@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "phase": 4,
-  "builtAt": "2026-12-10T17:18:09.731Z",
+  "builtAt": "2026-12-11T18:41:23.647Z",
   "sources": {
     "deDropData": "https://drops.warframestat.us/data/all.json",
     "deDropTableOfficial": "https://www.warframe.com/droptables",
@@ -18,18 +18,18 @@
     "totalRewardItems": 620,
     "totalArcanes": 183,
     "totalRivens": 8,
-    "totalMods": 799,
+    "totalMods": 792,
     "totalSources": 2458,
     "bountySources": 299,
     "pvpSources": 45,
-    "unmatchedCount": 780
+    "unmatchedCount": 787
   },
   "pvpSources": 45,
   "prices": {
     "updatedAt": "2026-12-10T03:30:44.810Z",
     "pricedCount": 2401,
-    "totalCount": 2586,
-    "coverage": "92.8%",
+    "totalCount": 2572,
+    "coverage": "93.4%",
     "categories": {
       "relics": {
         "pricedCount": 588,
@@ -48,8 +48,8 @@
       },
       "mods": {
         "pricedCount": 1478,
-        "totalCount": 1598,
-        "coverage": "92.5%"
+        "totalCount": 1584,
+        "coverage": "93.3%"
       }
     }
   },
@@ -94,8 +94,8 @@
       },
       "mods": {
         "name": "Mod (Mods)",
-        "totalCount": 799,
-        "translatedCount": 798,
+        "totalCount": 792,
+        "translatedCount": 791,
         "asIsCount": 0,
         "fallbackCount": 1,
         "coverage": "99.9%",
@@ -166,8 +166,8 @@
       }
     },
     "grandTotal": {
-      "total": 6426,
-      "translated": 4101,
+      "total": 6419,
+      "translated": 4094,
       "asIs": 185,
       "fallback": 2140,
       "rate": "63.8%",

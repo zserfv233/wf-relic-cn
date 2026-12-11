@@ -2750,6 +2750,62 @@
     ]
   },
   {
+    "name": "Caustic Ammo Chain",
+    "samplePlaces": [
+      "Enemy: Sump Captor",
+      "Enemy: Sump Grenadier",
+      "Enemy: Sump Cataphract"
+    ]
+  },
+  {
+    "name": "Caustic Edge",
+    "samplePlaces": [
+      "Enemy: Sump Captor",
+      "Enemy: Sump Grenadier",
+      "Enemy: Sump Cataphract"
+    ]
+  },
+  {
+    "name": "Caustic Furor",
+    "samplePlaces": [
+      "Enemy: Sump Captor",
+      "Enemy: Sump Grenadier",
+      "Enemy: Sump Cataphract"
+    ]
+  },
+  {
+    "name": "Caustic Ravage",
+    "samplePlaces": [
+      "Enemy: Sump Captor",
+      "Enemy: Sump Grenadier",
+      "Enemy: Sump Cataphract"
+    ]
+  },
+  {
+    "name": "Caustic Reach",
+    "samplePlaces": [
+      "Enemy: Sump Captor",
+      "Enemy: Sump Grenadier",
+      "Enemy: Sump Cataphract"
+    ]
+  },
+  {
+    "name": "Caustic Scope",
+    "samplePlaces": [
+      "Enemy: Sump Captor",
+      "Enemy: Sump Grenadier",
+      "Enemy: Sump Cataphract"
+    ]
+  },
+  {
+    "name": "Caustic Trigger",
+    "samplePlaces": [
+      "Enemy: Sump Captor",
+      "Enemy: Sump Grenadier",
+      "Enemy: Sump Cataphract"
+    ]
+  },
+  {
     "name": "Cetus Wisp",
     "samplePlaces": [
       "Level 20 - 40 Cetus Bounty [Rot A] (Stage 1)",
