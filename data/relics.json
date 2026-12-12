@@ -44702,13 +44702,13 @@
           }
         },
         {
-          "name": "Wyrm Prime",
-          "baseName": "Wyrm Prime",
+          "name": "Wyrm Prime Blueprint",
+          "baseName": "Wyrm Prime Blueprint",
           "quantity": 1,
-          "zhName": "Wyrm Prime",
-          "zhSource": "en_fallback",
+          "zhName": "蛟龙 Prime 蓝图",
+          "zhSource": "warframe_market:wyrm_prime_blueprint",
           "rarity": "Uncommon",
-          "marketSlug": null,
+          "marketSlug": "wyrm_prime_blueprint",
           "chances": {
             "intact": 25.33,
             "exceptional": 23.33,
@@ -44739,6 +44739,117 @@
       "tierZh": "前纪",
       "name": "Meso V20",
       "zhName": "前纪 V20 遗物",
+      "zhSource": "composed:tier+relic",
+      "status": "vaulted",
+      "vaulted": true,
+      "unlisted": false,
+      "vaultedSource": "de_droptables",
+      "statusReason": null,
+      "statusSource": null,
+      "wfcdVaulted": true,
+      "conflict": false,
+      "conflictNote": null,
+      "dataConflict": false,
+      "dataConflictNote": null,
+      "rewards": [
+        {
+          "name": "Vitrica Prime Handle",
+          "baseName": "Vitrica Prime Handle",
+          "quantity": 1,
+          "zhName": "金璃剑 Prime 握柄",
+          "zhSource": "warframe_market:vitrica_prime_handle",
+          "rarity": "Rare",
+          "marketSlug": "vitrica_prime_handle",
+          "chances": {
+            "intact": 2,
+            "exceptional": 4,
+            "flawless": 6,
+            "radiant": 10
+          }
+        },
+        {
+          "name": "Kompressa Prime Receiver",
+          "baseName": "Kompressa Prime Receiver",
+          "quantity": 1,
+          "zhName": "卡帕压力枪 Prime 枪机",
+          "zhSource": "warframe_market:kompressa_prime_receiver",
+          "rarity": "Uncommon",
+          "marketSlug": "kompressa_prime_receiver",
+          "chances": {
+            "intact": 11,
+            "exceptional": 13,
+            "flawless": 17,
+            "radiant": 20
+          }
+        },
+        {
+          "name": "2X Forma Blueprint",
+          "baseName": "Forma Blueprint",
+          "quantity": 2,
+          "zhName": "Forma 蓝图",
+          "zhSource": "wfcd_worldstate:languages:/lotus/types/recipes/components/formablueprint",
+          "rarity": "Uncommon",
+          "marketSlug": null,
+          "chances": {
+            "intact": 11,
+            "exceptional": 13,
+            "flawless": 17,
+            "radiant": 20
+          }
+        },
+        {
+          "name": "Kestrel Prime Blade",
+          "baseName": "Kestrel Prime Blade",
+          "quantity": 1,
+          "zhName": "红隼 Prime 刀刃",
+          "zhSource": "warframe_market:kestrel_prime_blade",
+          "rarity": "Uncommon",
+          "marketSlug": "kestrel_prime_blade",
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "name": "Paris Prime Upper Limb",
+          "baseName": "Paris Prime Upper Limb",
+          "quantity": 1,
+          "zhName": "帕里斯 Prime 上弓臂",
+          "zhSource": "warframe_market:paris_prime_upper_limb",
+          "rarity": "Uncommon",
+          "marketSlug": "paris_prime_upper_limb",
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "name": "Vadarya Prime Blueprint",
+          "baseName": "Vadarya Prime Blueprint",
+          "quantity": 1,
+          "zhName": "瓦德雅 Prime 蓝图",
+          "zhSource": "warframe_market:vadarya_prime_blueprint",
+          "rarity": "Uncommon",
+          "marketSlug": "vadarya_prime_blueprint",
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        }
+      ]
+    },
+    {
+      "id": "meso_v21",
+      "tier": "Meso",
+      "tierZh": "前纪",
+      "name": "Meso V21",
+      "zhName": "前纪 V21 遗物",
       "zhSource": "composed:tier+relic",
       "status": "obtainable",
       "vaulted": false,
@@ -44828,13 +44939,13 @@
           }
         },
         {
-          "name": "Vadarya Prime Blueprint",
-          "baseName": "Vadarya Prime Blueprint",
+          "name": "Lex Prime Blueprint",
+          "baseName": "Lex Prime Blueprint",
           "quantity": 1,
-          "zhName": "瓦德雅 Prime 蓝图",
-          "zhSource": "warframe_market:vadarya_prime_blueprint",
+          "zhName": "雷克斯 Prime 蓝图",
+          "zhSource": "warframe_market:lex_prime_blueprint",
           "rarity": "Uncommon",
-          "marketSlug": "vadarya_prime_blueprint",
+          "marketSlug": "lex_prime_blueprint",
           "chances": {
             "intact": 25.33,
             "exceptional": 23.33,
@@ -73118,13 +73229,13 @@
           }
         },
         {
-          "name": "Carrier Prime",
-          "baseName": "Carrier Prime",
+          "name": "Carrier Prime Blueprint",
+          "baseName": "Carrier Prime Blueprint",
           "quantity": 1,
-          "zhName": "Carrier Prime",
-          "zhSource": "en_fallback",
+          "zhName": "搬运者 Prime 蓝图",
+          "zhSource": "warframe_market:carrier_prime_blueprint",
           "rarity": "Uncommon",
-          "marketSlug": null,
+          "marketSlug": "carrier_prime_blueprint",
           "chances": {
             "intact": 25.33,
             "exceptional": 23.33,
@@ -104366,6 +104477,25 @@
           "relicZhName": "前纪 V20 遗物",
           "tier": "Meso",
           "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 2,
+          "chances": {
+            "intact": 11,
+            "exceptional": 13,
+            "flawless": 17,
+            "radiant": 20
+          }
+        },
+        {
+          "relicId": "meso_v21",
+          "relicName": "Meso V21",
+          "relicZhName": "前纪 V21 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
           "status": "obtainable",
           "vaulted": false,
           "unlisted": false,
@@ -120318,6 +120448,25 @@
           }
         },
         {
+          "relicId": "meso_v21",
+          "relicName": "Meso V21",
+          "relicZhName": "前纪 V21 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "obtainable",
+          "vaulted": false,
+          "unlisted": false,
+          "conflict": true,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
           "relicId": "meso_y2",
           "relicName": "Meso Y2",
           "relicZhName": "前纪 Y2 遗物",
@@ -122527,6 +122676,25 @@
           "relicId": "meso_v20",
           "relicName": "Meso V20",
           "relicZhName": "前纪 V20 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 11,
+            "exceptional": 13,
+            "flawless": 17,
+            "radiant": 20
+          }
+        },
+        {
+          "relicId": "meso_v21",
+          "relicName": "Meso V21",
+          "relicZhName": "前纪 V21 遗物",
           "tier": "Meso",
           "tierZh": "前纪",
           "status": "obtainable",
@@ -134899,12 +135067,12 @@
       ],
       "directDrops": []
     },
-    "Carrier Prime": {
-      "name": "Carrier Prime",
-      "rawName": "Carrier Prime",
-      "zhName": "Carrier Prime",
-      "zhSource": "en_fallback",
-      "marketSlug": null,
+    "carrier_prime_blueprint": {
+      "name": "Carrier Prime Blueprint",
+      "rawName": "Carrier Prime Blueprint",
+      "zhName": "搬运者 Prime 蓝图",
+      "zhSource": "warframe_market:carrier_prime_blueprint",
+      "marketSlug": "carrier_prime_blueprint",
       "relics": [
         {
           "relicId": "axi_b13",
@@ -134916,6 +135084,120 @@
           "vaulted": false,
           "unlisted": false,
           "conflict": true,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "lith_v7",
+          "relicName": "Lith V7",
+          "relicZhName": "古纪 V7 遗物",
+          "tier": "Lith",
+          "tierZh": "古纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "meso_p12",
+          "relicName": "Meso P12",
+          "relicZhName": "前纪 P12 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "meso_v1",
+          "relicName": "Meso V1",
+          "relicZhName": "前纪 V1 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "meso_v3",
+          "relicName": "Meso V3",
+          "relicZhName": "前纪 V3 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "meso_v4",
+          "relicName": "Meso V4",
+          "relicZhName": "前纪 V4 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "neo_s3",
+          "relicName": "Neo S3",
+          "relicZhName": "中纪 S3 遗物",
+          "tier": "Neo",
+          "tierZh": "中纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
           "rarity": "Uncommon",
           "quantity": 1,
           "chances": {
@@ -146453,6 +146735,25 @@
           "relicId": "meso_v20",
           "relicName": "Meso V20",
           "relicZhName": "前纪 V20 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "meso_v21",
+          "relicName": "Meso V21",
+          "relicZhName": "前纪 V21 遗物",
           "tier": "Meso",
           "tierZh": "前纪",
           "status": "obtainable",
@@ -173589,6 +173890,25 @@
           }
         },
         {
+          "relicId": "meso_v19",
+          "relicName": "Meso V19",
+          "relicZhName": "前纪 V19 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "obtainable",
+          "vaulted": false,
+          "unlisted": false,
+          "conflict": true,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
           "relicId": "neo_e1",
           "relicName": "Neo E1",
           "relicZhName": "中纪 E1 遗物",
@@ -183155,6 +183475,25 @@
           "relicZhName": "前纪 V20 遗物",
           "tier": "Meso",
           "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Uncommon",
+          "quantity": 1,
+          "chances": {
+            "intact": 25.33,
+            "exceptional": 23.33,
+            "flawless": 20,
+            "radiant": 16.67
+          }
+        },
+        {
+          "relicId": "meso_v21",
+          "relicName": "Meso V21",
+          "relicZhName": "前纪 V21 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
           "status": "obtainable",
           "vaulted": false,
           "unlisted": false,
@@ -191770,130 +192109,6 @@
       ],
       "directDrops": []
     },
-    "carrier_prime_blueprint": {
-      "name": "Carrier Prime Blueprint",
-      "rawName": "Carrier Prime Blueprint",
-      "zhName": "搬运者 Prime 蓝图",
-      "zhSource": "warframe_market:carrier_prime_blueprint",
-      "marketSlug": "carrier_prime_blueprint",
-      "relics": [
-        {
-          "relicId": "lith_v7",
-          "relicName": "Lith V7",
-          "relicZhName": "古纪 V7 遗物",
-          "tier": "Lith",
-          "tierZh": "古纪",
-          "status": "vaulted",
-          "vaulted": true,
-          "unlisted": false,
-          "conflict": false,
-          "rarity": "Uncommon",
-          "quantity": 1,
-          "chances": {
-            "intact": 25.33,
-            "exceptional": 23.33,
-            "flawless": 20,
-            "radiant": 16.67
-          }
-        },
-        {
-          "relicId": "meso_p12",
-          "relicName": "Meso P12",
-          "relicZhName": "前纪 P12 遗物",
-          "tier": "Meso",
-          "tierZh": "前纪",
-          "status": "vaulted",
-          "vaulted": true,
-          "unlisted": false,
-          "conflict": false,
-          "rarity": "Uncommon",
-          "quantity": 1,
-          "chances": {
-            "intact": 25.33,
-            "exceptional": 23.33,
-            "flawless": 20,
-            "radiant": 16.67
-          }
-        },
-        {
-          "relicId": "meso_v1",
-          "relicName": "Meso V1",
-          "relicZhName": "前纪 V1 遗物",
-          "tier": "Meso",
-          "tierZh": "前纪",
-          "status": "vaulted",
-          "vaulted": true,
-          "unlisted": false,
-          "conflict": false,
-          "rarity": "Uncommon",
-          "quantity": 1,
-          "chances": {
-            "intact": 25.33,
-            "exceptional": 23.33,
-            "flawless": 20,
-            "radiant": 16.67
-          }
-        },
-        {
-          "relicId": "meso_v3",
-          "relicName": "Meso V3",
-          "relicZhName": "前纪 V3 遗物",
-          "tier": "Meso",
-          "tierZh": "前纪",
-          "status": "vaulted",
-          "vaulted": true,
-          "unlisted": false,
-          "conflict": false,
-          "rarity": "Uncommon",
-          "quantity": 1,
-          "chances": {
-            "intact": 25.33,
-            "exceptional": 23.33,
-            "flawless": 20,
-            "radiant": 16.67
-          }
-        },
-        {
-          "relicId": "meso_v4",
-          "relicName": "Meso V4",
-          "relicZhName": "前纪 V4 遗物",
-          "tier": "Meso",
-          "tierZh": "前纪",
-          "status": "vaulted",
-          "vaulted": true,
-          "unlisted": false,
-          "conflict": false,
-          "rarity": "Uncommon",
-          "quantity": 1,
-          "chances": {
-            "intact": 25.33,
-            "exceptional": 23.33,
-            "flawless": 20,
-            "radiant": 16.67
-          }
-        },
-        {
-          "relicId": "neo_s3",
-          "relicName": "Neo S3",
-          "relicZhName": "中纪 S3 遗物",
-          "tier": "Neo",
-          "tierZh": "中纪",
-          "status": "vaulted",
-          "vaulted": true,
-          "unlisted": false,
-          "conflict": false,
-          "rarity": "Uncommon",
-          "quantity": 1,
-          "chances": {
-            "intact": 25.33,
-            "exceptional": 23.33,
-            "flawless": 20,
-            "radiant": 16.67
-          }
-        }
-      ],
-      "directDrops": []
-    },
     "wisp_prime_chassis_blueprint": {
       "name": "Wisp Prime Chassis Blueprint",
       "rawName": "Wisp Prime Chassis Blueprint",
@@ -194181,10 +194396,10 @@
           "relicZhName": "前纪 V20 遗物",
           "tier": "Meso",
           "tierZh": "前纪",
-          "status": "obtainable",
-          "vaulted": false,
+          "status": "vaulted",
+          "vaulted": true,
           "unlisted": false,
-          "conflict": true,
+          "conflict": false,
           "rarity": "Uncommon",
           "quantity": 1,
           "chances": {
@@ -194245,35 +194460,6 @@
       ],
       "directDrops": []
     },
-    "Wyrm Prime": {
-      "name": "Wyrm Prime",
-      "rawName": "Wyrm Prime",
-      "zhName": "Wyrm Prime",
-      "zhSource": "en_fallback",
-      "marketSlug": null,
-      "relics": [
-        {
-          "relicId": "meso_v19",
-          "relicName": "Meso V19",
-          "relicZhName": "前纪 V19 遗物",
-          "tier": "Meso",
-          "tierZh": "前纪",
-          "status": "obtainable",
-          "vaulted": false,
-          "unlisted": false,
-          "conflict": true,
-          "rarity": "Uncommon",
-          "quantity": 1,
-          "chances": {
-            "intact": 25.33,
-            "exceptional": 23.33,
-            "flawless": 20,
-            "radiant": 16.67
-          }
-        }
-      ],
-      "directDrops": []
-    },
     "vitrica_prime_handle": {
       "name": "Vitrica Prime Handle",
       "rawName": "Vitrica Prime Handle",
@@ -194285,6 +194471,25 @@
           "relicId": "meso_v20",
           "relicName": "Meso V20",
           "relicZhName": "前纪 V20 遗物",
+          "tier": "Meso",
+          "tierZh": "前纪",
+          "status": "vaulted",
+          "vaulted": true,
+          "unlisted": false,
+          "conflict": false,
+          "rarity": "Rare",
+          "quantity": 1,
+          "chances": {
+            "intact": 2,
+            "exceptional": 4,
+            "flawless": 6,
+            "radiant": 10
+          }
+        },
+        {
+          "relicId": "meso_v21",
+          "relicName": "Meso V21",
+          "relicZhName": "前纪 V21 遗物",
           "tier": "Meso",
           "tierZh": "前纪",
           "status": "obtainable",

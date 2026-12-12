@@ -2750,62 +2750,6 @@
     ]
   },
   {
-    "name": "Caustic Ammo Chain",
-    "samplePlaces": [
-      "Enemy: Sump Captor",
-      "Enemy: Sump Grenadier",
-      "Enemy: Sump Cataphract"
-    ]
-  },
-  {
-    "name": "Caustic Edge",
-    "samplePlaces": [
-      "Enemy: Sump Captor",
-      "Enemy: Sump Grenadier",
-      "Enemy: Sump Cataphract"
-    ]
-  },
-  {
-    "name": "Caustic Furor",
-    "samplePlaces": [
-      "Enemy: Sump Captor",
-      "Enemy: Sump Grenadier",
-      "Enemy: Sump Cataphract"
-    ]
-  },
-  {
-    "name": "Caustic Ravage",
-    "samplePlaces": [
-      "Enemy: Sump Captor",
-      "Enemy: Sump Grenadier",
-      "Enemy: Sump Cataphract"
-    ]
-  },
-  {
-    "name": "Caustic Reach",
-    "samplePlaces": [
-      "Enemy: Sump Captor",
-      "Enemy: Sump Grenadier",
-      "Enemy: Sump Cataphract"
-    ]
-  },
-  {
-    "name": "Caustic Scope",
-    "samplePlaces": [
-      "Enemy: Sump Captor",
-      "Enemy: Sump Grenadier",
-      "Enemy: Sump Cataphract"
-    ]
-  },
-  {
-    "name": "Caustic Trigger",
-    "samplePlaces": [
-      "Enemy: Sump Captor",
-      "Enemy: Sump Grenadier",
-      "Enemy: Sump Cataphract"
-    ]
-  },
-  {
     "name": "Cetus Wisp",
     "samplePlaces": [
       "Level 20 - 40 Cetus Bounty [Rot A] (Stage 1)",
@@ -4269,7 +4213,17 @@
     ]
   },
   {
-    "name": "Meso V20 Relic (Radiant)",
+    "name": "Meso V21 Relic",
+    "samplePlaces": [
+      "Mercury - Lares (Defense) [Rot B]",
+      "Mercury - Lares (Defense) [Rot C]",
+      "Mercury - Odin (Interception) [Rot B]",
+      "Mercury - Odin (Interception) [Rot C]",
+      "Venus - Cytherean (Interception) [Rot B]"
+    ]
+  },
+  {
+    "name": "Meso V21 Relic (Radiant)",
     "samplePlaces": [
       "Void Storm (Saturn)",
       "Void Storm (Neptune)"

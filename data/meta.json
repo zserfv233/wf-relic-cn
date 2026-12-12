@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "phase": 4,
-  "builtAt": "2026-12-11T18:41:23.647Z",
+  "builtAt": "2026-12-12T17:20:29.045Z",
   "sources": {
     "deDropData": "https://drops.warframestat.us/data/all.json",
     "deDropTableOfficial": "https://www.warframe.com/droptables",
@@ -10,26 +10,26 @@
     "wfmApi": "https://api.warframe.market/v2"
   },
   "stats": {
-    "totalRelics": 839,
+    "totalRelics": 840,
     "obtainableRelics": 62,
-    "vaultedRelics": 777,
+    "vaultedRelics": 778,
     "unlistedRelics": 4,
     "conflictRelics": 57,
-    "totalRewardItems": 620,
+    "totalRewardItems": 618,
     "totalArcanes": 183,
     "totalRivens": 8,
-    "totalMods": 792,
+    "totalMods": 799,
     "totalSources": 2458,
     "bountySources": 299,
     "pvpSources": 45,
-    "unmatchedCount": 787
+    "unmatchedCount": 781
   },
   "pvpSources": 45,
   "prices": {
     "updatedAt": "2026-12-10T03:30:44.810Z",
     "pricedCount": 2401,
-    "totalCount": 2572,
-    "coverage": "93.4%",
+    "totalCount": 2586,
+    "coverage": "92.8%",
     "categories": {
       "relics": {
         "pricedCount": 588,
@@ -48,8 +48,8 @@
       },
       "mods": {
         "pricedCount": 1478,
-        "totalCount": 1584,
-        "coverage": "93.3%"
+        "totalCount": 1598,
+        "coverage": "92.5%"
       }
     }
   },
@@ -58,8 +58,8 @@
     "stats": {
       "relics": {
         "name": "遗物 (Relics)",
-        "totalCount": 839,
-        "translatedCount": 839,
+        "totalCount": 840,
+        "translatedCount": 840,
         "asIsCount": 0,
         "fallbackCount": 0,
         "coverage": "100.0%",
@@ -67,12 +67,12 @@
       },
       "items": {
         "name": "物品 (Items)",
-        "totalCount": 620,
+        "totalCount": 618,
         "translatedCount": 609,
         "asIsCount": 0,
-        "fallbackCount": 11,
-        "coverage": "98.2%",
-        "effectiveCoverage": "98.2%"
+        "fallbackCount": 9,
+        "coverage": "98.5%",
+        "effectiveCoverage": "98.5%"
       },
       "arcanes": {
         "name": "赋能 (Arcanes)",
@@ -94,8 +94,8 @@
       },
       "mods": {
         "name": "Mod (Mods)",
-        "totalCount": 792,
-        "translatedCount": 791,
+        "totalCount": 799,
+        "translatedCount": 798,
         "asIsCount": 0,
         "fallbackCount": 1,
         "coverage": "99.9%",
@@ -166,10 +166,10 @@
       }
     },
     "grandTotal": {
-      "total": 6419,
-      "translated": 4094,
+      "total": 6425,
+      "translated": 4102,
       "asIs": 185,
-      "fallback": 2140,
+      "fallback": 2138,
       "rate": "63.8%",
       "effectiveRate": "66.7%"
     },
