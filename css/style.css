@@ -4766,6 +4766,19 @@ textarea {
   color: var(--gold-light);
 }
 
+.planner-status-select {
+  padding-right: 1.25rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 9px) 50%, calc(100% - 5px) 50%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+
+.planner-status-select option {
+  background: #101a24;
+  color: #ecf2f6;
+}
+
 .planner-qty-input {
   width: 2.3rem;
   padding: 0.08rem 0.22rem;

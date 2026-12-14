@@ -3936,9 +3936,12 @@ function renderPrimePlanner() {
                   <span class="planner-target-en">${escapeHtml(set.nameEn)}</span>
                 </div>
                 <div class="planner-target-right">
-                  <button type="button" class="planner-status-btn status-${set.craftedStatus || 'collecting'}" data-planner-craft="${escapeHtml(set.id)}" title="点击切换：收集 → 已制作 → 已满级 → 已获得段位（标记后不再计入缺件）">
-                    ${craftedLabel[set.craftedStatus || ''] || '收集'}
-                  </button>
+                  <select class="planner-status-btn planner-status-select status-${set.craftedStatus || 'collecting'}" data-planner-craft="${escapeHtml(set.id)}" aria-label="${escapeHtml(set.nameZh)} 收集状态" title="随时切换状态：收集中 / 已制作 / 已满级 / 已获得段位">
+                    <option value="" ${!set.craftedStatus ? 'selected' : ''}>收集中</option>
+                    <option value="crafted" ${set.craftedStatus === 'crafted' ? 'selected' : ''}>已制作</option>
+                    <option value="mastered" ${set.craftedStatus === 'mastered' ? 'selected' : ''}>已满级</option>
+                    <option value="xp_done" ${set.craftedStatus === 'xp_done' ? 'selected' : ''}>已获得段位</option>
+                  </select>
                   <span class="planner-progress-text ${set.completed ? 'done' : (set.nearComplete ? 'near' : '')}">
                     ${statusText}
                   </span>
@@ -4011,16 +4014,16 @@ function renderPrimePlanner() {
     });
   });
 
-  elements.plannerTargetsGrid.querySelectorAll('[data-planner-craft]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-planner-craft');
-      const cur = state.primeCraftedStates[id] || '';
-      const cycle = { '': 'crafted', crafted: 'mastered', mastered: 'xp_done', xp_done: '' };
-      const next = cycle[cur] ?? '';
-      if (next) state.primeCraftedStates[id] = next;
-      else delete state.primeCraftedStates[id];
+  elements.plannerTargetsGrid.querySelectorAll('[data-planner-craft]').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const id = sel.getAttribute('data-planner-craft');
+      const next = sel.value || '';
+      // 使用显式空字符串覆盖而非 delete，确保云端同步时也能正确改回“收集中”不被旧状态覆写
+      state.primeCraftedStates[id] = next;
       savePrimeCraftedStates();
       renderPrimePlanner();
+      const labelMap = { '': '收集中', crafted: '已制作', mastered: '已满级', xp_done: '已获得段位' };
+      showToast(`已设为「${labelMap[next] || '收集中'}」`, 'info', 1600);
     });
   });
 
