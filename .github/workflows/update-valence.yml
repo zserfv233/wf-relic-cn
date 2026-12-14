@@ -50,7 +50,16 @@ jobs:
           git add data/valence.json data/resurgence.json data/relic-projections.json
           git commit -m "chore(data): update weapon valence & Varzia resurgence rotations [skip ci]"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            git fetch origin main || { sleep 5; continue; }
+            if ! git rebase origin/main; then
+              echo "::error::git rebase origin/main 发生内容冲突，已中止 rebase 并退出以避免破坏仓库状态"
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
             sleep 5
           done
+          echo "::error::多次重试推送仍失败（网络或远端并发更新）"
           exit 1

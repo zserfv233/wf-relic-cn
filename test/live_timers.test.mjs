@@ -263,7 +263,7 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.ok(fs.existsSync(path.join(ROOT_DIR, 'scripts/build-details.mjs')), '应提供 details.json 自动增量更新脚本');
     for (const wf of ['update-data.yml', 'update-prices.yml', 'update-valence.yml']) {
       const yml = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows', wf), 'utf8');
-      assert.ok(yml.includes('git pull --rebase origin main'), `${wf} 必须包含 rebase 防推送撞车保护`);
+      assert.ok(yml.includes('git rebase origin/main') && yml.includes('git rebase --abort'), `${wf} 必须包含 rebase 防推送撞车与冲突中止保护`);
       assert.ok(yml.includes('group: data-update'), `${wf} 必须共用 data-update 并发锁避免并行撞车`);
     }
     const updateDataYml = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows/update-data.yml'), 'utf8');
