@@ -14,8 +14,13 @@ import {
   parseValenceRow,
   parseFissureRow,
   parseInvasionRow,
-  resolveBaroState
+  resolveBaroState,
+  localizeWorldNode,
+  localizeMissionType,
+  localizeRewardText
 } from '../js/lib/live-timers.js';
+import { buildPrimeSetsCatalog, computePrimePlanSummary } from '../js/lib/prime-planner.js';
+import { createEmptySnapshot, setEntryQuantity } from '../js/lib/inventory.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -142,8 +147,38 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.ok(indexHtml.includes('data-view="live"'), 'index.html 顶部导航必须包含今日情报同页切换标签');
     assert.ok(indexHtml.includes('id="live-panel"') && indexHtml.includes('id="world-cycles"') && indexHtml.includes('id="world-baro"'), 'index.html 必须内嵌今日情报实时转盘视图');
     assert.ok(liveHtml.includes('./index.html#view=live'), '旧链接 live.html 必须自动跳转回统一主站 #view=live');
-    for (const key of ['query-toolbar', 'inv-kpi', 'inv-sync', 'inv-import', 'inv-list', 'live-cycles', 'live-baro', 'live-valence', 'live-fissures', 'live-alerts', 'live-invasions', 'site-footer']) {
+    for (const key of ['query-toolbar', 'inv-kpi', 'inv-prime-plan', 'inv-sync', 'inv-import', 'inv-list', 'live-cycles', 'live-baro', 'live-valence', 'live-fissures', 'live-alerts', 'live-invasions', 'site-footer']) {
       assert.ok(indexHtml.includes(`data-collapse-key="${key}"`), `模块 ${key} 必须支持独立折叠`);
     }
+  });
+
+  it('公开英文 Worldstate 中文化函数正确翻译星球、任务类型与常见奖励', () => {
+    assert.strictEqual(localizeWorldNode('Rotuma (Kuva Fortress)'), '赤毒要塞 · Rotuma');
+    assert.strictEqual(localizeMissionType('Mobile Defense'), '移动防御');
+    assert.strictEqual(localizeMissionType('Void Cascade'), '虚空覆涌');
+    assert.strictEqual(localizeRewardText('Orokin Catalyst Blueprint + 10,000cr'), 'Orokin 催化剂蓝图、10,000 现金');
+  });
+
+  it('Prime 收集计划能够聚合全量 Prime 套装并准确联动库存计算缺件与推荐遗物', () => {
+    const relicsJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/relics.json'), 'utf8'));
+    const sets = buildPrimeSetsCatalog(relicsJson.items);
+    assert.ok(sets.length >= 100, `应聚合出至少 100 套 Prime 装备，实际为 ${sets.length}`);
+
+    const nikana = sets.find(s => s.id === 'nikana_prime');
+    assert.ok(nikana && nikana.parts.length >= 3, '侍刃 Prime 应包含至少 3 个部件');
+
+    let snap = createEmptySnapshot();
+    snap = setEntryQuantity(snap, { kind: 'item', id: nikana.parts[0].itemKey, variant: '', qty: 1 });
+
+    const summary = computePrimePlanSummary({
+      targetSetIds: ['nikana_prime'],
+      setsCatalog: sets,
+      inventorySnapshot: snap,
+      prices: {}
+    });
+    assert.strictEqual(summary.targets.length, 1);
+    assert.strictEqual(summary.targets[0].ownedCount, 1);
+    assert.strictEqual(summary.missingParts.length, nikana.parts.length - 1);
+    assert.ok(summary.recommendedRelics.length > 0, '缺件应自动推荐对应遗物');
   });
 });

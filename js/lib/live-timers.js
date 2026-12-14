@@ -309,3 +309,129 @@ export function resolveBaroState(group) {
     goods: isArriving ? [] : rows.filter(r => !r.includes('中继站') && !r.includes('离开'))
   };
 }
+
+const PLANET_ZH = {
+  Mercury: '水星',
+  Venus: '金星',
+  Earth: '地球',
+  Mars: '火星',
+  Phobos: '火卫一',
+  Deimos: '火卫二',
+  Ceres: '谷神星',
+  Jupiter: '木星',
+  Europa: '木卫二',
+  Saturn: '土星',
+  Uranus: '天王星',
+  Neptune: '海王星',
+  Pluto: '冥王星',
+  Sedna: '赛德娜',
+  Eris: '阋神星',
+  Void: '虚空',
+  Lua: '月球',
+  'Kuva Fortress': '赤毒要塞',
+  Zariman: '扎里曼',
+  'Sanctum Anatomica': '解剖圣所',
+  'Earth Proxima': '地球比邻星域',
+  'Venus Proxima': '金星比邻星域',
+  'Saturn Proxima': '土星比邻星域',
+  'Neptune Proxima': '海王星比邻星域',
+  'Pluto Proxima': '冥王星比邻星域',
+  'Veil Proxima': '面纱比邻星域',
+  'Relay': '中继站'
+};
+
+const MISSION_ZH = {
+  Defense: '防御',
+  'Mobile Defense': '移动防御',
+  'Mirror Defense': '镜像防御',
+  Exterminate: '歼灭',
+  Extermination: '歼灭',
+  Capture: '捕获',
+  Survival: '生存',
+  'Conjunction Survival': '合相生存',
+  Spy: '间谍',
+  Interception: '拦截',
+  Excavation: '挖掘',
+  Sabotage: '破坏',
+  Rescue: '救援',
+  Disruption: '中断',
+  Assassination: '刺杀',
+  Assault: '强袭',
+  Hive: '清巢',
+  Defection: '叛逃',
+  Hijack: '劫持',
+  'Void Cascade': '虚空覆涌',
+  'Void Flood': '虚空洪流',
+  'Void Armageddon': '虚空末日',
+  Alchemy: '炼金',
+  Skirmish: '前哨战',
+  Volatile: '爆发',
+  Orphix: '奥影',
+  'Legacyte Harvest': '遗骸收割',
+  'Hell-Scrub': '地狱肃清',
+  'Shrine Defense': '神龛防御'
+};
+
+const REWARD_PHRASES_ZH = [
+  [/\bOrokin Catalyst Blueprint\b/gi, 'Orokin 催化剂蓝图'],
+  [/\bOrokin Reactor Blueprint\b/gi, 'Orokin 反应堆蓝图'],
+  [/\bOrokin Catalyst\b/gi, 'Orokin 催化剂'],
+  [/\bOrokin Reactor\b/gi, 'Orokin 反应堆'],
+  [/\bForma Blueprint\b/gi, 'Forma 蓝图'],
+  [/\bExilus Warframe Adapter\b/gi, '战甲特殊功能槽连接器'],
+  [/\bExilus Weapon Adapter\b/gi, '武器特殊功能槽连接器'],
+  [/\bFieldron\b/gi, '电磁力场装置'],
+  [/\bDetonite Injector\b/gi, '爆燃喷射器'],
+  [/\bMutagen Mass\b/gi, '突变原聚合物'],
+  [/\bMutalist Alad V Nav Coordinate\b/gi, '异融 Alad V 导航坐标'],
+  [/\bSnipetron Vandal\b/gi, '狙击特昂·破坏者'],
+  [/\bStrun Wraith\b/gi, '斯特朗·亡魂'],
+  [/\bDera Vandal\b/gi, '德拉·破坏者'],
+  [/\bKarak Wraith\b/gi, '卡拉克·亡魂'],
+  [/\bLatron Wraith\b/gi, '拉特昂·亡魂'],
+  [/\bTwin Vipers Wraith\b/gi, '双子蝰蛇·亡魂'],
+  [/\bSheev\b/gi, '希芙'],
+  [/\bBlueprint\b/gi, '蓝图'],
+  [/\bReceiver\b/gi, '枪机'],
+  [/\bBarrel\b/gi, '枪管'],
+  [/\bStock\b/gi, '枪托'],
+  [/\bChassis\b/gi, '机体'],
+  [/\bSystems\b/gi, '系统'],
+  [/\bNeuroptics\b/gi, '头部神经光元'],
+  [/\bBlade\b/gi, '刀刃'],
+  [/\bHilt\b/gi, '握柄'],
+  [/\bHeatsink\b/gi, '散热器'],
+  [/\bRelay\b/gi, '中继站'],
+  [/(\d[\d,]*)\s*cr\b/gi, '$1 现金'],
+  [/(\d[\d,]*)\s*Credits\b/gi, '$1 现金'],
+  [/\bEndo\b/gi, '内融核心']
+];
+
+/**
+ * 将公开英文 Worldstate 节点 "Casta (Ceres)" 转为中文 "谷神星 · Casta"
+ */
+export function localizeWorldNode(node = '') {
+  const s = String(node || '').trim();
+  const m = s.match(/^(.+?)\s*\(([^)]+)\)$/);
+  if (!m) {
+    return PLANET_ZH[s] || s;
+  }
+  const nodeName = m[1].trim();
+  const planetEn = m[2].trim();
+  const planetZh = PLANET_ZH[planetEn] || planetEn;
+  return `${planetZh} · ${nodeName}`;
+}
+
+export function localizeMissionType(type = '') {
+  const key = String(type || '').trim();
+  return MISSION_ZH[key] || key;
+}
+
+export function localizeRewardText(text = '') {
+  let out = String(text || '').trim();
+  if (!out) return '无奖励';
+  for (const [re, rep] of REWARD_PHRASES_ZH) {
+    out = out.replace(re, rep);
+  }
+  return out.replace(/\s*\+\s*/g, '、');
+}

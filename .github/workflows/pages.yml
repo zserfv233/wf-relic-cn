@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Update market prices", "Update drop tables (DE / WFCD)"]
+    workflows: ["Update market prices", "Update drop tables (DE / WFCD)", "Update weapon valence"]
     types: [completed]
   workflow_dispatch:
 
@@ -31,6 +31,16 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html live.html css js data config _site/
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const dir = path.resolve('_site/data');
+            for (const f of fs.readdirSync(dir)) {
+              if (!f.endsWith('.json')) continue;
+              const p = path.join(dir, f);
+              fs.writeFileSync(p, JSON.stringify(JSON.parse(fs.readFileSync(p, 'utf8'))));
+            }
+          "
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

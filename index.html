@@ -330,88 +330,90 @@
         </div>
       </details>
 
-      <!-- 2. Unified Cloud Sync Hub & Screenshot/Text Import Hub (Each Collapsible) -->
+      <!-- 2. Prime Collection Planner & Fissure Cheat Sheet (Collapsible) -->
+      <details class="collapsible-module planner-module" id="prime-planner-module" open data-collapse-key="inv-prime-plan">
+        <summary class="module-summary">
+          <div class="module-summary-left">
+            <span class="module-chevron" aria-hidden="true"></span>
+            <span class="section-accent-bar section-accent-gold"></span>
+            <span class="module-title">Prime 收集计划 & 裂缝结算缺件小抄</span>
+            <span class="module-meta-pill" id="planner-summary-pill">追踪 0 套</span>
+          </div>
+          <span class="module-summary-hint">勾选部件自动同步至库存 · 支持弹窗小抄</span>
+        </summary>
+        <div class="module-body planner-body">
+          <div class="planner-add-bar">
+            <input
+              type="search"
+              id="planner-search-input"
+              class="input-control input-sm"
+              placeholder="搜索 Prime 战甲或武器（如 侍刃 / Wukong / 圣装）..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <select id="planner-select" class="select-control" aria-label="选择要追踪的 Prime 装备"></select>
+            <button type="button" id="planner-add-btn" class="btn btn-sm btn-gold">+ 加入收集目标</button>
+          </div>
+
+          <div id="planner-targets-grid" class="planner-targets-grid"></div>
+
+          <div class="planner-bottom-grid">
+            <div class="planner-subpanel">
+              <div class="planner-subhead">
+                <h4>缺件对应遗物推荐</h4>
+                <div class="planner-filters-inline">
+                  <label><input type="checkbox" id="planner-only-owned-relics"> 只看我有</label>
+                  <label><input type="checkbox" id="planner-obtainable-only"> 仅可获取</label>
+                </div>
+              </div>
+              <div id="planner-relics-list" class="planner-relics-list"></div>
+            </div>
+
+            <div class="planner-subpanel">
+              <div class="planner-subhead">
+                <h4>裂缝结算缺件小抄</h4>
+                <div class="planner-filters-inline">
+                  <button type="button" id="planner-copy-btn" class="btn btn-xs btn-outline">复制清单</button>
+                  <button type="button" id="planner-popout-btn" class="btn btn-xs btn-cyan">打开悬浮小窗</button>
+                </div>
+              </div>
+              <ul id="planner-cheatsheet-list" class="planner-cheatsheet-list"></ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. Unified Cloud Sync Hub & Screenshot/Text Import Hub (Each Collapsible) -->
       <div class="inv-hub-grid">
         <!-- Left Hub: Cloud Sync & Multi-Device Connection -->
         <details class="hub-card collapsible-module" id="sync-hub-card" open data-collapse-key="inv-sync">
           <summary class="module-summary">
             <div class="module-summary-left">
               <span class="module-chevron" aria-hidden="true"></span>
-              <span class="module-title">跨设备云同步 & 恢复码</span>
+              <span class="module-title">库存备份 & 跨设备云同步</span>
             </div>
-            <span class="module-summary-hint">收起 / 展开</span>
+            <span class="module-summary-hint">本地自动防丢 · 支持免服务器 Gist 同步</span>
           </summary>
           <div class="module-body">
-            <p class="hub-card-desc">每份云库存拥有专属恢复码。保存一次后，手机与电脑输入同一恢复码即可自动同步，清理浏览器数据也能一键找回。</p>
-
-          <!-- Disconnected State -->
-          <div id="sync-setup-view" class="sync-view-box">
-            <div class="sync-action-primary">
-              <button type="button" id="btn-create-vault" class="btn btn-gold btn-block">
-                生成新恢复码并开启云同步
-              </button>
-            </div>
-            <div class="sync-divider"><span>或者在手机 / 新浏览器连接已有云库存</span></div>
-            <div class="sync-connect-form">
-              <input
-                type="text"
-                id="input-connect-code"
-                class="input-control code-font"
-                placeholder="输入恢复码 (WF-XXXX-XXXX-XXXX-XXXX) 或跨设备连接口令"
-                autocomplete="off"
-                spellcheck="false"
-              >
-              <button type="button" id="btn-connect-vault" class="btn btn-cyan">连接并恢复</button>
-            </div>
-          </div>
-
-          <!-- Connected State -->
-          <div id="sync-connected-view" class="sync-view-box" style="display: none;">
-            <div class="recovery-code-box">
-              <div class="recovery-code-label">
-                <span>我的云库存恢复码（请妥善保存一次）</span>
-                <button type="button" id="btn-toggle-code-mask" class="btn-text-link">显示完整</button>
+            <!-- Quick Local Backup (Zero Setup) -->
+            <div class="sync-quick-local">
+              <div class="sync-quick-local-info">
+                <strong>本机自动防丢已开启</strong>
+                <span>数据实时保存在当前浏览器，换设备前可随时导出 JSON 备份。</span>
               </div>
-              <div class="recovery-code-display-row">
-                <code id="display-recovery-code" class="recovery-code-value">WF-••••-••••-••••-••••</code>
-                <button type="button" id="btn-copy-code" class="btn btn-sm btn-gold">复制恢复码</button>
-              </div>
-              <div class="recovery-actions-row">
-                <button type="button" id="btn-copy-portable-token" class="btn btn-xs btn-outline" title="包含云端节点地址与凭证的一键连接口令，在手机端直接粘贴即可连接">
-                  复制手机一键口令
-                </button>
-                <button type="button" id="btn-sync-now" class="btn btn-xs btn-outline">
-                  立即同步
-                </button>
-                <button type="button" id="btn-disconnect-sync" class="btn btn-xs btn-danger-ghost">
-                  断开本机绑定
-                </button>
+              <div class="backup-file-row">
+                <button type="button" id="btn-export-json" class="btn btn-xs btn-outline">导出 JSON</button>
+                <label class="btn btn-xs btn-outline file-btn-label">
+                  导入 JSON
+                  <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+                </label>
               </div>
             </div>
-            <div id="sync-endpoint-warning" class="sync-alert-box" style="display: none;"></div>
-          </div>
 
-          <!-- Cloud Endpoint / Gist Fallback / Local Backup Drawer -->
-          <details class="hub-details" id="sync-advanced-details">
-            <summary>云端服务节点设置 & 本地文件导入导出</summary>
-            <div class="hub-details-body">
+            <!-- Disconnected State -->
+            <div id="sync-setup-view" class="sync-view-box">
               <div class="form-group">
-                <label class="form-label" for="input-worker-endpoint">Cloudflare Worker 云同步服务地址</label>
-                <div class="input-action-row">
-                  <input
-                    type="url"
-                    id="input-worker-endpoint"
-                    class="input-control"
-                    placeholder="https://wf-relic-cn-sync.<你的子域名>.workers.dev"
-                    autocomplete="off"
-                  >
-                  <button type="button" id="btn-save-endpoint" class="btn btn-sm btn-secondary">保存地址</button>
-                </div>
-                <p class="form-hint">仓库已内置 <code>workers/inventory-sync</code>（Cloudflare Worker + KV），部署后填入地址即可通过短恢复码自动跨端同步。</p>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="input-gist-token">免服务器备选：GitHub Gist 私密云同步</label>
+                <label class="form-label" for="input-gist-token">推荐 · 免服务器免费云同步（GitHub 私密 Gist）</label>
                 <div class="input-action-row">
                   <input
                     type="password"
@@ -420,20 +422,76 @@
                     placeholder="粘贴仅勾选 gist 权限的 GitHub Token (ghp_...)"
                     autocomplete="off"
                   >
-                  <button type="button" id="btn-connect-gist" class="btn btn-sm btn-secondary">启用 Gist 同步</button>
+                  <button type="button" id="btn-connect-gist" class="btn btn-sm btn-cyan">启用 Gist 云同步</button>
                 </div>
-                <p class="form-hint">无需部署任何服务器，直接在 GitHub Pages 上将库存加密保存在你的私密 Gist，连接后点「复制手机一键口令」即可绑手机。</p>
+                <p class="form-hint">无需部署任何服务器，在 GitHub Pages 上即可将库存加密同步到你的私密 Gist；连上后点「复制手机一键口令」即可绑手机。</p>
               </div>
 
-              <div class="backup-file-row">
-                <button type="button" id="btn-export-json" class="btn btn-xs btn-outline">导出 JSON 备份</button>
-                <label class="btn btn-xs btn-outline file-btn-label">
-                  导入 JSON 备份
-                  <input type="file" id="input-import-json" accept="application/json,.json" hidden>
-                </label>
+              <div class="sync-divider"><span>或直接粘贴手机一键口令 / 恢复码恢复云库存</span></div>
+              <div class="sync-connect-form">
+                <input
+                  type="text"
+                  id="input-connect-code"
+                  class="input-control code-font"
+                  placeholder="输入恢复码 (WF-XXXX-...) 或手机一键连接口令"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <button type="button" id="btn-connect-vault" class="btn btn-gold">连接并恢复</button>
               </div>
             </div>
-          </details>
+
+            <!-- Connected State -->
+            <div id="sync-connected-view" class="sync-view-box" style="display: none;">
+              <div class="recovery-code-box">
+                <div class="recovery-code-label">
+                  <span>我的云库存恢复码（请妥善保存一次）</span>
+                  <button type="button" id="btn-toggle-code-mask" class="btn-text-link">显示完整</button>
+                </div>
+                <div class="recovery-code-display-row">
+                  <code id="display-recovery-code" class="recovery-code-value">WF-••••-••••-••••-••••</code>
+                  <button type="button" id="btn-copy-code" class="btn btn-sm btn-gold">复制恢复码</button>
+                </div>
+                <div class="recovery-actions-row">
+                  <button type="button" id="btn-copy-portable-token" class="btn btn-xs btn-outline" title="包含云端节点地址与凭证的一键连接口令，在手机端直接粘贴即可连接">
+                    复制手机一键口令
+                  </button>
+                  <button type="button" id="btn-sync-now" class="btn btn-xs btn-outline">
+                    立即同步
+                  </button>
+                  <button type="button" id="btn-disconnect-sync" class="btn btn-xs btn-danger-ghost">
+                    断开本机绑定
+                  </button>
+                </div>
+              </div>
+              <div id="sync-endpoint-warning" class="sync-alert-box" style="display: none;"></div>
+            </div>
+
+            <!-- Advanced: Self-hosted Cloudflare Worker Drawer -->
+            <details class="hub-details" id="sync-advanced-details">
+              <summary>进阶：自建 Cloudflare Worker 恢复码节点设置</summary>
+              <div class="hub-details-body">
+                <div class="sync-action-primary" style="margin-bottom: 0.7rem;">
+                  <button type="button" id="btn-create-vault" class="btn btn-sm btn-secondary btn-block">
+                    生成短恢复码（配合自建 Worker 使用）
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-worker-endpoint">Cloudflare Worker 云同步服务地址</label>
+                  <div class="input-action-row">
+                    <input
+                      type="url"
+                      id="input-worker-endpoint"
+                      class="input-control"
+                      placeholder="https://wf-relic-cn-sync.<你的子域名>.workers.dev"
+                      autocomplete="off"
+                    >
+                    <button type="button" id="btn-save-endpoint" class="btn btn-sm btn-secondary">保存地址</button>
+                  </div>
+                  <p class="form-hint">仓库已内置 <code>workers/inventory-sync</code>（Cloudflare Worker + KV），适合已部署自定义节点的进阶用户。</p>
+                </div>
+              </div>
+            </details>
           </div>
         </details>
 

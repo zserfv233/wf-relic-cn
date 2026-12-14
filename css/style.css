@@ -4116,3 +4116,343 @@ img.coin {
     padding: 0.75rem 0.8rem;
   }
 }
+
+
+/* ==========================================================================
+   Modal WFM Quick Actions, Prime Collection Planner & Streamlined Sync UX
+   ========================================================================== */
+.modal-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.55rem;
+}
+
+.modal-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid var(--border-color);
+  background: rgba(15, 24, 33, 0.85);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.modal-action-btn:hover {
+  border-color: var(--teal-primary);
+  color: var(--teal-light);
+  background: var(--teal-soft);
+  text-decoration: none;
+}
+
+.modal-action-wfm {
+  border-color: rgba(46, 196, 182, 0.42);
+  background: rgba(46, 196, 182, 0.12);
+  color: var(--teal-light);
+}
+
+/* Streamlined Local Backup Box inside Sync Hub */
+.sync-quick-local {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.8rem;
+  border-radius: 9px;
+  background: rgba(34, 197, 139, 0.08);
+  border: 1px solid rgba(34, 197, 139, 0.24);
+}
+
+.sync-quick-local-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.sync-quick-local-info strong {
+  color: #6ee7b7;
+  font-size: 0.84rem;
+}
+
+/* Prime Collection Planner & Fissure Cheat Sheet */
+.planner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.planner-add-bar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(200px, 1.2fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.planner-targets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.65rem;
+}
+
+.planner-empty {
+  grid-column: 1 / -1;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: rgba(11, 17, 23, 0.55);
+  border: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+}
+
+.planner-target-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.78rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.planner-target-card.is-near {
+  border-color: rgba(223, 189, 105, 0.45);
+}
+
+.planner-target-card.is-complete {
+  border-color: rgba(34, 197, 139, 0.45);
+  background: rgba(34, 197, 139, 0.06);
+}
+
+.planner-target-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.planner-target-head strong {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  display: block;
+}
+
+.planner-target-en {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.planner-target-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.planner-progress-text {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.planner-progress-text.near { color: var(--gold-light); }
+.planner-progress-text.done { color: #6ee7b7; }
+
+.planner-remove-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.planner-remove-btn:hover {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+}
+
+.planner-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(139, 173, 194, 0.16);
+  overflow: hidden;
+}
+
+.planner-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal-primary), var(--gold-primary));
+}
+
+.planner-parts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.planner-part-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: #0d161f;
+  color: var(--gold-light);
+}
+
+.planner-part-chip.is-have {
+  background: rgba(46, 196, 182, 0.12);
+  border-color: rgba(46, 196, 182, 0.34);
+  color: var(--teal-light);
+}
+
+.planner-part-chip input {
+  accent-color: var(--teal-primary);
+}
+
+.planner-part-chip small {
+  color: var(--plat-color);
+  font-weight: 600;
+}
+
+.planner-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.8rem;
+}
+
+.planner-subpanel {
+  background: rgba(11, 17, 23, 0.62);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  min-width: 0;
+}
+
+.planner-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.planner-subhead h4 {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.planner-filters-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.planner-filters-inline label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.planner-relics-list,
+.planner-cheatsheet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.planner-relic-row {
+  padding: 0.45rem 0.6rem;
+  border-radius: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.planner-relic-row:hover {
+  border-color: var(--teal-primary);
+}
+
+.planner-relic-main {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.planner-relic-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.planner-relic-drops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.planner-drop-tag {
+  font-size: 0.72rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(139, 173, 194, 0.12);
+  color: var(--text-secondary);
+}
+
+.planner-drop-tag.rarity-Rare { color: var(--rarity-rare); background: var(--rarity-rare-bg); }
+.planner-drop-tag.rarity-Uncommon { color: var(--rarity-uncommon); background: var(--rarity-uncommon-bg); }
+
+.planner-cheat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.planner-cheat-item:hover {
+  border-color: var(--gold-primary);
+}
+
+.planner-cheat-price {
+  color: var(--plat-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .planner-add-bar,
+  .planner-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -14,7 +14,10 @@ import {
   parseValenceRow,
   parseFissureRow,
   parseInvasionRow,
-  resolveBaroState
+  resolveBaroState,
+  localizeWorldNode,
+  localizeMissionType,
+  localizeRewardText
 } from './lib/live-timers.js';
 
 const REFRESH_INTERVAL_MS = 180_000;
@@ -733,9 +736,10 @@ async function fetchFallbackWorld(signal) {
   const groups = [];
   if (raw.voidTrader) {
     const vt = raw.voidTrader;
+    const loc = localizeRewardText(vt.location || '中继站');
     const rows = vt.active
-      ? [`${vt.location || '中继站'} · 离开 ${toBjtTag(vt.expiry)}`, ...(vt.inventory || []).map(i => `${i.item} · ${i.ducats} 杜卡德金币 / ${i.credits} 现金`)]
-      : [`${vt.location || '中继站'} · 抵达 ${toBjtTag(vt.activation)}`, '商人尚未到站，本次货单待公布'];
+      ? [`${loc} · 离开 ${toBjtTag(vt.expiry)}`, ...(vt.inventory || []).map(i => `${localizeRewardText(i.item)} · ${i.ducats} 杜卡德金币 / ${i.credits} 现金`)]
+      : [`${loc} · 抵达 ${toBjtTag(vt.activation)}`, '商人尚未到站，本次货单待公布'];
     groups.push({
       title: '虚空商人 · Baro Ki’Teer',
       rows,
@@ -747,14 +751,14 @@ async function fetchFallbackWorld(signal) {
     const activeInv = raw.invasions.filter(i => !i.completed);
     groups.push({
       title: '入侵任务',
-      rows: activeInv.map(i => `${i.node} ｜ ${i.attackingFaction}：${i.attackerReward?.asString || '无奖励'} ｜ ${i.defendingFaction}：${i.defenderReward?.asString || '无奖励'}`)
+      rows: activeInv.map(i => `${localizeWorldNode(i.node)} ｜ ${i.attackingFaction}：${localizeRewardText(i.attackerReward?.asString)} ｜ ${i.defendingFaction}：${localizeRewardText(i.defenderReward?.asString)}`)
     });
   }
 
   if (Array.isArray(raw.alerts)) {
     groups.push({
       title: '警报任务',
-      rows: raw.alerts.filter(a => !a.expired).map(a => `${a.mission?.node || ''} · ${a.mission?.type || ''} · ${a.mission?.reward?.asString || ''} · 截止 ${toBjtTag(a.expiry)}`)
+      rows: raw.alerts.filter(a => !a.expired).map(a => `${localizeWorldNode(a.mission?.node || '')} · ${localizeMissionType(a.mission?.type || '')} · ${localizeRewardText(a.mission?.reward?.asString || '')} · 截止 ${toBjtTag(a.expiry)}`)
     });
   }
 
@@ -764,7 +768,7 @@ async function fetchFallbackWorld(signal) {
       rows: raw.fissures.filter(f => !f.expired).map(f => {
         const era = tierMap[f.tier] || f.tier;
         const mods = [f.isHard ? '钢铁之路' : null, f.isStorm ? '虚空风暴' : null].filter(Boolean);
-        return [era, ...mods, f.node, f.missionType, `截止 ${toBjtTag(f.expiry)}`].filter(Boolean).join(' · ');
+        return [era, ...mods, localizeWorldNode(f.node), localizeMissionType(f.missionType), `截止 ${toBjtTag(f.expiry)}`].filter(Boolean).join(' · ');
       })
     });
   }
@@ -810,6 +814,15 @@ async function refreshFeed(feed) {
 
     if (!data && feed === 'world') {
       data = await fetchFallbackWorld(controller.signal);
+    }
+    if (!data && feed === 'valence') {
+      const staticRes = await fetch('./data/valence.json', { signal: controller.signal, cache: 'no-store' });
+      if (staticRes.ok) {
+        const json = await staticRes.json();
+        if (Array.isArray(json.groups) && Number.isFinite(Date.parse(json.updatedAt))) {
+          data = { ...json, stale: false };
+        }
+      }
     }
 
     if (!data) throw new Error('feed unavailable');
