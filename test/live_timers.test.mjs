@@ -180,6 +180,7 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.strictEqual(summary.targets[0].ownedCount, 1);
     assert.strictEqual(summary.missingParts.length, nikana.parts.length - 1);
     assert.ok(summary.recommendedRelics.length > 0, '缺件应自动推荐对应遗物');
+    assert.strictEqual(summary.recommendedRelics[0].drops[0].setId, 'nikana_prime', '推荐遗物掉落项必须携带 setId 以支持搜索联动过滤');
 
     // 验证战刃 Prime 49 项双部件规则：3 个蓝图 + 1 个圆盘 + 1 个刀刃 -> 3/4 缺 1 件（多余蓝图不抵消缺刀刃）
     assert.strictEqual(DOUBLE_PARTS.size, 49, '应收录全部 49 项双部件配方');

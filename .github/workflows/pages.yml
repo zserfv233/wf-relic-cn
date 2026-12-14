@@ -40,6 +40,10 @@ jobs:
             html = html.replace('./css/style.css', './css/style.css?v=' + sha);
             html = html.replace('./js/app.js', './js/app.js?v=' + sha);
             fs.writeFileSync(idxPath, html);
+            const appPath = path.resolve('_site/js/app.js');
+            let appCode = fs.readFileSync(appPath, 'utf8');
+            appCode = appCode.replace(/from '\.\/(lib\/[a-z0-9-]+\.js|live\.js)'/g, \"from './\$1?v=\" + sha + \"'\");
+            fs.writeFileSync(appPath, appCode);
             const dir = path.resolve('_site/data');
             for (const f of fs.readdirSync(dir)) {
               if (!f.endsWith('.json')) continue;

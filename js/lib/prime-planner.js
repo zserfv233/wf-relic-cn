@@ -339,6 +339,8 @@ export function computePrimePlanSummary({
           });
         }
         relicHits.get(rel.relicId).drops.push({
+          setId: set.id,
+          itemKey: part.itemKey,
           setNameZh: set.nameZh,
           partLabel: part.partLabel,
           rarity: rel.rarity,
