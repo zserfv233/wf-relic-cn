@@ -34,6 +34,12 @@ jobs:
           node -e "
             const fs = require('fs');
             const path = require('path');
+            const sha = (process.env.GITHUB_SHA || 'latest').slice(0, 8);
+            const idxPath = path.resolve('_site/index.html');
+            let html = fs.readFileSync(idxPath, 'utf8');
+            html = html.replace('./css/style.css', './css/style.css?v=' + sha);
+            html = html.replace('./js/app.js', './js/app.js?v=' + sha);
+            fs.writeFileSync(idxPath, html);
             const dir = path.resolve('_site/data');
             for (const f of fs.readdirSync(dir)) {
               if (!f.endsWith('.json')) continue;
