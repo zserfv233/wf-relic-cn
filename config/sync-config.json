@@ -1,4 +1,6 @@
 {
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
   "workerEndpoint": "",
   "autoSyncDebounceMs": 1000
 }

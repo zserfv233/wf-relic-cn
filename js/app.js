@@ -43,6 +43,9 @@ import {
   InventorySyncManager
 } from './lib/sync-client.js';
 import {
+  SupabaseInventoryClient
+} from './lib/supabase-client.js';
+import {
   buildPrimeSetsCatalog,
   computePrimePlanSummary
 } from './lib/prime-planner.js';
@@ -196,6 +199,7 @@ async function ensureAllCatalogsLoaded() {
 
 const localStore = new InventoryLocalStore();
 let syncManager = null;
+let supabaseClient = null;
 
 // DOM 元素缓存
 const elements = {
@@ -336,6 +340,39 @@ const elements = {
   modalCloseBtn: document.getElementById('modal-close-btn'),
   toastContainer: document.getElementById('toast-container'),
 
+  // Unified Login & Sync-Code Modal (Supabase)
+  btnOpenAuthModal: document.getElementById('btn-open-auth-modal'),
+  invAccountSummaryTitle: document.getElementById('inv-account-summary-title'),
+  invAccountSummaryDesc: document.getElementById('inv-account-summary-desc'),
+  authModal: document.getElementById('auth-modal'),
+  authModalCloseBtn: document.getElementById('auth-modal-close-btn'),
+  authActiveView: document.getElementById('auth-active-view'),
+  authActiveBadge: document.getElementById('auth-active-badge'),
+  authActiveIdentity: document.getElementById('auth-active-identity'),
+  authActiveMeta: document.getElementById('auth-active-meta'),
+  authActiveCodeRow: document.getElementById('auth-active-code-row'),
+  authActiveCodeVal: document.getElementById('auth-active-code-val'),
+  btnAuthCopyCode: document.getElementById('btn-auth-copy-code'),
+  btnAuthGotoInventory: document.getElementById('btn-auth-goto-inventory'),
+  btnAuthSyncNow: document.getElementById('btn-auth-sync-now'),
+  btnAuthSignout: document.getElementById('btn-auth-signout'),
+  authGuestView: document.getElementById('auth-guest-view'),
+  authAccountForm: document.getElementById('auth-account-form'),
+  authEmail: document.getElementById('auth-email'),
+  authPassword: document.getElementById('auth-password'),
+  btnAuthSignin: document.getElementById('btn-auth-signin'),
+  btnAuthSignup: document.getElementById('btn-auth-signup'),
+  authCodePane: document.getElementById('auth-code-pane'),
+  authCodeInput: document.getElementById('auth-code-input'),
+  btnAuthCodeConnect: document.getElementById('btn-auth-code-connect'),
+  btnAuthCodeCreate: document.getElementById('btn-auth-code-create'),
+  authModalFeedback: document.getElementById('auth-modal-feedback'),
+  authSbConfigDetails: document.getElementById('auth-sb-config-details'),
+  authSbUrl: document.getElementById('auth-sb-url'),
+  authSbKey: document.getElementById('auth-sb-key'),
+  btnAuthSaveSb: document.getElementById('btn-auth-save-sb'),
+  btnAuthClearSb: document.getElementById('btn-auth-clear-sb'),
+
   // Footer
   footerDataTime: document.getElementById('footer-data-time'),
   footerPriceTime: document.getElementById('footer-price-time'),
@@ -463,7 +500,7 @@ async function init() {
 
     rebuildCatalogIndexes();
 
-    // 初始化云同步管理器
+    // 初始化云同步管理器（Worker / Gist）
     syncManager = new InventorySyncManager({
       defaultEndpoint: syncConfigRes.workerEndpoint || '',
       debounceMs: syncConfigRes.autoSyncDebounceMs || 1000,
@@ -480,17 +517,43 @@ async function init() {
       }
     });
 
+    // 初始化 Supabase 账号登录 & 同步码云库存客户端
+    supabaseClient = new SupabaseInventoryClient({
+      defaultUrl: syncConfigRes.supabaseUrl || '',
+      defaultAnonKey: syncConfigRes.supabaseAnonKey || '',
+      debounceMs: syncConfigRes.autoSyncDebounceMs || 1000,
+      getLocalSnapshot: () => state.inventorySnapshot,
+      getLocalPrimeTargets: () => state.primePlanTargets,
+      applyMergedState: async ({ snapshot, primeTargets, source }) => {
+        state.inventorySnapshot = await localStore.save(snapshot);
+        if (Array.isArray(primeTargets)) {
+          state.primePlanTargets = primeTargets;
+          try { localStorage.setItem('wf_prime_plan_v1', JSON.stringify(primeTargets)); } catch {}
+        }
+        refreshInventoryBadgesAndActiveUI();
+        if (source === 'cloud_pull') {
+          showToast('☁️ 已从云端拉取并同步你的库存与收集计划', 'success', 2400);
+        }
+      },
+      onStateChange: () => {
+        renderAuthUI();
+      }
+    });
+
     updateStatsBar();
     updateFooterInfo();
     setupEventListeners();
     updateSortDropdownOptions();
     refreshInventoryBadgesAndActiveUI({ skipViewRender: true });
     renderSyncStatusUI(syncManager.getState());
+    renderAuthUI();
     handleHashRouting();
     renderCurrentView();
 
-    // 若已配置云同步，启动后静默拉取合并一次远端最新库存
-    if (syncManager.isConfigured()) {
+    // 若已登录或已连接同步码，启动后静默拉取合并一次远端最新库存
+    if (supabaseClient.isConnected()) {
+      supabaseClient.syncNow({ pushIfNew: true }).catch(() => {});
+    } else if (syncManager.isConfigured()) {
       syncManager.syncNow({ pushIfNew: true }).catch(() => {});
     }
   } catch (err) {
@@ -512,6 +575,7 @@ function mutateInventory(mutatorFn, { rerenderModal = false, rerenderGrid = true
   const next = mutatorFn(state.inventorySnapshot);
   state.inventorySnapshot = localStore.saveSync(next);
   localStore.save(next).catch(() => {});
+  if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
   if (syncManager) syncManager.schedulePush();
 
   updateNavInventoryBadge();
@@ -565,24 +629,25 @@ function refreshInventoryBadgesAndActiveUI({ skipViewRender = false } = {}) {
 function renderSyncStatusUI(syncState) {
   if (!syncState) return;
   const { status, provider, recoveryCode, endpoint, gistId, lastSyncedAt, lastError } = syncState;
+  const sbActive = Boolean(supabaseClient?.isConnected());
 
-  // 1. 顶栏状态胶囊
-  if (elements.headerSyncBtn && elements.headerSyncText) {
+  // 1. 顶栏状态胶囊（若 Supabase 已登录/连码，由 renderAuthUI 接管显示）
+  if (!sbActive && elements.headerSyncBtn && elements.headerSyncText) {
     elements.headerSyncBtn.className = `sync-status-pill status-${status}`;
     const statusTextMap = {
-      disconnected: '云同步: 未开启',
-      needs_endpoint: '云同步: 待填服务地址',
+      disconnected: '登录 / 输码',
+      needs_endpoint: '登录 / 输码',
       pending: '云同步: 准备上传...',
       syncing: '云同步: 同步中...',
-      synced: provider === 'gist' ? '云同步: Gist 已同步' : '云同步: 已同步',
-      offline_queued: '云同步: 离线待传',
-      error: '云同步: 连接异常'
+      synced: provider === 'gist' ? 'Gist 已同步' : '云库存已同步',
+      offline_queued: '离线待传',
+      error: '同步异常'
     };
-    elements.headerSyncText.textContent = statusTextMap[status] || '云同步';
+    elements.headerSyncText.textContent = statusTextMap[status] || '登录 / 输码';
   }
 
-  // 2. 库存页 KPI 卡片
-  if (elements.invKpiSyncStatus) {
+  // 2. 库存页 KPI 卡片（若 Supabase 已登录/连码，由 renderAuthUI 接管显示）
+  if (!sbActive && elements.invKpiSyncStatus) {
     const badgeMap = {
       disconnected: { text: '未绑定云库存', cls: '' },
       needs_endpoint: { text: '已生成恢复码 · 待配节点', cls: 'warning' },
@@ -649,6 +714,125 @@ function renderSyncStatusUI(syncState) {
       elements.syncEndpointWarning.textContent = `⚠️ 云同步异常：${lastError}（本地改动已安全保存，网络恢复后将自动合并）`;
     } else {
       elements.syncEndpointWarning.style.display = 'none';
+    }
+  }
+}
+
+function setAuthFeedback(message = '', type = 'info') {
+  if (!elements.authModalFeedback) return;
+  if (!message) {
+    elements.authModalFeedback.style.display = 'none';
+    elements.authModalFeedback.textContent = '';
+    return;
+  }
+  elements.authModalFeedback.style.display = 'block';
+  elements.authModalFeedback.className = `auth-feedback is-${type}`;
+  elements.authModalFeedback.textContent = message;
+}
+
+function openAuthModal(defaultTab = 'account') {
+  if (!elements.authModal) return;
+  setAuthFeedback('');
+  renderAuthUI();
+  if (defaultTab === 'code' || defaultTab === 'account') {
+    elements.authModal.querySelectorAll('.auth-tab-btn').forEach(btn => {
+      const active = btn.getAttribute('data-auth-tab') === defaultTab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    if (elements.authAccountForm) elements.authAccountForm.style.display = defaultTab === 'account' ? 'flex' : 'none';
+    if (elements.authCodePane) elements.authCodePane.style.display = defaultTab === 'code' ? 'flex' : 'none';
+  }
+  elements.authModal.classList.add('active');
+}
+
+function closeAuthModal() {
+  if (!elements.authModal) return;
+  elements.authModal.classList.remove('active');
+}
+
+function renderAuthUI() {
+  if (!supabaseClient) return;
+  const st = supabaseClient.getState();
+
+  // 回填 Supabase 配置输入框（未配置时自动展开配置抽屉，方便站长首次填入）
+  if (elements.authSbUrl && document.activeElement !== elements.authSbUrl) {
+    elements.authSbUrl.value = st.url || '';
+  }
+  if (elements.authSbConfigDetails) {
+    if (!st.configured) {
+      elements.authSbConfigDetails.open = true;
+    }
+  }
+
+  const isConnected = st.configured && st.mode !== 'none';
+
+  // 更新弹窗内部视图
+  if (elements.authActiveView && elements.authGuestView) {
+    elements.authActiveView.style.display = isConnected ? 'flex' : 'none';
+    elements.authGuestView.style.display = isConnected ? 'none' : 'block';
+  }
+
+  if (isConnected) {
+    const isAccount = st.mode === 'account';
+    const shortIdentity = isAccount
+      ? (st.email.length > 18 ? `${st.email.split('@')[0].slice(0, 12)}@…` : st.email)
+      : `同步码 · ${st.recoveryCode.slice(-4)}`;
+
+    if (elements.authActiveBadge) {
+      elements.authActiveBadge.textContent = isAccount ? '邮箱账号已登录' : '同步码已连接';
+    }
+    if (elements.authActiveIdentity) {
+      elements.authActiveIdentity.textContent = isAccount ? st.email : '免注册同步码云库存';
+    }
+    if (elements.authActiveCodeRow && elements.authActiveCodeVal) {
+      if (!isAccount && st.recoveryCode) {
+        elements.authActiveCodeRow.style.display = 'flex';
+        elements.authActiveCodeVal.textContent = st.recoveryCode;
+      } else {
+        elements.authActiveCodeRow.style.display = 'none';
+      }
+    }
+    if (elements.authActiveMeta) {
+      if (st.status === 'syncing') elements.authActiveMeta.textContent = '正在与 Supabase 云端同步…';
+      else if (st.status === 'error') elements.authActiveMeta.textContent = `同步提示：${st.lastError}`;
+      else if (st.lastSyncedAt) elements.authActiveMeta.textContent = `上次云端同步：${formatDateTime(st.lastSyncedAt)}`;
+      else elements.authActiveMeta.textContent = '跨设备云同步已就绪（库存 + Prime 收集计划）';
+    }
+
+    // 同步更新顶栏胶囊按钮
+    if (elements.headerSyncBtn && elements.headerSyncText) {
+      const pillStatus = st.status === 'error' ? 'error' : (st.status === 'syncing' ? 'syncing' : 'synced');
+      elements.headerSyncBtn.className = `sync-status-pill status-${pillStatus}`;
+      elements.headerSyncText.textContent = st.status === 'syncing' ? '同步中...' : shortIdentity;
+    }
+
+    // 同步更新库存页 KPI 与简介区
+    if (elements.invKpiSyncStatus) {
+      elements.invKpiSyncStatus.className = `inv-sync-badge ${st.status === 'error' ? 'error' : (st.status === 'syncing' ? 'syncing' : 'synced')}`;
+      elements.invKpiSyncStatus.textContent = isAccount ? `✓ 已登录 ${shortIdentity}` : `✓ 同步码云库存已就绪`;
+    }
+    if (elements.invKpiSyncTime) {
+      elements.invKpiSyncTime.textContent = st.lastError
+        ? `提示：${st.lastError}`
+        : (st.lastSyncedAt ? `上次 Supabase 云同步：${formatDateTime(st.lastSyncedAt)}` : '库存与 Prime 收集计划已开启云端自动合并');
+    }
+    if (elements.invQuickSyncBtn) {
+      elements.invQuickSyncBtn.style.display = 'inline-flex';
+    }
+    if (elements.invAccountSummaryTitle && elements.invAccountSummaryDesc) {
+      elements.invAccountSummaryTitle.textContent = isAccount ? `已登录账号：${st.email}` : `已连接同步码：${st.recoveryCode}`;
+      elements.invAccountSummaryDesc.textContent = '在任意设备登录同一账号或输入同一同步码，即可立即看到并同步你的库存。';
+    }
+  } else {
+    if (elements.invAccountSummaryTitle && elements.invAccountSummaryDesc) {
+      elements.invAccountSummaryTitle.textContent = '本机自动防丢已开启';
+      elements.invAccountSummaryDesc.textContent = st.configured
+        ? '点击右侧「登录 / 输入同步码」即可开启跨设备云同步，或随时导出 JSON 备份。'
+        : '本机库存已实时保存；点右侧「登录 / 输入同步码」配置 Supabase 后即可跨设备同步。';
+    }
+    if (syncManager) {
+      renderSyncStatusUI(syncManager.getState());
     }
   }
 }
@@ -3277,6 +3461,7 @@ function savePrimePlanTargets() {
   try {
     localStorage.setItem('wf_prime_plan_v1', JSON.stringify(state.primePlanTargets));
   } catch {}
+  if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
 }
 
 function populatePlannerSelect() {
@@ -3533,8 +3718,172 @@ function setupEventListeners() {
   }
   if (elements.headerSyncBtn) {
     elements.headerSyncBtn.addEventListener('click', () => {
+      openAuthModal('account');
+    });
+  }
+  if (elements.btnOpenAuthModal) {
+    elements.btnOpenAuthModal.addEventListener('click', () => {
+      openAuthModal('account');
+    });
+  }
+  if (elements.authModalCloseBtn) {
+    elements.authModalCloseBtn.addEventListener('click', closeAuthModal);
+  }
+  if (elements.authModal) {
+    elements.authModal.addEventListener('click', (e) => {
+      if (e.target === elements.authModal) closeAuthModal();
+    });
+    elements.authModal.querySelectorAll('.auth-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-auth-tab');
+        elements.authModal.querySelectorAll('.auth-tab-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (elements.authAccountForm) elements.authAccountForm.style.display = tab === 'account' ? 'flex' : 'none';
+        if (elements.authCodePane) elements.authCodePane.style.display = tab === 'code' ? 'flex' : 'none';
+        setAuthFeedback('');
+      });
+    });
+  }
+
+  // Supabase 账号密码登录
+  if (elements.authAccountForm) {
+    elements.authAccountForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!supabaseClient) return;
+      const email = elements.authEmail?.value || '';
+      const password = elements.authPassword?.value || '';
+      setAuthFeedback('正在登录并拉取云库存…', 'info');
+      try {
+        await supabaseClient.signIn(email, password);
+        setAuthFeedback('');
+        closeAuthModal();
+        switchView('inventory');
+        history.replaceState(null, '', '#view=inventory');
+        showToast('登录成功，已自动加载你的云库存', 'success');
+      } catch (err) {
+        setAuthFeedback(err.message || '登录失败', 'error');
+      }
+    });
+  }
+
+  // Supabase 账号密码注册
+  if (elements.btnAuthSignup) {
+    elements.btnAuthSignup.addEventListener('click', async () => {
+      if (!supabaseClient) return;
+      const email = elements.authEmail?.value || '';
+      const password = elements.authPassword?.value || '';
+      setAuthFeedback('正在注册账号…', 'info');
+      try {
+        const res = await supabaseClient.signUp(email, password);
+        if (res.signedIn) {
+          setAuthFeedback('');
+          closeAuthModal();
+          switchView('inventory');
+          history.replaceState(null, '', '#view=inventory');
+          showToast('注册并登录成功，云库存已开启', 'success');
+        } else {
+          setAuthFeedback(`注册成功！请前往 ${res.email} 查收确认邮件后再登录。`, 'success');
+        }
+      } catch (err) {
+        setAuthFeedback(err.message || '注册失败', 'error');
+      }
+    });
+  }
+
+  // 输入同步码看库存（兼容 Supabase 同步码 + WFGIST1 / WFSYNC1 一键口令）
+  if (elements.btnAuthCodeConnect) {
+    elements.btnAuthCodeConnect.addEventListener('click', async () => {
+      const code = (elements.authCodeInput?.value || '').trim();
+      if (!code) {
+        setAuthFeedback('请输入 16 位同步码（WF-XXXX-XXXX-XXXX-XXXX）或连接口令', 'error');
+        return;
+      }
+      setAuthFeedback('正在校验并拉取云库存…', 'info');
+      try {
+        if (/^WF(GIST|SYNC)1-/i.test(code) || (!supabaseClient?.isConfigured() && syncManager?.getState()?.endpoint)) {
+          await syncManager.connectWithCode(code);
+        } else {
+          await supabaseClient.connectWithCode(code);
+        }
+        setAuthFeedback('');
+        closeAuthModal();
+        switchView('inventory');
+        history.replaceState(null, '', '#view=inventory');
+        showToast('同步码连接成功，已加载云库存', 'success');
+      } catch (err) {
+        setAuthFeedback(err.message || '连接同步码失败', 'error');
+      }
+    });
+  }
+
+  // 一键生成新同步码
+  if (elements.btnAuthCodeCreate) {
+    elements.btnAuthCodeCreate.addEventListener('click', async () => {
+      if (!supabaseClient) return;
+      setAuthFeedback('正在生成专属同步码并创建云库存…', 'info');
+      try {
+        const res = await supabaseClient.createCodeVault();
+        setAuthFeedback(`专属同步码已生成：${res.recoveryCode}（请妥善保存，换设备输入即可看库存）`, 'success');
+        showToast('已生成同步码并上传云库存', 'gold');
+      } catch (err) {
+        setAuthFeedback(err.message || '生成同步码失败', 'error');
+      }
+    });
+  }
+
+  if (elements.btnAuthCopyCode) {
+    elements.btnAuthCopyCode.addEventListener('click', () => {
+      const code = supabaseClient?.getState()?.recoveryCode;
+      if (code) copyToClipboard(code, '已复制同步码，请妥善保存');
+    });
+  }
+  if (elements.btnAuthGotoInventory) {
+    elements.btnAuthGotoInventory.addEventListener('click', () => {
+      closeAuthModal();
       switchView('inventory');
-      window.location.hash = 'view=inventory';
+      history.replaceState(null, '', '#view=inventory');
+    });
+  }
+  if (elements.btnAuthSyncNow) {
+    elements.btnAuthSyncNow.addEventListener('click', async () => {
+      if (!supabaseClient?.isConnected()) return;
+      try {
+        await supabaseClient.syncNow({ pushIfNew: true });
+        showToast('已与云端完成最新同步', 'success');
+      } catch (err) {
+        setAuthFeedback(err.message || '同步失败', 'error');
+      }
+    });
+  }
+  if (elements.btnAuthSignout) {
+    elements.btnAuthSignout.addEventListener('click', async () => {
+      await supabaseClient?.signOut();
+      setAuthFeedback('已退出登录（本机已有库存已保留）', 'info');
+      showToast('已退出登录', 'info');
+    });
+  }
+  if (elements.btnAuthSaveSb) {
+    elements.btnAuthSaveSb.addEventListener('click', () => {
+      const url = (elements.authSbUrl?.value || '').trim();
+      const key = (elements.authSbKey?.value || '').trim();
+      if (!url || !key) {
+        setAuthFeedback('请同时填写 Supabase Project URL 和 Anon Key', 'error');
+        return;
+      }
+      supabaseClient?.setCustomConfig(url, key);
+      if (elements.authSbConfigDetails) elements.authSbConfigDetails.open = false;
+      setAuthFeedback('Supabase 连接已保存，现在可以注册/登录账号或输入同步码了！', 'success');
+    });
+  }
+  if (elements.btnAuthClearSb) {
+    elements.btnAuthClearSb.addEventListener('click', () => {
+      supabaseClient?.setCustomConfig('', '');
+      if (elements.authSbUrl) elements.authSbUrl.value = supabaseClient?.getUrl() || '';
+      if (elements.authSbKey) elements.authSbKey.value = '';
+      setAuthFeedback('已恢复默认配置', 'info');
     });
   }
   if (elements.telemetryLiveBtn) {
@@ -3876,7 +4225,9 @@ function setupEventListeners() {
     }
 
     if (e.key === 'Escape') {
-      if (elements.searchDropdown.classList.contains('active')) {
+      if (elements.authModal?.classList.contains('active')) {
+        closeAuthModal();
+      } else if (elements.searchDropdown.classList.contains('active')) {
         elements.searchDropdown.classList.remove('active');
       } else if (elements.detailModal.classList.contains('active')) {
         closeModal();
@@ -3962,7 +4313,11 @@ function setupEventListeners() {
 
   const triggerManualSync = async () => {
     try {
-      await syncManager.syncNow({ pushIfNew: true });
+      if (supabaseClient?.isConnected()) {
+        await supabaseClient.syncNow({ pushIfNew: true });
+      } else {
+        await syncManager.syncNow({ pushIfNew: true });
+      }
       renderInventoryView();
       showToast('☁️ 已与云端完成双向同步', 'success', 2200);
     } catch (err) {

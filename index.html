@@ -71,10 +71,10 @@
           <div id="search-dropdown" class="search-dropdown"></div>
         </div>
 
-        <!-- Compact Cloud Sync Pill -->
-        <button type="button" id="header-sync-btn" class="sync-status-pill status-disconnected" title="点击打开跨设备云同步与库存面板">
+        <!-- Unified Login / Sync-Code Account Pill -->
+        <button type="button" id="header-sync-btn" class="sync-status-pill status-disconnected" title="点击登录账号或输入同步码查看跨设备云库存">
           <span class="sync-dot" id="header-sync-dot"></span>
-          <span id="header-sync-text">云同步</span>
+          <span id="header-sync-text">登录 / 输码</span>
         </button>
       </div>
     </div>
@@ -395,13 +395,14 @@
             <span class="module-summary-hint">本地自动防丢 · 支持免服务器 Gist 同步</span>
           </summary>
           <div class="module-body">
-            <!-- Quick Local Backup (Zero Setup) -->
+            <!-- Quick Local Backup + One-Click Login / Code Entry -->
             <div class="sync-quick-local">
               <div class="sync-quick-local-info">
-                <strong>本机自动防丢已开启</strong>
-                <span>数据实时保存在当前浏览器，换设备前可随时导出 JSON 备份。</span>
+                <strong id="inv-account-summary-title">本机自动防丢已开启</strong>
+                <span id="inv-account-summary-desc">支持邮箱账号登录或输入 16 位同步码跨设备看库存，也可随时导出 JSON 备份。</span>
               </div>
               <div class="backup-file-row">
+                <button type="button" id="btn-open-auth-modal" class="btn btn-xs btn-gold">登录 / 输入同步码</button>
                 <button type="button" id="btn-export-json" class="btn btn-xs btn-outline">导出 JSON</button>
                 <label class="btn btn-xs btn-outline file-btn-label">
                   导入 JSON
@@ -756,6 +757,97 @@
         <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="关闭窗口">×</button>
       </div>
       <div id="modal-body-content" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Unified Account Login & Sync-Code Modal -->
+  <div id="auth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-content auth-modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="auth-modal-title" class="auth-modal-title">登录或输入同步码查看库存</h2>
+          <p class="auth-modal-sub">登录后自动跨设备云同步库存与 Prime 收集计划（Supabase 加密存储）</p>
+        </div>
+        <button id="auth-modal-close-btn" class="modal-close-btn" type="button" aria-label="关闭登录窗口">×</button>
+      </div>
+      <div class="modal-body auth-modal-body">
+        <!-- Active Session View -->
+        <div id="auth-active-view" class="auth-active-box" style="display: none;">
+          <div class="auth-active-badge" id="auth-active-badge">已登录</div>
+          <div class="auth-active-identity" id="auth-active-identity">-</div>
+          <div class="auth-active-meta" id="auth-active-meta">云同步已开启</div>
+          <div class="auth-active-code-row" id="auth-active-code-row" style="display: none;">
+            <code id="auth-active-code-val" class="recovery-code-value"></code>
+            <button type="button" id="btn-auth-copy-code" class="btn btn-xs btn-gold">复制同步码</button>
+          </div>
+          <div class="auth-active-actions">
+            <button type="button" id="btn-auth-goto-inventory" class="btn btn-sm btn-gold">查看我的库存</button>
+            <button type="button" id="btn-auth-sync-now" class="btn btn-sm btn-outline">立即同步</button>
+            <button type="button" id="btn-auth-signout" class="btn btn-sm btn-danger-ghost">退出登录 / 断开</button>
+          </div>
+        </div>
+
+        <!-- Logged-Out Dual Entry View -->
+        <div id="auth-guest-view">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab-btn active" data-auth-tab="account" role="tab" aria-selected="true">邮箱密码登录</button>
+            <button type="button" class="auth-tab-btn" data-auth-tab="code" role="tab" aria-selected="false">输入同步码看库存</button>
+          </div>
+
+          <!-- Tab 1: Email & Password -->
+          <form id="auth-account-form" class="auth-pane">
+            <div class="form-group">
+              <label class="form-label" for="auth-email">邮箱账号</label>
+              <input type="email" id="auth-email" class="input-control" placeholder="输入你的邮箱（如 tenno@example.com）" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="auth-password">密码（至少 6 位）</label>
+              <input type="password" id="auth-password" class="input-control" placeholder="输入密码" autocomplete="current-password" minlength="6" required>
+            </div>
+            <div class="auth-submit-row">
+              <button type="submit" id="btn-auth-signin" class="btn btn-gold">登录并查看库存</button>
+              <button type="button" id="btn-auth-signup" class="btn btn-cyan">注册新账号</button>
+            </div>
+          </form>
+
+          <!-- Tab 2: Sync Code Entry -->
+          <div id="auth-code-pane" class="auth-pane" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="auth-code-input">16 位同步码或手机连接口令</label>
+              <input type="text" id="auth-code-input" class="input-control code-font" placeholder="WF-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+              <p class="form-hint">无需注册账号：输入同步码即可立即拉取对应库存；首次使用也可一键生成专属同步码。</p>
+            </div>
+            <div class="auth-submit-row">
+              <button type="button" id="btn-auth-code-connect" class="btn btn-gold">输入同步码看库存</button>
+              <button type="button" id="btn-auth-code-create" class="btn btn-secondary">生成新同步码</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="auth-modal-feedback" class="auth-feedback" style="display: none;" role="status"></div>
+
+        <!-- Supabase Config Drawer (Auto-opens if config/sync-config.json is empty) -->
+        <details id="auth-sb-config-details" class="hub-details">
+          <summary id="auth-sb-config-summary">Supabase 云服务连接设置（首次部署需填写一次）</summary>
+          <div class="hub-details-body">
+            <p class="form-hint" style="margin-bottom: 0.55rem;">
+              在 <a href="https://supabase.com" target="_blank" rel="noopener">Supabase</a> 免费建库并运行仓库 <code>supabase/schema.sql</code> 后，把 Project URL 和 Anon Key 填入 <code>config/sync-config.json</code>（全站永久生效），也可先填在这里立刻测试：
+            </p>
+            <div class="form-group">
+              <label class="form-label" for="auth-sb-url">Supabase Project URL</label>
+              <input type="url" id="auth-sb-url" class="input-control" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="auth-sb-key">Supabase Anon / Publishable Key</label>
+              <input type="password" id="auth-sb-key" class="input-control" placeholder="eyJhbGciOi..." autocomplete="off">
+            </div>
+            <div class="auth-submit-row">
+              <button type="button" id="btn-auth-save-sb" class="btn btn-sm btn-cyan">保存并连接 Supabase</button>
+              <button type="button" id="btn-auth-clear-sb" class="btn btn-sm btn-outline">恢复默认配置</button>
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 
