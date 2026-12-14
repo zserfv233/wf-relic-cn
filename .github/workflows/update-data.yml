@@ -30,6 +30,9 @@ jobs:
         # 原始数据放在 runner 临时目录，不进仓库；价格覆盖率由 build-data 基于现有 data/prices.json 重新计算
         run: node scripts/build-data.mjs --download --raw "$RUNNER_TEMP/wf-raw"
 
+      - name: Update item artwork, MOD cards, and Chinese descriptions (data/details.json)
+        run: node scripts/build-details.mjs --download --raw "$RUNNER_TEMP/wf-raw"
+
       - name: Run tests (must pass before committing)
         run: npm test
 
@@ -42,5 +45,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git commit -m "chore(data): rebuild drop tables [skip ci]"
-          git push
+          git commit -m "chore(data): rebuild drop tables and artwork details [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

@@ -252,4 +252,20 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.ok(appJs.includes('getEquipmentArtworkHtml('), 'Prime 收集计划应接入每件装备单张成品插图');
     assert.ok(appJs.includes("xp_done: '已获得段位'"), 'Prime 收集计划应支持已获得段位状态');
   });
+
+  it('遗物状态以 DE 官方为准并接入瓦奇娅/奸商核验，且全部定时更新工作流具备防撞车与插图自动构建', () => {
+    const appJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app.js'), 'utf8');
+    assert.ok(!appJs.includes('>存疑<'), '卡片主状态不应被“存疑”掩盖，应直接显示 DE 官方可获取/已入库状态');
+    assert.ok(appJs.includes('fetchLiveVendorRelics'), '应后台核验瓦奇娅/虚空商人实时在售遗物');
+    assert.ok(appJs.includes('formatFreshnessNote'), '页脚应展示数据与价格鲜度提示');
+
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, 'scripts/build-details.mjs')), '应提供 details.json 自动增量更新脚本');
+    for (const wf of ['update-data.yml', 'update-prices.yml', 'update-valence.yml']) {
+      const yml = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows', wf), 'utf8');
+      assert.ok(yml.includes('git pull --rebase origin main'), `${wf} 必须包含 rebase 防推送撞车保护`);
+      assert.ok(yml.includes('group: data-update'), `${wf} 必须共用 data-update 并发锁避免并行撞车`);
+    }
+    const updateDataYml = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows/update-data.yml'), 'utf8');
+    assert.ok(updateDataYml.includes('scripts/build-details.mjs'), 'update-data.yml 应每日自动更新 details.json');
+  });
 });

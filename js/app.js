@@ -147,6 +147,9 @@ const state = {
   // 活动弹窗
   activeModal: null, // { type: 'relic'|'item'|'arcane'|'riven'|'mod'|'source', id: string }
 
+  // 实时瓦奇娅/奸商在售遗物映射（用于交叉核验已入库遗物是否限时复刻）
+  liveVendorRelics: new Map(),
+
   // 懒加载完成标记（首屏只拉遗物/价格/紫卡，大幅减少首屏体积）
   loadedSets: {
     arcanes: false,
@@ -605,6 +608,12 @@ async function init() {
       if (state.activeModal) reopenActiveModal();
     });
 
+    // 后台静默核验瓦奇娅复刻与虚空商人当前在售遗物，用于交叉消歧已入库遗物
+    fetchLiveVendorRelics().then((changed) => {
+      if (changed && state.activeView === 'relics') renderRelicsView();
+      if (changed && state.activeModal?.type === 'relic') reopenActiveModal();
+    });
+
     // 若已登录或已连接同步码，启动后静默拉取合并一次远端最新库存
     if (supabaseClient.isConnected()) {
       supabaseClient.syncNow({ pushIfNew: true }).catch(() => {});
@@ -973,12 +982,62 @@ function updateStatsBar() {
 }
 
 /**
+ * 后台轻量拉取瓦奇娅（Prime 重生）与虚空商人当前在售遗物，用于实时核验限时复刻
+ */
+async function fetchLiveVendorRelics() {
+  const next = new Map();
+  const extractRelicKey = (rawName = '') => {
+    const m = String(rawName).match(/\b(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Z0-9]+)\b/i);
+    return m ? `${m[1].toLowerCase()} ${m[2].toLowerCase()}` : '';
+  };
+
+  try {
+    const [varziaRes, baroRes] = await Promise.all([
+      fetch('https://api.warframestat.us/pc/vaultTrader').then(r => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://api.warframestat.us/pc/voidTrader').then(r => (r.ok ? r.json() : null)).catch(() => null)
+    ]);
+
+    for (const item of (varziaRes?.inventory || [])) {
+      const k = extractRelicKey(item?.item || item?.uniqueName || '');
+      if (k) next.set(k, '瓦奇娅复刻在售');
+    }
+    if (baroRes?.active) {
+      for (const item of (baroRes?.inventory || [])) {
+        const k = extractRelicKey(item?.item || item?.uniqueName || '');
+        if (k) next.set(k, '虚空商人在售');
+      }
+    }
+  } catch {
+    return false;
+  }
+
+  if (next.size === 0) return false;
+  state.liveVendorRelics = next;
+  return true;
+}
+
+function formatFreshnessNote(isoOrTs, staleHours = 24) {
+  if (!isoOrTs) return { text: '', stale: false };
+  const ms = new Date(isoOrTs).getTime();
+  if (!Number.isFinite(ms)) return { text: '', stale: false };
+  const diffHours = Math.max(0, (Date.now() - ms) / 3600000);
+  const label = diffHours < 1
+    ? '（刚刚更新）'
+    : (diffHours < 24 ? `（约 ${Math.round(diffHours)} 小时前）` : `（约 ${Math.floor(diffHours / 24)} 天前 · 建议检查自动更新）`);
+  return { text: label, stale: diffHours >= staleHours };
+}
+
+/**
  * 更新页脚元数据
  */
 function updateFooterInfo() {
   if (!state.meta) return;
-  elements.footerDataTime.textContent = formatDateTime(state.meta.builtAt);
-  elements.footerPriceTime.textContent = formatDateTime(state.meta.prices?.updatedAt);
+  const dataFresh = formatFreshnessNote(state.meta.builtAt, 48);
+  const priceFresh = formatFreshnessNote(state.meta.prices?.updatedAt, 24);
+  elements.footerDataTime.textContent = `${formatDateTime(state.meta.builtAt)}${dataFresh.text}`;
+  elements.footerPriceTime.textContent = `${formatDateTime(state.meta.prices?.updatedAt)}${priceFresh.text}`;
+  if (elements.footerDataTime) elements.footerDataTime.style.color = dataFresh.stale ? '#fbbf24' : '';
+  if (elements.footerPriceTime) elements.footerPriceTime.style.color = priceFresh.stale ? '#fbbf24' : '';
   const p = state.meta.prices || {};
   elements.footerPriceCoverage.textContent = `${p.pricedCount || 0} / ${p.totalCount || 0} 项已抓取 (${p.coverage || '0.0%'})`;
 
@@ -1306,16 +1365,23 @@ function renderRelicsView() {
   }
 
   const buildRelicBadge = (r) => {
+    const vendorTag = state.liveVendorRelics.get(String(r.name || '').toLowerCase());
     if (r.dataConflict) {
       return `<span class="badge badge-danger" title="${escapeHtml(r.dataConflictNote || '')}">资料冲突</span>`;
     } else if (r.unlisted) {
       return `<span class="badge badge-unlisted" title="${escapeHtml(r.statusReason || '')}">特殊来源</span>`;
-    } else if (r.conflict) {
-      return `<span class="badge badge-conflict" title="${escapeHtml(r.conflictNote || '')}">存疑</span>`;
+    } else if (vendorTag) {
+      return `<span class="badge badge-gold" title="实时世界状态核验：${escapeHtml(vendorTag)}">${escapeHtml(vendorTag)}</span>`;
     } else if (!r.vaulted) {
-      return `<span class="badge badge-obtainable">可获取</span>`;
+      const tip = r.conflict
+        ? `已核验：以 DE 官方掉落表为准（当前可刷）；${r.conflictNote || 'WFCD 社区库更新滞后'}`
+        : 'DE 官方当前掉落表可获取';
+      return `<span class="badge badge-obtainable" title="${escapeHtml(tip)}">可获取</span>`;
     }
-    return `<span class="badge badge-vaulted">已入库</span>`;
+    const tip = r.conflict
+      ? `已核验：以 DE 官方掉落表为准（当前星图已入库）；${r.conflictNote || 'WFCD 社区库更新滞后'}`
+      : '当前星图掉落表已入库';
+    return `<span class="badge badge-vaulted" title="${escapeHtml(tip)}">已入库</span>`;
   };
 
   if (state.viewLayout === 'list') {
@@ -2628,12 +2694,13 @@ export function openRelicModal(relicId) {
   const expValues = calculateAllRefinementValues(relic.rewards, state.prices, { priceType });
 
   let badgeHtml = '';
+  const vendorTag = state.liveVendorRelics.get(String(relic.name || '').toLowerCase());
   if (relic.dataConflict) {
     badgeHtml = `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);" title="${escapeHtml(relic.dataConflictNote || '')}">⚠️ 资料冲突</span>`;
   } else if (relic.unlisted) {
     badgeHtml = `<span class="badge badge-unlisted" title="${escapeHtml(relic.statusReason || '')}">特殊来源 (永不入库)</span>`;
-  } else if (relic.conflict) {
-    badgeHtml = `<span class="badge badge-conflict" title="${escapeHtml(relic.conflictNote || '')}">⚠️ 状态存疑</span>`;
+  } else if (vendorTag) {
+    badgeHtml = `<span class="badge badge-gold">${escapeHtml(vendorTag)}</span>`;
   } else if (!relic.vaulted) {
     badgeHtml = `<span class="badge badge-obtainable">可获取</span>`;
   } else {
@@ -2698,9 +2765,10 @@ export function openRelicModal(relicId) {
       </div>
     `;
   } else if (relic.conflict) {
+    const verdict = vendorTag ? vendorTag : (!relic.vaulted ? '可获取（星图正常掉落）' : '已入库（星图已停止掉落）');
     alertBanner = `
-      <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.85rem; color: #fbbf24;">
-        <strong>入库状态冲突：</strong>${relic.conflictNote}。主判定依据为 DE 官方当前掉落表。
+      <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 0.7rem 0.95rem; margin-bottom: 1rem; font-size: 0.83rem; color: #bae6fd;">
+        <strong>数据源核验（以 DE 官方为准 · 当前判定：${escapeHtml(verdict)}）：</strong>${escapeHtml(relic.conflictNote || '')}。社区库 WFCD 在版本更迭或入库轮换后常有滞后，本站始终以 <a href="https://www.warframe.com/droptables" target="_blank" rel="noopener" style="color: var(--teal-light); text-decoration: underline;">DE 官方掉落表</a> 与瓦奇娅/奸商实时货单为准。
       </div>
     `;
   }
