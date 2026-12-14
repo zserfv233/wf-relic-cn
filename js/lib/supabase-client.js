@@ -15,17 +15,60 @@ import {
   normalizeTargetMeta,
   mergeTargetMeta,
   normalizeCraftedMeta,
-  mergeCraftedMeta
+  mergeCraftedMeta,
+  getActiveEntries
 } from './inventory.js';
 import {
   generateRecoveryCode,
   deriveVaultCredentials,
+  validateRecoveryCode,
   sha256Hex
 } from './sync-client.js';
 
 const LS_SESSION_KEY = 'wf_supabase_session_v1';
 const LS_CODE_KEY = 'wf_supabase_code_v1';
 const LS_OVERRIDE_KEY = 'wf_supabase_override_v1';
+const LS_BOUND_KEY = 'wf_supabase_bound_target_v1';
+const REFRESH_LOCK_NAME = 'wf-relic-cn:supabase-token-refresh';
+
+/**
+ * P1-01：判定页面 URL 中的 #code= 深链接应如何处理（纯函数，便于测试）
+ * - 'invalid'：不是合法同步码
+ * - 'refuse_account'：当前已登录邮箱账号，拒绝被链接静默切走
+ * - 'already_connected'：已连接同一同步码，无需任何操作
+ * - 'confirm'：必须先向用户明确确认后才可连接
+ */
+export function evaluateCodeDeepLink({ mode = 'none', currentCode = '', linkCode = '' } = {}) {
+  const link = validateRecoveryCode(String(linkCode || ''));
+  if (!link.valid) return { action: 'invalid', formattedCode: '' };
+  if (mode === 'account') return { action: 'refuse_account', formattedCode: link.formatted };
+  if (mode === 'code') {
+    const cur = validateRecoveryCode(String(currentCode || ''));
+    if (cur.valid && cur.raw === link.raw) return { action: 'already_connected', formattedCode: link.formatted };
+  }
+  return { action: 'confirm', formattedCode: link.formatted };
+}
+
+export class BindingCancelledError extends Error {
+  constructor(message = '已取消连接，本机库存与云端均未改动') {
+    super(message);
+    this.name = 'BindingCancelledError';
+    this.code = 'binding_cancelled';
+  }
+}
+
+function maskRecoveryCode(code = '') {
+  const s = String(code || '');
+  return s.length > 4 ? `…${s.slice(-4)}` : s;
+}
+
+function translateSyncError(msg = '', fallback = '') {
+  const s = String(msg || '');
+  if (/payload_too_large/i.test(s)) return '云端库存数据超过大小上限，无法保存（请清理不再需要的条目后重试）';
+  if (/rate_limited/i.test(s)) return '新建同步码过于频繁，请稍后再试';
+  if (/unauthorized/i.test(s)) return '同步码校验失败，请检查是否输入正确';
+  return s || fallback;
+}
 const DEFAULT_MAX_CAS_RETRIES = 4;
 
 function normalizeBaseUrl(raw = '') {
@@ -83,6 +126,9 @@ export class SupabaseInventoryClient {
     getLocalTargetMeta = null,
     getLocalCraftedMeta = null,
     applyMergedState,
+    resolveBindingConflict = null,
+    resetLocalState = null,
+    locks = (typeof navigator !== 'undefined' && navigator.locks) ? navigator.locks : null,
     onStateChange = () => {}
   } = {}) {
     this.defaultUrl = normalizeBaseUrl(defaultUrl);
@@ -98,6 +144,10 @@ export class SupabaseInventoryClient {
     this.getLocalCraftedMeta = typeof getLocalCraftedMeta === 'function' ? getLocalCraftedMeta : null;
     this.applyMergedState = applyMergedState;
     this.onStateChange = onStateChange;
+    // P2-04：本机库存与云端目标（账号 / 同步码）的绑定冲突决策与本机整体重置回调
+    this.resolveBindingConflict = typeof resolveBindingConflict === 'function' ? resolveBindingConflict : null;
+    this.resetLocalState = typeof resetLocalState === 'function' ? resetLocalState : null;
+    this.locks = locks && typeof locks.request === 'function' ? locks : null;
 
     const override = readJsonStorage(LS_OVERRIDE_KEY);
     this.overrideUrl = normalizeBaseUrl(override?.url || '');
@@ -282,10 +332,7 @@ export class SupabaseInventoryClient {
     }
 
     if (body.access_token && body.user?.id) {
-      this._saveSession(body);
-      this.codeVault = null;
-      writeJsonStorage(LS_CODE_KEY, null);
-      this._emit();
+      await this._activateAccountSession(body);
       await this.syncNow({ pushIfNew: true });
       return { signedIn: true, needsEmailConfirmation: false, email: body.user.email };
     }
@@ -314,12 +361,95 @@ export class SupabaseInventoryClient {
       throw new Error(translateAuthError(body.msg || body.error_description || body.message));
     }
 
-    this._saveSession(body);
+    await this._activateAccountSession(body);
+    await this.syncNow({ pushIfNew: true });
+    return { signedIn: true, email: this.session.user.email };
+  }
+
+  /**
+   * 登录/注册成功后：先完成本机库存归属确认（P2-04），确认后才切换为账号模式；取消则撤销本次会话
+   */
+  async _activateAccountSession(tokenBody) {
+    const target = {
+      mode: 'account',
+      id: String(tokenBody.user?.id || ''),
+      label: String(tokenBody.user?.email || '')
+    };
+    try {
+      await this._ensureBinding(target);
+    } catch (err) {
+      if (err?.code === 'binding_cancelled' && tokenBody.access_token) {
+        try {
+          await this._fetchSupabase('/auth/v1/logout?scope=local', {
+            method: 'POST',
+            headers: this._headers(tokenBody.access_token)
+          });
+        } catch {
+          // ignore
+        }
+      }
+      throw err;
+    }
+    this._saveSession(tokenBody);
     this.codeVault = null;
     writeJsonStorage(LS_CODE_KEY, null);
     this._emit();
-    await this.syncNow({ pushIfNew: true });
-    return { signedIn: true, email: this.session.user.email };
+  }
+
+  /**
+   * 升级兼容：已连接但尚无绑定记录的旧客户端，在首次同步时记下当前云端归属（P2-04）
+   */
+  async _recordBindingIfMissing() {
+    if (this.getBoundTarget()) return;
+    const mode = this.getMode();
+    if (mode === 'account' && this.session?.user?.id) {
+      writeJsonStorage(LS_BOUND_KEY, { mode: 'account', id: this.session.user.id, label: this.session.user.email || '' });
+    } else if (mode === 'code' && this.codeVault?.recoveryCode) {
+      try {
+        const creds = await deriveVaultCredentials(this.codeVault.recoveryCode);
+        writeJsonStorage(LS_BOUND_KEY, { mode: 'code', id: creds.vaultId, label: maskRecoveryCode(creds.formattedCode) });
+      } catch {
+        // ignore malformed stored code
+      }
+    }
+  }
+
+  getBoundTarget() {
+    const b = readJsonStorage(LS_BOUND_KEY);
+    return b && typeof b === 'object' && typeof b.mode === 'string' && typeof b.id === 'string' ? b : null;
+  }
+
+  _countLocalData() {
+    const snap = normalizeSnapshot(this.getLocalSnapshot ? this.getLocalSnapshot() : createEmptySnapshot());
+    const entries = getActiveEntries(snap).length;
+    const targets = Array.isArray(this.getLocalPrimeTargets?.()) ? this.getLocalPrimeTargets().length : 0;
+    return { entries, targets, total: entries + targets };
+  }
+
+  /**
+   * P2-04：本机库存若来自另一个账号 / 同步码，必须由用户选择「合并 / 用云端覆盖本机 / 取消」，
+   * 防止共用设备上 A 的库存被静默并入 B 的云端（以及 A 已删除条目在 B 处复活）。
+   * @param {{mode:string,id:string,label?:string}} target
+   * @param {{ forceChoice?: boolean }} opts forceChoice：即使本机尚无绑定也要询问（如来自外部链接）
+   */
+  async _ensureBinding(target, { forceChoice = false } = {}) {
+    const bound = this.getBoundTarget();
+    const sameTarget = bound && bound.mode === target.mode && bound.id === target.id;
+    const local = this._countLocalData();
+    const needChoice = !sameTarget && local.total > 0 && (Boolean(bound) || forceChoice);
+
+    if (needChoice) {
+      const decision = this.resolveBindingConflict
+        ? await this.resolveBindingConflict({ from: bound, to: target, local })
+        : 'merge';
+      if (decision === 'replace') {
+        if (!this.resetLocalState) throw new Error('当前页面不支持清空本机库存，请改用合并或取消');
+        await this.resetLocalState();
+      } else if (decision !== 'merge') {
+        throw new BindingCancelledError();
+      }
+    }
+    writeJsonStorage(LS_BOUND_KEY, { mode: target.mode, id: target.id, label: target.label || '' });
   }
 
   _saveSession(tokenBody) {
@@ -336,35 +466,79 @@ export class SupabaseInventoryClient {
     writeJsonStorage(LS_SESSION_KEY, this.session);
   }
 
+  _isSessionFresh(session = this.session) {
+    return Boolean(session?.accessToken && session.expiresAt && Date.now() < session.expiresAt - 60_000);
+  }
+
+  /**
+   * 采用其他标签页刚刷新并写入 localStorage 的同一用户会话（refresh token 轮换后旧 token 即失效）
+   */
+  _adoptStoredSession() {
+    if (!this.session?.user?.id) return false;
+    const stored = readJsonStorage(LS_SESSION_KEY);
+    if (!stored?.accessToken || stored.user?.id !== this.session.user.id) return false;
+    if ((Number(stored.expiresAt) || 0) > (Number(this.session.expiresAt) || 0)
+      || (stored.refreshToken && stored.refreshToken !== this.session.refreshToken)) {
+      this.session = stored;
+      return true;
+    }
+    return false;
+  }
+
   async _ensureFreshAccessToken() {
     if (!this.session?.accessToken) throw new Error('未登录');
-    if (this.session.expiresAt && Date.now() < this.session.expiresAt - 60_000) {
-      return this.session.accessToken;
-    }
+    this._adoptStoredSession();
+    if (this._isSessionFresh()) return this.session.accessToken;
     if (!this.session.refreshToken) return this.session.accessToken;
 
+    const run = () => this._refreshAccessToken();
+    // P2-03：跨标签页互斥刷新，避免并发使用同一 refresh token 触发轮换冲突
+    return this.locks ? this.locks.request(REFRESH_LOCK_NAME, run) : run();
+  }
+
+  async _refreshAccessToken() {
+    // 拿到锁后再检查一次：其他标签页可能刚刷新完成
+    this._adoptStoredSession();
+    if (!this.session?.accessToken) throw new Error('未登录');
+    if (this._isSessionFresh()) return this.session.accessToken;
+
+    const usedRefreshToken = this.session.refreshToken;
     const res = await this._fetchSupabase('/auth/v1/token?grant_type=refresh_token', {
       method: 'POST',
       headers: this._headers(),
-      body: JSON.stringify({ refresh_token: this.session.refreshToken })
+      body: JSON.stringify({ refresh_token: usedRefreshToken })
     });
     const body = await this._parseResponse(res);
-    if (!res.ok || !body.access_token) {
-      await this.signOut();
-      throw new Error('登录状态已过期，请重新登录');
+    if (res.ok && body.access_token) {
+      this._saveSession(body);
+      return this.session.accessToken;
     }
-    this._saveSession(body);
-    return this.session.accessToken;
+
+    // 只有明确的凭证失效（400/401）才视为登录过期；网络、5xx、429 等暂时性错误保留会话
+    const definitiveAuthFailure = res.status === 400 || res.status === 401;
+    if (!definitiveAuthFailure) {
+      throw new Error('刷新登录状态失败（网络或服务暂时不可用），请稍后重试');
+    }
+    // 竞态兜底：其他设备/标签页可能已轮换 refresh token 并写回本地
+    if (this._adoptStoredSession() && this.session.refreshToken !== usedRefreshToken && this._isSessionFresh()) {
+      return this.session.accessToken;
+    }
+    await this.signOut({ scope: 'local' });
+    throw new Error('登录状态已过期，请重新登录');
   }
 
   /**
    * 退出登录 / 断开当前同步码绑定（保留本机库存）
    */
-  async signOut() {
+  /**
+   * @param {{ scope?: 'local' | 'global' | 'others' }} opts 默认仅注销本设备会话（P2-03），不影响其他已登录设备
+   */
+  async signOut({ scope = 'local' } = {}) {
     clearTimeout(this._syncTimer);
+    const safeScope = ['local', 'global', 'others'].includes(scope) ? scope : 'local';
     if (this.session?.accessToken && this.isConfigured()) {
       try {
-        await this._fetchSupabase('/auth/v1/logout', {
+        await this._fetchSupabase(`/auth/v1/logout?scope=${safeScope}`, {
           method: 'POST',
           headers: this._headers(this.session.accessToken)
         });
@@ -394,6 +568,8 @@ export class SupabaseInventoryClient {
       throw new Error('站点尚未配置 Supabase 地址与 Key，请先填写配置');
     }
     const code = generateRecoveryCode();
+    const creds = await deriveVaultCredentials(code);
+    await this._ensureBinding({ mode: 'code', id: creds.vaultId, label: maskRecoveryCode(creds.formattedCode) });
     this.session = null;
     writeJsonStorage(LS_SESSION_KEY, null);
     this.codeVault = { recoveryCode: code };
@@ -406,11 +582,19 @@ export class SupabaseInventoryClient {
   /**
    * 免注册：输入已有同步码直接拉取并同步云库存
    */
-  async connectWithCode(rawCode) {
+  /**
+   * @param {string} rawCode
+   * @param {{ fromLink?: boolean }} opts fromLink：来自外部链接时，本机只要有数据就必须让用户选择处理方式（P1-01）
+   */
+  async connectWithCode(rawCode, { fromLink = false } = {}) {
     if (!this.isConfigured()) {
       throw new Error('站点尚未配置 Supabase 地址与 Key，请先填写配置');
     }
     const creds = await deriveVaultCredentials(rawCode);
+    if (fromLink && this.getMode() === 'account') {
+      throw new Error('当前已登录邮箱账号，已拒绝通过链接自动切换到同步码；如需切换请先手动退出登录');
+    }
+    await this._ensureBinding({ mode: 'code', id: creds.vaultId, label: maskRecoveryCode(creds.formattedCode) }, { forceChoice: fromLink });
     this.session = null;
     writeJsonStorage(LS_SESSION_KEY, null);
     this.codeVault = { recoveryCode: creds.formattedCode };
@@ -626,6 +810,7 @@ export class SupabaseInventoryClient {
 
     const run = async () => {
       try {
+        await this._recordBindingIfMissing();
         let nextPushIfNew = Boolean(pushIfNew);
         let lastResult = null;
 
@@ -739,7 +924,7 @@ export class SupabaseInventoryClient {
           );
           const patchBody = await this._parseResponse(patchRes);
           if (!patchRes.ok) {
-            throw new Error(patchBody?.message || '保存账号云库存失败');
+            throw new Error(translateSyncError(patchBody?.message, '保存账号云库存失败'));
           }
           if (Array.isArray(patchBody) && patchBody.length === 0) {
             // CAS 版本冲突：重读、重合并、有限重试（P1-04）
@@ -892,7 +1077,7 @@ export class SupabaseInventoryClient {
         }
 
         if (!upRes.ok) {
-          throw new Error(upBody?.message || '上传同步码库存失败');
+          throw new Error(translateSyncError(upBody?.message, '上传同步码库存失败'));
         }
 
         if (upBody?.conflict === true || upBody?.ok === false) {

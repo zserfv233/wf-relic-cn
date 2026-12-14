@@ -50,7 +50,8 @@ import {
   InventorySyncManager
 } from './lib/sync-client.js';
 import {
-  SupabaseInventoryClient
+  SupabaseInventoryClient,
+  evaluateCodeDeepLink
 } from './lib/supabase-client.js';
 import {
   getExtraPrimeItems,
@@ -271,6 +272,26 @@ async function ensureAllCatalogsLoaded() {
 }
 
 const localStore = new InventoryLocalStore();
+
+/**
+ * P2-02：多标签页一致性。先把内存快照与磁盘（可能被其他标签页写过）对齐，再在其上做修改。
+ * @returns {boolean} 本页内存是否因此发生变化
+ */
+function refreshInventoryFromDisk() {
+  const { snapshot, changed } = localStore.reconcileSync(state.inventorySnapshot);
+  state.inventorySnapshot = snapshot;
+  return changed;
+}
+
+/**
+ * P2-02：写入前与磁盘再合并一次，保证其他标签页在本次计算期间写入的条目不被整份覆盖
+ */
+function commitInventory(next) {
+  const { snapshot } = localStore.reconcileSync(next);
+  state.inventorySnapshot = localStore.saveSync(snapshot);
+  localStore.save(state.inventorySnapshot).catch(() => {});
+  return state.inventorySnapshot;
+}
 let syncManager = null;
 let supabaseClient = null;
 
@@ -601,9 +622,9 @@ async function init() {
     syncManager = new InventorySyncManager({
       defaultEndpoint: syncConfigRes.workerEndpoint || '',
       debounceMs: syncConfigRes.autoSyncDebounceMs || 1000,
-      getLocalSnapshot: () => state.inventorySnapshot,
+      getLocalSnapshot: () => { refreshInventoryFromDisk(); return state.inventorySnapshot; },
       applyMergedSnapshot: async (merged, info) => {
-        state.inventorySnapshot = await localStore.save(merged);
+        state.inventorySnapshot = await localStore.save(localStore.reconcileSync(merged).snapshot);
         refreshInventoryBadgesAndActiveUI();
         if (info?.source === 'cloud_pull') {
           showToast('☁️ 已同步最新跨设备库存', 'success', 2200);
@@ -619,7 +640,7 @@ async function init() {
       defaultUrl: syncConfigRes.supabaseUrl || '',
       defaultAnonKey: syncConfigRes.supabaseAnonKey || '',
       debounceMs: syncConfigRes.autoSyncDebounceMs || 1000,
-      getLocalSnapshot: () => state.inventorySnapshot,
+      getLocalSnapshot: () => { refreshInventoryFromDisk(); return state.inventorySnapshot; },
       getLocalPrimeTargets: () => state.primePlanTargets,
       getLocalCraftedStates: () => state.primeCraftedStates,
       getLocalRemovedTargets: () => state.primeRemovedTargets,
@@ -635,7 +656,7 @@ async function init() {
         fallbackDeviceId: state.inventorySnapshot?.deviceId || ''
       }),
       applyMergedState: async ({ snapshot, primeTargets, craftedStates, removedTargets, targetMeta, craftedMeta, source }) => {
-        state.inventorySnapshot = await localStore.save(snapshot);
+        state.inventorySnapshot = await localStore.save(localStore.reconcileSync(snapshot).snapshot);
         if (Array.isArray(primeTargets)) {
           state.primePlanTargets = primeTargets;
           try { localStorage.setItem('wf_prime_plan_v1', JSON.stringify(primeTargets)); } catch {}
@@ -661,6 +682,9 @@ async function init() {
           showToast('☁️ 已从云端拉取并同步你的库存与收集计划', 'success', 2400);
         }
       },
+      // P2-04：本机库存属于另一个账号 / 同步码（或来自外部链接）时，让用户明确选择处理方式
+      resolveBindingConflict: async ({ from, to, local }) => askBindingConflictDecision({ from, to, local }),
+      resetLocalState: async () => resetLocalInventoryAndPlan(),
       onStateChange: () => {
         renderAuthUI();
       }
@@ -707,9 +731,9 @@ async function init() {
  * 统一更新本地库存并触发保存 + 防抖云同步 + 局部/当前视图刷新
  */
 function mutateInventory(mutatorFn, { rerenderModal = false, rerenderGrid = true } = {}) {
+  refreshInventoryFromDisk();
   const next = mutatorFn(state.inventorySnapshot);
-  state.inventorySnapshot = localStore.saveSync(next);
-  localStore.save(next).catch(() => {});
+  commitInventory(next);
   if (supabaseClient) supabaseClient.notifyLocalMutation();
   if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
   if (syncManager) syncManager.schedulePush();
@@ -1004,6 +1028,7 @@ async function applyQuickSyncInput(rawInput, { closeModalAfter = false, silentEm
   }
   try {
     const decoded = await decodeQuickSyncToken(raw, { deviceLabel: detectDeviceLabel() });
+    refreshInventoryFromDisk();
     const merged = mergeQuickSyncIntoLocal({
       localSnapshot: state.inventorySnapshot,
       localPrimeTargets: state.primePlanTargets,
@@ -1011,8 +1036,7 @@ async function applyQuickSyncInput(rawInput, { closeModalAfter = false, silentEm
       decoded
     });
 
-    state.inventorySnapshot = localStore.saveSync(merged.snapshot);
-    localStore.save(merged.snapshot).catch(() => {});
+    commitInventory(merged.snapshot);
     const devId = state.inventorySnapshot?.deviceId || '';
     const nowTs = Date.now();
     for (const tid of decoded.primeTargets) {
@@ -3937,6 +3961,7 @@ async function loadSampleWarehousePreset() {
     const res = await fetch('./data/sample-inventory.json');
     if (!res.ok) throw new Error('未能读取示例仓库数据');
     const raw = await res.json();
+    refreshInventoryFromDisk();
     const converted = convertLegacyChatgptBackup(raw, state.inventorySnapshot, state.primeSetsCatalog);
     if (!converted) throw new Error('示例仓库数据格式无效');
 
@@ -3952,8 +3977,7 @@ async function loadSampleWarehousePreset() {
       return;
     }
 
-    state.inventorySnapshot = localStore.saveSync(converted.snapshot);
-    localStore.save(converted.snapshot).catch(() => {});
+    commitInventory(converted.snapshot);
     if (converted.targetIds.length > 0) {
       const devId = state.inventorySnapshot?.deviceId || '';
       const nowTs = Date.now();
@@ -3979,6 +4003,52 @@ async function loadSampleWarehousePreset() {
 /**
  * URL Hash 路由处理
  */
+function describeSyncTarget(t) {
+  if (!t) return '未绑定任何云端';
+  if (t.mode === 'account') return `邮箱账号 ${t.label || ''}`.trim();
+  return `同步码 ${t.label || ''}`.trim();
+}
+
+/**
+ * P2-04：两步确认，返回 'merge' | 'replace' | 'cancel'
+ */
+function askBindingConflictDecision({ from, to, local }) {
+  const fromText = from ? describeSyncTarget(from) : '未绑定（本机自有数据）';
+  const merge = window.confirm(
+    `本机现有 ${local.entries} 条库存、${local.targets} 个收集目标，归属：${fromText}\n` +
+    `即将连接：${describeSyncTarget(to)}\n\n` +
+    `• 点「确定」= 合并：把本机数据并入即将连接的云端（该云端的所有者将能看到这些数据）\n` +
+    `• 点「取消」= 不合并，下一步选择「用云端覆盖本机」或「放弃连接」`
+  );
+  if (merge) return 'merge';
+  const replace = window.confirm(
+    `改为「用云端覆盖本机」？\n\n` +
+    `• 点「确定」= 清空本机库存与收集目标（不会删除原云端里的数据），然后从即将连接的云端拉取\n` +
+    `• 点「取消」= 放弃本次连接，本机与云端均不做任何修改`
+  );
+  return replace ? 'replace' : 'cancel';
+}
+
+/**
+ * P2-04：整体清空本机库存与收集计划（不写墓碑，不会把删除同步到任何云端），并通知其他标签页放弃旧内存
+ */
+async function resetLocalInventoryAndPlan() {
+  const empty = createEmptySnapshot({
+    deviceId: state.inventorySnapshot?.deviceId || '',
+    deviceLabel: state.inventorySnapshot?.deviceLabel || ''
+  });
+  state.inventorySnapshot = await localStore.replaceAll(empty);
+  state.primePlanTargets = [];
+  state.primeCraftedStates = {};
+  state.primeRemovedTargets = [];
+  state.primeTargetMeta = {};
+  state.primeCraftedMeta = {};
+  for (const key of ['wf_prime_plan_v1', 'wf_prime_crafted_v1', 'wf_prime_removed_v1', 'wf_prime_target_meta_v1', 'wf_prime_crafted_meta_v1']) {
+    try { localStorage.removeItem(key); } catch {}
+  }
+  refreshInventoryBadgesAndActiveUI();
+}
+
 function handleHashRouting() {
   const hash = window.location.hash.slice(1);
   if (!hash) return;
@@ -3986,15 +4056,43 @@ function handleHashRouting() {
   const params = new URLSearchParams(hash);
   const directCode = params.get('code');
   if (directCode && supabaseClient?.isConfigured()) {
-    supabaseClient.connectWithCode(directCode).then(() => {
-      switchView('inventory');
-      showToast('✅ 已连接 16 位同步码，云端库存实时同步中', 'success', 3200);
-    }).catch((err) => {
-      showToast(err?.message || '同步码连接失败', 'error', 3600);
-    }).finally(() => {
+    // P1-01：外部链接携带的同步码绝不静默连接，先清掉地址栏里的同步码再处理
+    const clearHash = () => {
       try {
         window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
       } catch {}
+    };
+    clearHash();
+    const st = supabaseClient.getState();
+    const verdict = evaluateCodeDeepLink({ mode: st.mode, currentCode: st.recoveryCode, linkCode: directCode });
+    if (verdict.action === 'invalid') {
+      showToast('链接中的同步码格式无效，已忽略', 'error', 3200);
+      return;
+    }
+    if (verdict.action === 'refuse_account') {
+      showToast('你已登录邮箱账号，已拒绝通过链接自动切换到同步码；如需切换请先手动退出登录', 'error', 4600);
+      return;
+    }
+    if (verdict.action === 'already_connected') {
+      switchView('inventory');
+      showToast('已连接该同步码，无需重复连接', 'info', 2400);
+      return;
+    }
+    const ok = window.confirm(
+      `这个链接请求把本设备连接到同步码 ${verdict.formattedCode.slice(0, 7)}…\n\n` +
+      `连接后，本机的库存与收集计划会和该同步码的云端双向同步：\n` +
+      `知道这个同步码的人（包括发链接给你的人）都能看到并修改这些数据。\n\n` +
+      `只有在这是你自己的同步码时才点「确定」。`
+    );
+    if (!ok) {
+      showToast('已取消，未连接任何同步码', 'info', 2400);
+      return;
+    }
+    supabaseClient.connectWithCode(directCode, { fromLink: true }).then(() => {
+      switchView('inventory');
+      showToast('✅ 已连接 16 位同步码，云端库存实时同步中', 'success', 3200);
+    }).catch((err) => {
+      showToast(err?.message || '同步码连接失败', err?.code === 'binding_cancelled' ? 'info' : 'error', 3600);
     });
     return;
   }
@@ -5203,8 +5301,7 @@ function setupEventListeners() {
             showToast('已取消备份导入', 'info', 2000);
             return;
           }
-          state.inventorySnapshot = localStore.saveSync(legacy.snapshot);
-          localStore.save(legacy.snapshot).catch(() => {});
+          commitInventory(legacy.snapshot);
           if (legacy.targetIds.length > 0) {
             const devId = state.inventorySnapshot?.deviceId || '';
             const nowTs = Date.now();
@@ -5243,6 +5340,7 @@ function setupEventListeners() {
             `• 点击「取消」= 合并导入（按修改时间合并到现有库存，保留本机其他较新改动）`
           );
 
+          refreshInventoryFromDisk();
           const applied = applyBackupPayload(raw, {
             snapshot: state.inventorySnapshot,
             primeTargets: state.primePlanTargets,
@@ -5256,8 +5354,7 @@ function setupEventListeners() {
             deviceLabel: detectDeviceLabel()
           });
 
-          state.inventorySnapshot = localStore.saveSync(applied.snapshot);
-          localStore.save(applied.snapshot).catch(() => {});
+          commitInventory(applied.snapshot);
           state.primePlanTargets = applied.primeTargets;
           state.primeRemovedTargets = applied.removedTargets;
           state.primeTargetMeta = applied.targetMeta;
@@ -5466,6 +5563,15 @@ function setupEventListeners() {
       }
     });
   }
+
+  // P2-02：其他标签页修改了本机库存时，立即合并到本页内存并刷新界面，避免本页旧内存稍后整份覆盖
+  window.addEventListener('storage', (e) => {
+    if (e.storageArea !== localStorage) return;
+    if (e.key !== null && e.key !== localStore.storageKey && e.key !== localStore.epochKey) return;
+    if (refreshInventoryFromDisk()) {
+      refreshInventoryBadgesAndActiveUI();
+    }
+  });
 
   // 切回标签页或网络恢复时自动拉取云端最新库存并统一刷新瓦奇娅/奸商在售遗物（P3-03）
   document.addEventListener('visibilitychange', () => {
