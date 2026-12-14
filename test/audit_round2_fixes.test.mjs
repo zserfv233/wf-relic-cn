@@ -9,6 +9,8 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 
 import { onRequest as liveOnRequest } from '../functions/api/live.js';
+import { onRequest as valenceOnRequest } from '../functions/api/valence.js';
+import { parseTenetCodaFromHtml } from '../scripts/fetch-valence.mjs';
 import { onRequest as supabaseProxyOnRequest } from '../functions/api/supabase/[[path]].js';
 import { onRequest as imgOnRequest, resolveAllowedImageUrl } from '../functions/api/img.js';
 import { decodeQuickSyncToken } from '../js/lib/quick-share.js';
@@ -507,5 +509,34 @@ describe('P2-L & P2-M: CI 工作流最小权限与测试门禁 + Worker 同步�
       })
     }), env);
     assert.equal(r3.status, 409);
+  });
+});
+
+describe('终幕武器与信条武器效价实时解析 (/api/valence + fetch-valence)', () => {
+  it('能正确从 RSC HTML 解析终幕武器与信条武器及到期时间，坏响应返回 502', async () => {
+    const sampleHtml = 'prefix \\"tenetCoda\\":{\\"expiry\\":1797465600000,\\"tenet\\":[{\\"name\\":\\"信条·格里高利\\",\\"element\\":\\"冲击\\",\\"bonus\\":38.1}],\\"codaBatch\\":\\"B\\",\\"codaExpiry\\":1797552000000,\\"coda\\":[{\\"name\\":\\"终幕·低音爆囊\\",\\"element\\":\\"冲击\\",\\"bonus\\":29.3}]} suffix';
+    const parsed = parseTenetCodaFromHtml(sampleHtml);
+    assert.ok(parsed);
+    assert.equal(parsed.groups.length, 2);
+    assert.equal(parsed.groups[0].title, '终幕武器（B 批）');
+    assert.equal(parsed.groups[0].rows[0], '终幕·低音爆囊 · 冲击 29.3%');
+    assert.equal(parsed.groups[0].expires, '2026-12-18T00:00:00.000Z');
+    assert.equal(parsed.groups[1].rows[0], '信条·格里高利 · 冲击 38.1%');
+
+    const prevFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = async () => new Response(sampleHtml, { status: 200, headers: { 'content-type': 'text/html' } });
+      const ok = await valenceOnRequest({ request: new Request('https://wfrelic.xyz/api/valence') });
+      assert.equal(ok.status, 200);
+      assert.equal(ok.headers.get('X-Content-Type-Options'), 'nosniff');
+      const body = await ok.json();
+      assert.equal(body.groups[0].rows[0], '终幕·低音爆囊 · 冲击 29.3%');
+
+      globalThis.fetch = async () => new Response('<html>no data</html>', { status: 200 });
+      const bad = await valenceOnRequest({ request: new Request('https://wfrelic.xyz/api/valence') });
+      assert.equal(bad.status, 502);
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
   });
 });
