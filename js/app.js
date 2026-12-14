@@ -50,6 +50,13 @@ import {
   computePrimePlanSummary,
   convertLegacyChatgptBackup
 } from './lib/prime-planner.js';
+import {
+  buildQuickSyncUrl,
+  encodeQuickSyncToken,
+  decodeQuickSyncToken,
+  extractQuickSyncToken,
+  mergeQuickSyncIntoLocal
+} from './lib/quick-share.js';
 import { mountLiveIntel } from './live.js';
 
 const PAGE_STEP_MODS = 100;
@@ -356,8 +363,19 @@ const elements = {
   modalCloseBtn: document.getElementById('modal-close-btn'),
   toastContainer: document.getElementById('toast-container'),
 
-  // Unified Login & Sync-Code Modal (Supabase)
+  // Unified Login & Sync-Code Modal (Simple Quick-Share + Optional Cloud)
   btnOpenAuthModal: document.getElementById('btn-open-auth-modal'),
+  btnInvCopySyncLink: document.getElementById('btn-inv-copy-sync-link'),
+  btnInvCopySyncToken: document.getElementById('btn-inv-copy-sync-token'),
+  inputInvQuickSync: document.getElementById('input-inv-quick-sync'),
+  btnInvApplyQuickSync: document.getElementById('btn-inv-apply-quick-sync'),
+  btnModalCopySyncLink: document.getElementById('btn-modal-copy-sync-link'),
+  btnModalCopySyncToken: document.getElementById('btn-modal-copy-sync-token'),
+  inputModalQuickSync: document.getElementById('input-modal-quick-sync'),
+  btnModalApplyQuickSync: document.getElementById('btn-modal-apply-quick-sync'),
+  btnModalExportJson: document.getElementById('btn-modal-export-json'),
+  btnModalImportJson: document.getElementById('btn-modal-import-json'),
+  authCloudAdvancedDetails: document.getElementById('auth-cloud-advanced-details'),
   invAccountSummaryTitle: document.getElementById('inv-account-summary-title'),
   invAccountSummaryDesc: document.getElementById('inv-account-summary-desc'),
   authModal: document.getElementById('auth-modal'),
@@ -657,22 +675,22 @@ function renderSyncStatusUI(syncState) {
   if (!sbActive && elements.headerSyncBtn && elements.headerSyncText) {
     elements.headerSyncBtn.className = `sync-status-pill status-${status}`;
     const statusTextMap = {
-      disconnected: '登录 / 输码',
-      needs_endpoint: '登录 / 输码',
+      disconnected: '同步库存',
+      needs_endpoint: '同步库存',
       pending: '云同步: 准备上传...',
       syncing: '云同步: 同步中...',
       synced: provider === 'gist' ? 'Gist 已同步' : '云库存已同步',
       offline_queued: '离线待传',
       error: '同步异常'
     };
-    elements.headerSyncText.textContent = statusTextMap[status] || '登录 / 输码';
+    elements.headerSyncText.textContent = statusTextMap[status] || '同步库存';
   }
 
   // 2. 库存页 KPI 卡片（若 Supabase 已登录/连码，由 renderAuthUI 接管显示）
   if (!sbActive && elements.invKpiSyncStatus) {
     const badgeMap = {
-      disconnected: { text: '未绑定云库存', cls: '' },
-      needs_endpoint: { text: '已生成恢复码 · 待配节点', cls: 'warning' },
+      disconnected: { text: '✓ 本机已自动保存', cls: 'synced' },
+      needs_endpoint: { text: '✓ 本机已自动保存', cls: 'synced' },
       pending: { text: '变更待上传...', cls: 'syncing' },
       syncing: { text: '正在与云端同步...', cls: 'syncing' },
       synced: { text: provider === 'gist' ? '✓ Gist 云端实时同步' : '✓ 多端实时云同步已就绪', cls: 'synced' },
@@ -692,10 +710,8 @@ function renderSyncStatusUI(syncState) {
         elements.invKpiSyncTime.textContent = `提示: ${lastError}`;
       } else if (lastSyncedAt) {
         elements.invKpiSyncTime.textContent = `上次云端同步: ${formatDateTime(lastSyncedAt)}`;
-      } else if (status === 'needs_endpoint') {
-        elements.invKpiSyncTime.textContent = '请在下方「云端服务节点设置」填入 Worker 地址或启用免服务器 Gist 通道';
       } else {
-        elements.invKpiSyncTime.textContent = '保存一次恢复码，电脑与手机即可共享同一份库存';
+        elements.invKpiSyncTime.textContent = '免注册直接用；点「一键复制同步链接」发微信即可在手机查看';
       }
     }
   }
@@ -777,17 +793,15 @@ function renderAuthUI() {
   if (!supabaseClient) return;
   const st = supabaseClient.getState();
 
-  // 回填 Supabase 配置输入框（未配置时自动展开配置抽屉，方便站长首次填入）
+  // 回填 Supabase 配置输入框（默认不向普通新人自动展开，保持界面极简）
   if (elements.authSbUrl && document.activeElement !== elements.authSbUrl) {
     elements.authSbUrl.value = st.url || '';
   }
-  if (elements.authSbConfigDetails) {
-    if (!st.configured) {
-      elements.authSbConfigDetails.open = true;
-    }
-  }
 
   const isConnected = st.configured && st.mode !== 'none';
+  if (elements.authCloudAdvancedDetails && isConnected) {
+    elements.authCloudAdvancedDetails.open = true;
+  }
 
   // 更新弹窗内部视图
   if (elements.authActiveView && elements.authGuestView) {
@@ -848,14 +862,86 @@ function renderAuthUI() {
     }
   } else {
     if (elements.invAccountSummaryTitle && elements.invAccountSummaryDesc) {
-      elements.invAccountSummaryTitle.textContent = '本机自动防丢已开启';
-      elements.invAccountSummaryDesc.textContent = st.configured
-        ? '点击右侧「登录 / 输入同步码」即可开启跨设备云同步，或随时导出 JSON 备份。'
-        : '本机库存已实时保存；点右侧「登录 / 输入同步码」配置 Supabase 后即可跨设备同步。';
+      elements.invAccountSummaryTitle.textContent = '本机已自动保存，无需注册';
+      elements.invAccountSummaryDesc.textContent = '点「一键复制同步链接」发到微信/QQ，在手机上点开即可直接看到全部库存与收集进度。';
     }
     if (syncManager) {
       renderSyncStatusUI(syncManager.getState());
     }
+  }
+}
+
+/**
+ * 一键生成并复制跨设备同步链接或口令（零配置、免注册）
+ */
+async function copyQuickSyncShare(mode = 'link') {
+  try {
+    const payloadData = {
+      snapshot: state.inventorySnapshot,
+      primeTargets: state.primePlanTargets,
+      craftedStates: state.primeCraftedStates
+    };
+    if (mode === 'link') {
+      const { url } = await buildQuickSyncUrl(window.location.href, payloadData);
+      await copyToClipboard(url, '🔗 已复制同步链接！发到微信/QQ，手机点开即可自动同步');
+      setAuthFeedback('已复制同步链接！发到微信/QQ 给自己，在手机上点开即可直接同步全部库存。', 'success');
+    } else {
+      const token = await encodeQuickSyncToken(payloadData);
+      await copyToClipboard(token, '📋 已复制同步口令！在另一台设备粘贴即可导入');
+      setAuthFeedback('已复制同步口令！在另一台设备的「同步库存」里粘贴即可合并。', 'success');
+    }
+  } catch (err) {
+    const msg = err?.message || '生成同步链接失败';
+    showToast(msg, 'error', 3200);
+    setAuthFeedback(msg, 'error');
+  }
+}
+
+/**
+ * 从粘贴的同步链接/口令中恢复并合并库存
+ */
+async function applyQuickSyncInput(rawInput, { closeModalAfter = false, silentEmpty = false } = {}) {
+  const raw = String(rawInput || '').trim();
+  if (!raw) {
+    if (!silentEmpty) {
+      showToast('请先粘贴同步链接或同步口令', 'error');
+      setAuthFeedback('请先粘贴同步链接或 WFS1... 同步口令', 'error');
+    }
+    return false;
+  }
+  try {
+    const decoded = await decodeQuickSyncToken(raw, { deviceLabel: detectDeviceLabel() });
+    const merged = mergeQuickSyncIntoLocal({
+      localSnapshot: state.inventorySnapshot,
+      localPrimeTargets: state.primePlanTargets,
+      localCraftedStates: state.primeCraftedStates,
+      decoded
+    });
+
+    state.inventorySnapshot = localStore.saveSync(merged.snapshot);
+    localStore.save(merged.snapshot).catch(() => {});
+    state.primePlanTargets = merged.primeTargets;
+    savePrimePlanTargets();
+    state.primeCraftedStates = merged.craftedStates;
+    savePrimeCraftedStates();
+
+    if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
+    if (syncManager) syncManager.schedulePush();
+
+    refreshInventoryBadgesAndActiveUI();
+    switchView('inventory');
+    if (closeModalAfter) closeAuthModal();
+
+    const summaryNote = `已同步 ${decoded.itemCount} 种物品（共 ${decoded.totalPieces} 件）` +
+      (decoded.primeTargets.length > 0 ? ` 与 ${decoded.primeTargets.length} 套收集目标` : '');
+    showToast(`✅ ${summaryNote}`, 'success', 3600);
+    setAuthFeedback(`✅ ${summaryNote}`, 'success');
+    return true;
+  } catch (err) {
+    const msg = err?.message || '同步口令无效或已截断，请重新复制完整链接/口令';
+    showToast(msg, 'error', 3600);
+    setAuthFeedback(msg, 'error');
+    return false;
   }
 }
 
@@ -3548,6 +3634,16 @@ function handleHashRouting() {
   if (!hash) return;
 
   const params = new URLSearchParams(hash);
+  const syncToken = params.get('sync') || extractQuickSyncToken(hash);
+  if (syncToken) {
+    applyQuickSyncInput(syncToken, { closeModalAfter: true }).finally(() => {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
+      } catch {}
+    });
+    return;
+  }
+
   const view = params.get('view');
   if (view) switchView(view);
 
@@ -4524,17 +4620,67 @@ function setupEventListeners() {
   }
 
   // JSON 本地导出 / 导入兜底
+  const exportInventoryJsonFile = () => {
+    const dataStr = JSON.stringify(state.inventorySnapshot, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `wf-relic-cn-inventory-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('已导出库存 JSON 备份文件', 'success');
+  };
+
   if (elements.btnExportJson) {
-    elements.btnExportJson.addEventListener('click', () => {
-      const dataStr = JSON.stringify(state.inventorySnapshot, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `wf-relic-cn-inventory-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('已导出库存 JSON 备份文件', 'success');
+    elements.btnExportJson.addEventListener('click', exportInventoryJsonFile);
+  }
+  if (elements.btnModalExportJson) {
+    elements.btnModalExportJson.addEventListener('click', exportInventoryJsonFile);
+  }
+  if (elements.btnModalImportJson && elements.inputImportJson) {
+    elements.btnModalImportJson.addEventListener('click', () => {
+      elements.inputImportJson.click();
+    });
+  }
+
+  // 零配置一键跨设备同步（链接 & 口令）
+  if (elements.btnInvCopySyncLink) {
+    elements.btnInvCopySyncLink.addEventListener('click', () => copyQuickSyncShare('link'));
+  }
+  if (elements.btnInvCopySyncToken) {
+    elements.btnInvCopySyncToken.addEventListener('click', () => copyQuickSyncShare('token'));
+  }
+  if (elements.btnModalCopySyncLink) {
+    elements.btnModalCopySyncLink.addEventListener('click', () => copyQuickSyncShare('link'));
+  }
+  if (elements.btnModalCopySyncToken) {
+    elements.btnModalCopySyncToken.addEventListener('click', () => copyQuickSyncShare('token'));
+  }
+  if (elements.btnInvApplyQuickSync && elements.inputInvQuickSync) {
+    const runInvApply = async () => {
+      const ok = await applyQuickSyncInput(elements.inputInvQuickSync.value, { closeModalAfter: false });
+      if (ok) elements.inputInvQuickSync.value = '';
+    };
+    elements.btnInvApplyQuickSync.addEventListener('click', runInvApply);
+    elements.inputInvQuickSync.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runInvApply();
+      }
+    });
+  }
+  if (elements.btnModalApplyQuickSync && elements.inputModalQuickSync) {
+    const runModalApply = async () => {
+      const ok = await applyQuickSyncInput(elements.inputModalQuickSync.value, { closeModalAfter: true });
+      if (ok) elements.inputModalQuickSync.value = '';
+    };
+    elements.btnModalApplyQuickSync.addEventListener('click', runModalApply);
+    elements.inputModalQuickSync.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runModalApply();
+      }
     });
   }
 
@@ -4559,6 +4705,8 @@ function setupEventListeners() {
           if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
           if (syncManager) syncManager.schedulePush();
           refreshInventoryBadgesAndActiveUI();
+          closeAuthModal();
+          switchView('inventory');
           showToast(`已兼容导入旧版备份：${legacy.stats.targets} 套目标、${legacy.stats.parts} 种部件、${legacy.stats.relics} 种遗物`, 'success', 4000);
         } else {
           const importedSnap = normalizeSnapshot(raw);
@@ -4567,6 +4715,8 @@ function setupEventListeners() {
             mode: 'set',
             deviceLabel: detectDeviceLabel()
           }));
+          closeAuthModal();
+          switchView('inventory');
           showToast(`已成功导入 ${entries.length} 种库存记录`, 'success');
         }
       } catch (err) {

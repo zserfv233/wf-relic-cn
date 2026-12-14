@@ -4929,3 +4929,92 @@ textarea {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Simple Zero-Config Quick Sync UI (Newcomer Friendly)
+   ========================================================================== */
+.quick-sync-modal-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.quick-sync-card {
+  background: rgba(13, 22, 31, 0.82);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.quick-sync-step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.quick-sync-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--gold-light);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.quick-sync-step-head strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.quick-sync-step-head p {
+  margin: 0.22rem 0 0;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.quick-sync-btn-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.quick-sync-btn-row .btn {
+  flex: 1 1 160px;
+}
+
+.quick-sync-file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(15, 25, 36, 0.65);
+  border: 1px dashed rgba(139, 173, 194, 0.24);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.quick-sync-file-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.quick-sync-receive-box {
+  margin-top: 0.85rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(139, 173, 194, 0.14);
+}
