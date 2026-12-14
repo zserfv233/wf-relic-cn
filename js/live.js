@@ -846,35 +846,58 @@ function render(feed) {
   tickAllDials();
 }
 
+async function fetchJsonWithTimeout(url, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+    if (!res.ok) return null;
+    const ct = String(res.headers.get('content-type') || '').toLowerCase();
+    if (ct && !ct.includes('json')) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function refreshFeed(feed) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20_000);
+  const timer = setTimeout(() => controller.abort(), 18_000);
   try {
     let data = null;
-    if (!isStaticOnlyHost()) {
-      try {
-        const response = await fetch('./api/' + feed, { signal: controller.signal, cache: 'no-store' });
-        if (response.ok) {
-          const json = await response.json();
-          if (Array.isArray(json.groups) && Number.isFinite(Date.parse(json.updatedAt))) {
-            data = json;
-          }
-        }
-      } catch {
-        // 同源 API 不存在或暂时不可达，走降级逻辑
-      }
-    }
 
-    if (!data && feed === 'world') {
-      data = await fetchFallbackWorld(controller.signal);
-    }
-    if (!data && feed === 'valence') {
-      const staticRes = await fetch(liveVersionedUrl('./data/valence.json'), { signal: controller.signal, cache: 'no-store' });
-      if (staticRes.ok) {
-        const json = await staticRes.json();
-        if (Array.isArray(json.groups) && Number.isFinite(Date.parse(json.updatedAt))) {
-          data = { ...json, stale: false };
+    if (feed === 'valence') {
+      // 并发预读静态 data/valence.json（Edge CDN ~50ms 瞬出），避免实时 /api/valence 冷缓存时界面干等 6 秒
+      const staticPromise = fetchJsonWithTimeout(liveVersionedUrl('./data/valence.json'), 8_000);
+      const apiPromise = isStaticOnlyHost()
+        ? Promise.resolve(null)
+        : fetchJsonWithTimeout('./api/valence', 8_000);
+
+      if (!snapshots.has('valence')) {
+        const fastStatic = await staticPromise;
+        if (fastStatic && Array.isArray(fastStatic.groups) && Number.isFinite(Date.parse(fastStatic.updatedAt))) {
+          snapshots.set('valence', { ...fastStatic, stale: false });
+          render('valence');
         }
+      }
+
+      const [apiJson, staticJson] = await Promise.all([apiPromise, staticPromise]);
+      if (apiJson && Array.isArray(apiJson.groups) && Number.isFinite(Date.parse(apiJson.updatedAt))) {
+        data = apiJson;
+      } else if (staticJson && Array.isArray(staticJson.groups) && Number.isFinite(Date.parse(staticJson.updatedAt))) {
+        data = { ...staticJson, stale: false };
+      }
+    } else if (feed === 'world') {
+      if (!isStaticOnlyHost()) {
+        const apiJson = await fetchJsonWithTimeout('./api/world', 6_000);
+        if (apiJson && Array.isArray(apiJson.groups) && Number.isFinite(Date.parse(apiJson.updatedAt))) {
+          data = apiJson;
+        }
+      }
+      if (!data) {
+        data = await fetchFallbackWorld(controller.signal);
       }
     }
 
@@ -948,6 +971,16 @@ export function mountLiveIntel() {
 
   if (!mounted) {
     mounted = true;
+    // 立即回填本地上次缓存，避免弱网/冷缓存时卡片停留在「读取中…」
+    for (const feed of FEEDS) {
+      try {
+        const cached = JSON.parse(localStorage.getItem('wf-live-' + feed));
+        if (Array.isArray(cached?.groups) && cached.groups.length > 0) {
+          snapshots.set(feed, cached);
+          render(feed);
+        }
+      } catch {}
+    }
     document.addEventListener('error', (event) => {
       const img = event.target;
       if (img && img.tagName === 'IMG' && img.classList?.contains('coin')) {
