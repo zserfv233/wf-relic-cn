@@ -4804,6 +4804,16 @@ textarea {
   margin-left: -0.15rem;
 }
 
+.planner-part-link {
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.planner-part-link:hover {
+  color: var(--teal-light);
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    Game Original Artwork, MOD Card & In-Game Descriptions (details.json)
    ========================================================================== */

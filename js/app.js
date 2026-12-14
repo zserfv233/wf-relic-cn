@@ -3951,8 +3951,8 @@ function renderPrimePlanner() {
               <div class="planner-progress-track"><div class="planner-progress-fill" style="width:${pct}%"></div></div>
               <div class="planner-parts-row">
                 ${set.parts.map(p => `
-                  <div class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} 白金` : ''}（点击数字可直接修改库存数量）">
-                    <span class="planner-part-label">${escapeHtml(p.partLabel)}</span>
+                  <div class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} 白金` : ''}（点名称查遗物，点数字改库存）">
+                    <span class="planner-part-label planner-part-link" data-planner-open-item="${escapeHtml(p.itemKey)}">${escapeHtml(p.partLabel)}</span>
                     <input type="number" class="planner-qty-input" min="0" max="999" value="${p.qty}" data-planner-part-qty="${escapeHtml(p.itemKey)}" aria-label="${escapeHtml(p.zhName)} 拥有数量">
                     <span class="planner-req-sep">/${p.requiredCount}</span>
                     ${p.price !== null ? `<small>${p.price}${PLAT_ICON_HTML}</small>` : ''}
@@ -3966,14 +3966,34 @@ function renderPrimePlanner() {
     }).join('');
   }
 
+  // 搜索时同步联动下方的「缺件对应遗物推荐」与「裂缝结算缺件小抄」
+  const visibleSetIds = plannerFilterQ ? new Set(visibleTargets.map(s => s.id)) : null;
+  const filteredMissingParts = visibleSetIds
+    ? summary.missingParts.filter(m => visibleSetIds.has(m.setId))
+    : summary.missingParts;
+  const filteredRelics = visibleSetIds
+    ? summary.recommendedRelics
+        .map(rel => {
+          const matchingDrops = rel.drops.filter(d => visibleSetIds.has(d.setId));
+          return matchingDrops.length > 0 ? { ...rel, drops: matchingDrops } : null;
+        })
+        .filter(Boolean)
+    : summary.recommendedRelics;
+
   // 缺件对应遗物推荐
   if (elements.plannerRelicsList) {
-    if (summary.missingParts.length === 0) {
-      elements.plannerRelicsList.innerHTML = `<p class="live-status">${summary.targets.length > 0 ? '所有追踪目标已集齐或已制作！' : '导入库存或添加目标装备后将自动列出对应遗物。'}</p>`;
-    } else if (summary.recommendedRelics.length === 0) {
+    if (filteredMissingParts.length === 0) {
+      const hasCraftedFiltered = plannerFilterQ && visibleTargets.some(s => s.craftedStatus);
+      const emptyRelicMsg = hasCraftedFiltered
+        ? '当前搜索的装备已标记为已制作/满级/已获得段位（已移出缺件）；把上方状态切回「收集中」，或直接点击部件名称即可查看全部掉落遗物。'
+        : (plannerFilterQ
+          ? '当前搜索的装备已集齐（无缺件）；可直接点击上方任意部件名称查看其掉落遗物。'
+          : (summary.targets.length > 0 ? '所有追踪目标已集齐或已制作！' : '导入库存或添加目标装备后将自动列出对应遗物。'));
+      elements.plannerRelicsList.innerHTML = `<p class="live-status">${emptyRelicMsg}</p>`;
+    } else if (filteredRelics.length === 0) {
       elements.plannerRelicsList.innerHTML = `<p class="live-status">当前筛选条件下暂无匹配遗物，可取消「只看我有」或「仅可获取」。</p>`;
     } else {
-      elements.plannerRelicsList.innerHTML = summary.recommendedRelics.slice(0, 30).map(rel => `
+      elements.plannerRelicsList.innerHTML = filteredRelics.slice(0, 30).map(rel => `
         <div class="planner-relic-row" data-planner-open-relic="${escapeHtml(rel.relicId)}">
           <div class="planner-relic-main">
             <span class="planner-relic-name">${escapeHtml(rel.relicZhName)}</span>
@@ -3992,10 +4012,10 @@ function renderPrimePlanner() {
 
   // 裂缝结算缺件小抄
   if (elements.plannerCheatsheetList) {
-    if (summary.missingParts.length === 0) {
-      elements.plannerCheatsheetList.innerHTML = `<li class="live-status">${summary.targets.length > 0 ? '无缺件，开核桃可自由选高价部件！' : '导入库存或添加目标后将按市场价排序生成缺件小抄。'}</li>`;
+    if (filteredMissingParts.length === 0) {
+      elements.plannerCheatsheetList.innerHTML = `<li class="live-status">${plannerFilterQ ? '当前筛选的装备没有缺件（若状态为已制作/已获得段位，可切回「收集中」）。' : (summary.targets.length > 0 ? '无缺件，开核桃可自由选高价部件！' : '导入库存或添加目标后将按市场价排序生成缺件小抄。')}</li>`;
     } else {
-      elements.plannerCheatsheetList.innerHTML = summary.missingParts.map(m => `
+      elements.plannerCheatsheetList.innerHTML = filteredMissingParts.map(m => `
         <li class="planner-cheat-item" data-planner-open-item="${escapeHtml(m.itemKey)}">
           <span class="planner-cheat-name"><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)} <small style="color:var(--gold-light)">(${m.qty}/${m.requiredCount})</small></span>
           <span class="planner-cheat-price">${m.price !== null ? `${m.price}${PLAT_ICON_HTML}` : '—'}</span>
@@ -4039,6 +4059,14 @@ function renderPrimePlanner() {
         deviceLabel: detectDeviceLabel()
       }), { rerenderModal: false, rerenderGrid: false });
       renderInventoryView();
+    });
+  });
+
+  elements.plannerTargetsGrid.querySelectorAll('[data-planner-open-item]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const itemKey = el.getAttribute('data-planner-open-item');
+      if (itemKey) openItemModal(itemKey);
     });
   });
 
