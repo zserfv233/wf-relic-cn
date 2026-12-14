@@ -14,6 +14,12 @@ const ALLOWED_IMAGE_SOURCES = [
   { origin: 'https://cdn.warframestat.us', pathPrefix: '/img/' }
 ];
 
+// cdn.warframestat.us/img/* 会 301 重定向到 WFCD 官方 GitHub 图床，仅允许单跳白名单重定向（仍禁任意跳转防 SSRF）
+const ALLOWED_REDIRECT_SOURCES = [
+  ...ALLOWED_IMAGE_SOURCES,
+  { origin: 'https://raw.githubusercontent.com', pathPrefix: '/wfcd/warframe-items/master/data/img/' }
+];
+
 const MAX_TARGET_LENGTH = 2048;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
@@ -23,27 +29,31 @@ const SECURITY_HEADERS = {
   'X-Proxy-By': 'wf-relic-cn-edge'
 };
 
-/**
- * 返回规范化后允许代理的图片地址；不合规时返回 null
- */
-export function resolveAllowedImageUrl(rawTarget) {
+function resolveUrlAgainstRules(rawTarget, rules, baseUrl = undefined) {
   if (typeof rawTarget !== 'string' || !rawTarget || rawTarget.length > MAX_TARGET_LENGTH) return null;
   // 拒绝编码斜杠、反斜杠、双重编码 (%25) 及控制字符 (%00-%1f)
   if (/%2f|%5c|%25|%[01][0-9a-f]|\\/i.test(rawTarget)) return null;
 
   let url;
   try {
-    url = new URL(rawTarget);
+    url = baseUrl ? new URL(rawTarget, baseUrl) : new URL(rawTarget);
   } catch {
     return null;
   }
 
   if (url.username || url.password || url.search || url.hash) return null;
-  const rule = ALLOWED_IMAGE_SOURCES.find(r => url.origin === r.origin);
+  const rule = rules.find(r => url.origin === r.origin);
   if (!rule) return null;
   // url.pathname 已经过 WHATWG 规范化（`..`、`%2e%2e` 均已折叠），此处校验的是最终请求路径
   if (!url.pathname.startsWith(rule.pathPrefix) || url.pathname.length <= rule.pathPrefix.length) return null;
   return url.href;
+}
+
+/**
+ * 返回规范化后允许代理的图片地址；不合规时返回 null
+ */
+export function resolveAllowedImageUrl(rawTarget) {
+  return resolveUrlAgainstRules(rawTarget, ALLOWED_IMAGE_SOURCES);
 }
 
 function textResponse(body, status, extra = {}) {
@@ -66,14 +76,24 @@ export async function onRequest(context) {
   }
 
   try {
-    const upstreamRes = await fetch(target, {
+    const fetchOpts = {
       method: 'GET',
       redirect: 'manual',
       headers: { 'User-Agent': 'wf-relic-cn-edge/1.0', Accept: 'image/*' }
-    });
+    };
+    let upstreamRes = await fetch(target, fetchOpts);
     if (upstreamRes.status >= 300 && upstreamRes.status < 400) {
+      const location = upstreamRes.headers.get('location') || '';
       await upstreamRes.body?.cancel?.().catch(() => {});
-      return textResponse('Upstream redirect refused', 502);
+      const nextTarget = resolveUrlAgainstRules(location, ALLOWED_REDIRECT_SOURCES, target);
+      if (!nextTarget) {
+        return textResponse('Upstream redirect refused', 502);
+      }
+      upstreamRes = await fetch(nextTarget, fetchOpts);
+      if (upstreamRes.status >= 300 && upstreamRes.status < 400) {
+        await upstreamRes.body?.cancel?.().catch(() => {});
+        return textResponse('Upstream redirect refused', 502);
+      }
     }
     if (!upstreamRes.ok) {
       await upstreamRes.body?.cancel?.().catch(() => {});

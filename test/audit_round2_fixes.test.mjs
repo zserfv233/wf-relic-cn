@@ -389,6 +389,46 @@ describe('P2-G & P3-A: Supabase 精确白名单代理 + 图片代理编码/流�
       globalThis.fetch = prevFetch;
     }
   });
+
+  it('图片代理仅允许 cdn.warframestat.us 单跳 301 到 WFCD 官方图床，仍拒绝其他 GitHub 仓库或任意外链跳转', async () => {
+    const prevFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = async (url) => {
+        if (url === 'https://cdn.warframestat.us/img/RelicAxiD.png') {
+          return new Response(null, {
+            status: 301,
+            headers: { location: 'https://raw.githubusercontent.com/wfcd/warframe-items/master/data/img/RelicAxiD.png' }
+          });
+        }
+        if (url === 'https://raw.githubusercontent.com/wfcd/warframe-items/master/data/img/RelicAxiD.png') {
+          return new Response(new Uint8Array([137, 80, 78, 71]), {
+            status: 200,
+            headers: { 'content-type': 'image/png' }
+          });
+        }
+        if (url === 'https://cdn.warframestat.us/img/EvilRepo.png') {
+          return new Response(null, {
+            status: 301,
+            headers: { location: 'https://raw.githubusercontent.com/evil/repo/main/x.png' }
+          });
+        }
+        return new Response('unexpected', { status: 500 });
+      };
+
+      const okRes = await imgOnRequest({
+        request: new Request(`https://wfrelic.xyz/api/img?u=${encodeURIComponent('https://cdn.warframestat.us/img/RelicAxiD.png')}`)
+      });
+      assert.equal(okRes.status, 200);
+      assert.equal(okRes.headers.get('content-type'), 'image/png');
+
+      const badRes = await imgOnRequest({
+        request: new Request(`https://wfrelic.xyz/api/img?u=${encodeURIComponent('https://cdn.warframestat.us/img/EvilRepo.png')}`)
+      });
+      assert.equal(badRes.status, 502);
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
 
 describe('P2-L & P2-M: CI 工作流最小权限与测试门禁 + Worker 同步语义对齐', () => {
