@@ -242,7 +242,7 @@ export function computePrimePlanSummary({
     if (!set) continue;
 
     const craftedStatus = craftedStates?.[id] || '';
-    const isCraftedOrMastered = craftedStatus === 'crafted' || craftedStatus === 'mastered';
+    const isCraftedOrMastered = craftedStatus === 'crafted' || craftedStatus === 'mastered' || craftedStatus === 'xp_done';
 
     let requiredTotalPieces = 0;
     let ownedEffectivePieces = 0;

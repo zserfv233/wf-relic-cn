@@ -198,7 +198,7 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.strictEqual(glaiveRes.targets[0].missingPieces, 1);
     assert.strictEqual(glaiveRes.targets[0].nearComplete, true);
 
-    // 验证标记“已制作”后不再计入缺件
+    // 验证标记“已制作”与“已获得段位”后均不再计入缺件
     const craftedRes = computePrimePlanSummary({
       targetSetIds: ['glaive_prime'],
       setsCatalog: sets,
@@ -207,6 +207,16 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     });
     assert.strictEqual(craftedRes.missingParts.length, 0);
     assert.strictEqual(craftedRes.targets[0].completed, true);
+
+    const xpDoneRes = computePrimePlanSummary({
+      targetSetIds: ['glaive_prime'],
+      setsCatalog: sets,
+      inventorySnapshot: glaiveSnap,
+      craftedStates: { glaive_prime: 'xp_done' }
+    });
+    assert.strictEqual(xpDoneRes.missingParts.length, 0);
+    assert.strictEqual(xpDoneRes.targets[0].completed, true);
+    assert.strictEqual(xpDoneRes.targets[0].craftedStatus, 'xp_done');
 
     // 验证旧版 chatgpt.site 备份 JSON（wf-relic-cn-inventory）无损导入转换
     const legacyJson = {
@@ -224,5 +234,22 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.deepStrictEqual(converted.targetIds, ['glaive_prime', 'nikana_prime']);
     assert.strictEqual(converted.snapshot.entries['item:glaive_prime_blade'].qty, 1);
     assert.strictEqual(converted.snapshot.entries['relic:lith_a1:intact'].qty, 4);
+  });
+
+  it('details.json 包含游戏原版插图、MOD卡面与中文描述，且主程序正确接入', () => {
+    const detailsPath = path.join(ROOT_DIR, 'data/details.json');
+    assert.ok(fs.existsSync(detailsPath), 'data/details.json 必须存在');
+    const details = JSON.parse(fs.readFileSync(detailsPath, 'utf8'));
+    assert.ok(Object.keys(details).length >= 2000, 'details.json 应收录至少 2000 条物品描述与插图');
+    assert.ok(details.lith_a1?.art && details.lith_a1?.description, '遗物应包含插图与说明');
+    assert.ok(details.nikana_prime_blueprint?.art && details.nikana_prime_blueprint?.description, 'Prime 装备应包含成品插图与中文说明');
+    assert.ok(details.serration?.art && Array.isArray(details.serration?.levels) && details.serration.levels.length > 1, 'MOD 应包含卡面与各等级属性');
+    assert.ok(details.arcane_energize?.art && Array.isArray(details.arcane_energize?.levels), '赋能应包含插图与等级效果');
+    assert.ok(details.rifle_riven_mod_veiled?.thumb && details.rifle_riven_mod_veiled?.description, '未开紫卡应包含卡面与说明');
+
+    const appJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app.js'), 'utf8');
+    assert.ok(appJs.includes('renderGameInfoHtml('), '详情弹窗应接入游戏原版插图与描述卡片');
+    assert.ok(appJs.includes('getEquipmentArtworkHtml('), 'Prime 收集计划应接入每件装备单张成品插图');
+    assert.ok(appJs.includes("xp_done: '已获得段位'"), 'Prime 收集计划应支持已获得段位状态');
   });
 });

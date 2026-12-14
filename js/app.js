@@ -65,6 +65,7 @@ const state = {
   mods: [],
   sources: [],
   prices: {},
+  details: {},
   searchIndexData: [],
   catalogLookup: null,
   importMatcher: null,
@@ -144,7 +145,8 @@ const state = {
     arcanes: false,
     mods: false,
     sources: false,
-    searchIndex: false
+    searchIndex: false,
+    details: false
   }
 };
 
@@ -175,7 +177,8 @@ async function ensureDatasetLoaded(key) {
     arcanes: { url: './data/arcanes.json', field: 'arcanes', fallback: [] },
     mods: { url: './data/mods.json', field: 'mods', fallback: [] },
     sources: { url: './data/sources.json', field: 'sources', fallback: [] },
-    searchIndex: { url: './data/search-index.json', field: 'searchIndexData', fallback: [] }
+    searchIndex: { url: './data/search-index.json', field: 'searchIndexData', fallback: [] },
+    details: { url: './data/details.json', field: 'details', fallback: {} }
   };
   const cfg = fileMap[key];
   if (!cfg) return;
@@ -184,7 +187,11 @@ async function ensureDatasetLoaded(key) {
     .then(r => (r.ok ? r.json() : cfg.fallback))
     .catch(() => cfg.fallback)
     .then(data => {
-      state[cfg.field] = Array.isArray(data) ? data : cfg.fallback;
+      if (key === 'details') {
+        state.details = data && typeof data === 'object' ? data : {};
+      } else {
+        state[cfg.field] = Array.isArray(data) ? data : cfg.fallback;
+      }
       state.loadedSets[key] = true;
       if (key === 'arcanes' || key === 'mods') {
         rebuildCatalogIndexes();
@@ -558,6 +565,12 @@ async function init() {
     renderAuthUI();
     handleHashRouting();
     renderCurrentView();
+
+    // 首屏渲染完成后在后台静默加载游戏插图与物品/MOD描述，避免阻塞首屏
+    ensureDatasetLoaded('details').then(() => {
+      if (state.activeView !== 'live') renderCurrentView();
+      if (state.activeModal) reopenActiveModal();
+    });
 
     // 若已登录或已连接同步码，启动后静默拉取合并一次远端最新库存
     if (supabaseClient.isConnected()) {
@@ -1272,9 +1285,12 @@ function renderRelicsView() {
         <div class="relic-card tier-${escapeHtml(r.tier)} ${owned.total > 0 ? 'is-owned' : ''}" data-relic-id="${r.id}">
           <div>
             <div class="card-header">
-              <div class="relic-title-area">
-                <span class="relic-zh-name">${escapeHtml(r.zhName)}</span>
-                <span class="relic-en-name">${escapeHtml(r.name)}</span>
+              <div class="card-title-with-art">
+                ${getArtworkHtml(r.id)}
+                <div class="relic-title-area">
+                  <span class="relic-zh-name">${escapeHtml(r.zhName)}</span>
+                  <span class="relic-en-name">${escapeHtml(r.name)}</span>
+                </div>
               </div>
               <div>${badgeHtml}</div>
             </div>
@@ -1429,9 +1445,12 @@ function renderArcanesView() {
         <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-arcane-id="${arc.slug}">
           <div>
             <div class="card-header">
-              <div class="relic-title-area">
-                <span class="relic-zh-name">${escapeHtml(arc.zhName)}</span>
-                <span class="relic-en-name">${escapeHtml(arc.name)}</span>
+              <div class="card-title-with-art">
+                ${getArtworkHtml(arc.slug)}
+                <div class="relic-title-area">
+                  <span class="relic-zh-name">${escapeHtml(arc.zhName)}</span>
+                  <span class="relic-en-name">${escapeHtml(arc.name)}</span>
+                </div>
               </div>
               <span class="badge badge-gold">
                 最高 R${arc.maxRank}
@@ -1617,9 +1636,12 @@ function renderRivensView() {
         <div class="relic-card tier-riven ${owned.total > 0 ? 'is-owned' : ''}" data-riven-id="${riv.slug}">
           <div>
             <div class="card-header">
-              <div class="relic-title-area">
-                <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
-                <span class="relic-en-name">${escapeHtml(riv.name)}</span>
+              <div class="card-title-with-art">
+                ${getArtworkHtml(riv.slug)}
+                <div class="relic-title-area">
+                  <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
+                  <span class="relic-en-name">${escapeHtml(riv.name)}</span>
+                </div>
               </div>
               <span class="badge badge-unlisted">
                 未开紫卡
@@ -1780,9 +1802,12 @@ function renderModsView() {
         <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-mod-id="${m.slug}">
           <div>
             <div class="card-header">
-              <div class="relic-title-area">
-                <span class="relic-zh-name">${escapeHtml(m.zhName)}</span>
-                <span class="relic-en-name">${escapeHtml(m.name)}</span>
+              <div class="card-title-with-art">
+                ${getArtworkHtml(m.slug)}
+                <div class="relic-title-area">
+                  <span class="relic-zh-name">${escapeHtml(m.zhName)}</span>
+                  <span class="relic-en-name">${escapeHtml(m.name)}</span>
+                </div>
               </div>
               <span class="badge badge-info">
                 R${m.maxRank}
@@ -2388,6 +2413,76 @@ async function handleScreenshotFiles(files) {
    Modals (遗物/物品/赋能/紫卡/Mod/来源 弹窗详情)
    ========================================================================== */
 
+function cleanGameText(raw = '') {
+  return String(raw || '')
+    .replace(/<DT_[A-Z0-9_]+>/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+function getArtworkUrls(entry, { large = false, preferCdnArt = false } = {}) {
+  if (!entry || typeof entry !== 'object') return [];
+  const file = large ? (entry.icon || entry.thumb) : (entry.thumb || entry.icon);
+  const marketUrl = file ? `https://warframe.market/static/assets/${file}` : '';
+  const cdnUrl = entry.art ? `https://cdn.warframestat.us/img/${encodeURIComponent(entry.art)}` : '';
+  return (preferCdnArt ? [cdnUrl, marketUrl] : [marketUrl, cdnUrl]).filter(Boolean);
+}
+
+function getArtworkHtml(key, { large = false, extraClass = '', preferCdnArt = false } = {}) {
+  const entry = state.details?.[key];
+  const urls = getArtworkUrls(entry, { large, preferCdnArt });
+  if (!urls.length) return '';
+  return `<img class="game-art ${large ? 'game-large' : ''} ${extraClass}" loading="lazy" decoding="async" alt="" src="${escapeHtml(urls[0])}" data-backup="${escapeHtml(urls[1] || '')}">`;
+}
+
+function getEquipmentArtworkHtml(set) {
+  if (!set || !state.details) return '';
+  const candidates = [
+    `${set.id}_blueprint`,
+    ...(set.parts || []).map(p => p.marketSlug || p.itemKey)
+  ];
+  for (const key of candidates) {
+    const entry = state.details[key];
+    if (entry && (entry.art || entry.icon || entry.thumb)) {
+      return getArtworkHtml(key, { large: false, extraClass: 'equipment-art', preferCdnArt: true });
+    }
+  }
+  return '';
+}
+
+function renderGameInfoHtml(key) {
+  const entry = state.details?.[key];
+  if (!entry) return '';
+  const levels = Array.isArray(entry.levels) ? entry.levels : [];
+  const mainText = cleanGameText(levels.length ? levels[levels.length - 1] : (entry.description || ''));
+  const artHtml = getArtworkHtml(key, { large: true, preferCdnArt: Boolean(entry.art) });
+  if (!mainText && !artHtml) return '';
+
+  const heading = [entry.compat, levels.length ? `满级效果 (Rank ${levels.length - 1})` : '游戏内说明'].filter(Boolean).join(' · ');
+  const levelsHtml = levels.length > 1
+    ? `
+      <details class="game-levels-details">
+        <summary>查看各等级属性 (${levels.length} 档)</summary>
+        <div class="game-levels-list">
+          ${levels.map((eff, idx) => `<p><strong>${idx} 级：</strong>${escapeHtml(cleanGameText(eff))}</p>`).join('')}
+        </div>
+      </details>
+    `
+    : '';
+
+  return `
+    <section class="game-info">
+      ${artHtml}
+      <div class="game-info-body">
+        <strong>${escapeHtml(heading)}</strong>
+        ${mainText ? `<p>${escapeHtml(mainText)}</p>` : ''}
+        ${levelsHtml}
+      </div>
+    </section>
+  `;
+}
+
 /**
  * 弹窗头部快捷操作栏：直达 Warframe.Market 挂单 + 一键复制中/英文名
  */
@@ -2577,6 +2672,7 @@ export function openRelicModal(relicId) {
     : '';
 
   elements.modalBodyContent.innerHTML = `
+    ${renderGameInfoHtml(relic.id)}
     ${relicInvBarHtml}
     ${alertBanner}
 
@@ -2695,6 +2791,7 @@ export function openItemModal(itemKey) {
   }).join('');
 
   elements.modalBodyContent.innerHTML = `
+    ${renderGameInfoHtml(item.marketSlug || itemKey)}
     <div class="modal-inv-bar">
       <span class="modal-inv-bar-label">🎒 我的部件库存：</span>
       <div class="modal-inv-variants">
@@ -2799,6 +2896,7 @@ export function openArcaneModal(slug) {
   bindModalActionButtons(elements.modalHeaderContent);
 
   elements.modalBodyContent.innerHTML = `
+    ${renderGameInfoHtml(arc.slug)}
     <div class="modal-inv-bar">
       <span class="modal-inv-bar-label">🎒 我的赋能库存：</span>
       <div class="modal-inv-variants">
@@ -2889,6 +2987,7 @@ export function openRivenModal(slug) {
   bindModalActionButtons(elements.modalHeaderContent);
 
   elements.modalBodyContent.innerHTML = `
+    ${renderGameInfoHtml(riv.slug)}
     <div class="modal-inv-bar">
       <span class="modal-inv-bar-label">🎒 我的未开紫卡库存：</span>
       <div class="qty-stepper">
@@ -2963,6 +3062,7 @@ export function openModModal(slug) {
   bindModalActionButtons(elements.modalHeaderContent);
 
   elements.modalBodyContent.innerHTML = `
+    ${renderGameInfoHtml(mod.slug)}
     <div class="modal-inv-bar">
       <span class="modal-inv-bar-label">🎒 我的 Mod 库存：</span>
       <div class="modal-inv-variants">
@@ -3533,39 +3633,47 @@ function renderPrimePlanner() {
       </div>
     `;
   } else {
-    const craftedLabel = { '': '收集', crafted: '已制作', mastered: '已满级' };
+    const craftedLabel = { '': '收集', crafted: '已制作', mastered: '已满级', xp_done: '已获得段位' };
     elements.plannerTargetsGrid.innerHTML = summary.targets.map(set => {
       const pct = set.totalCount > 0 ? Math.round((set.ownedCount / set.totalCount) * 100) : 0;
-      const statusText = set.craftedStatus === 'mastered'
-        ? '已满级'
-        : (set.craftedStatus === 'crafted' ? '已制作' : (set.completed ? '部件已齐' : `${set.ownedCount}/${set.totalCount} · 缺 ${set.missingPieces} 件`));
+      const statusText = set.craftedStatus === 'xp_done'
+        ? '已获得段位经验'
+        : (set.craftedStatus === 'mastered'
+          ? '已满级'
+          : (set.craftedStatus === 'crafted' ? '已制作' : (set.completed ? '部件已齐' : `${set.ownedCount}/${set.totalCount} · 缺 ${set.missingPieces} 件`)));
+      const equipArtHtml = getEquipmentArtworkHtml(set);
       return `
-        <div class="planner-target-card ${set.completed ? 'is-complete' : (set.nearComplete ? 'is-near' : '')}">
-          <div class="planner-target-head">
-            <div>
-              <strong>${escapeHtml(set.nameZh)}</strong>
-              <span class="planner-target-en">${escapeHtml(set.nameEn)}</span>
-            </div>
-            <div class="planner-target-right">
-              <button type="button" class="planner-status-btn status-${set.craftedStatus || 'collecting'}" data-planner-craft="${escapeHtml(set.id)}" title="点击切换：收集 → 已制作 → 已满级（标记后不再计入缺件）">
-                ${craftedLabel[set.craftedStatus || ''] || '收集'}
-              </button>
-              <span class="planner-progress-text ${set.completed ? 'done' : (set.nearComplete ? 'near' : '')}">
-                ${statusText}
-              </span>
-              ${set.isExplicitTarget ? `<button type="button" class="planner-remove-btn" data-planner-remove="${escapeHtml(set.id)}" title="移出手动目标">×</button>` : ''}
-            </div>
-          </div>
-          <div class="planner-progress-track"><div class="planner-progress-fill" style="width:${pct}%"></div></div>
-          <div class="planner-parts-row">
-            ${set.parts.map(p => `
-              <div class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} ☿` : ''}（点击数字可直接修改库存数量）">
-                <span class="planner-part-label">${escapeHtml(p.partLabel)}</span>
-                <input type="number" class="planner-qty-input" min="0" max="999" value="${p.qty}" data-planner-part-qty="${escapeHtml(p.itemKey)}" aria-label="${escapeHtml(p.zhName)} 拥有数量">
-                <span class="planner-req-sep">/${p.requiredCount}</span>
-                ${p.price !== null ? `<small>${p.price}☿</small>` : ''}
+        <div class="planner-target-card ${set.completed ? 'is-complete' : (set.nearComplete ? 'is-near' : '')} ${equipArtHtml ? 'has-art' : ''}">
+          <div class="planner-card-shell">
+            ${equipArtHtml ? `<div class="planner-art-box">${equipArtHtml}</div>` : ''}
+            <div class="planner-card-main">
+              <div class="planner-target-head">
+                <div class="planner-target-title">
+                  <strong>${escapeHtml(set.nameZh)}</strong>
+                  <span class="planner-target-en">${escapeHtml(set.nameEn)}</span>
+                </div>
+                <div class="planner-target-right">
+                  <button type="button" class="planner-status-btn status-${set.craftedStatus || 'collecting'}" data-planner-craft="${escapeHtml(set.id)}" title="点击切换：收集 → 已制作 → 已满级 → 已获得段位（标记后不再计入缺件）">
+                    ${craftedLabel[set.craftedStatus || ''] || '收集'}
+                  </button>
+                  <span class="planner-progress-text ${set.completed ? 'done' : (set.nearComplete ? 'near' : '')}">
+                    ${statusText}
+                  </span>
+                  ${set.isExplicitTarget ? `<button type="button" class="planner-remove-btn" data-planner-remove="${escapeHtml(set.id)}" title="移出手动目标">×</button>` : ''}
+                </div>
               </div>
-            `).join('')}
+              <div class="planner-progress-track"><div class="planner-progress-fill" style="width:${pct}%"></div></div>
+              <div class="planner-parts-row">
+                ${set.parts.map(p => `
+                  <div class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} ☿` : ''}（点击数字可直接修改库存数量）">
+                    <span class="planner-part-label">${escapeHtml(p.partLabel)}</span>
+                    <input type="number" class="planner-qty-input" min="0" max="999" value="${p.qty}" data-planner-part-qty="${escapeHtml(p.itemKey)}" aria-label="${escapeHtml(p.zhName)} 拥有数量">
+                    <span class="planner-req-sep">/${p.requiredCount}</span>
+                    ${p.price !== null ? `<small>${p.price}☿</small>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -3624,7 +3732,8 @@ function renderPrimePlanner() {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-planner-craft');
       const cur = state.primeCraftedStates[id] || '';
-      const next = cur === '' ? 'crafted' : (cur === 'crafted' ? 'mastered' : '');
+      const cycle = { '': 'crafted', crafted: 'mastered', mastered: 'xp_done', xp_done: '' };
+      const next = cycle[cur] ?? '';
       if (next) state.primeCraftedStates[id] = next;
       else delete state.primeCraftedStates[id];
       savePrimeCraftedStates();
@@ -3665,6 +3774,8 @@ function openPlannerPopoutWindow() {
     targetSetIds: state.primePlanTargets,
     setsCatalog: state.primeSetsCatalog,
     inventorySnapshot: state.inventorySnapshot,
+    craftedStates: state.primeCraftedStates,
+    showOwnedAuto: state.plannerShowOwnedAuto,
     prices: state.prices,
     priceType: state.currentPriceType
   });
@@ -4204,6 +4315,8 @@ function setupEventListeners() {
         targetSetIds: state.primePlanTargets,
         setsCatalog: state.primeSetsCatalog,
         inventorySnapshot: state.inventorySnapshot,
+        craftedStates: state.primeCraftedStates,
+        showOwnedAuto: state.plannerShowOwnedAuto,
         prices: state.prices,
         priceType: state.currentPriceType
       });
@@ -4607,6 +4720,20 @@ function setupEventListeners() {
       syncManager.syncNow({ pushIfNew: true }).catch(() => {});
     }
   });
+
+  // 游戏原版插图双源自动降级（WFM 静态资源 <-> WarframeStat CDN，两源都不可达时优雅隐藏）
+  document.addEventListener('error', (event) => {
+    const img = event.target;
+    if (!img || !img.classList || !img.classList.contains('game-art')) return;
+    if (img.dataset.backup) {
+      img.src = img.dataset.backup;
+      delete img.dataset.backup;
+    } else {
+      img.hidden = true;
+      const artBox = img.closest('.planner-art-box');
+      if (artBox) artBox.hidden = true;
+    }
+  }, true);
 }
 
 /**
