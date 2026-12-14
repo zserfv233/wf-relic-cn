@@ -983,6 +983,11 @@ function updateStatsBar() {
   if (elements.rivenPillCount) elements.rivenPillCount.textContent = state.rivens.length;
 }
 
+function isEdgeProxyHost() {
+  if (typeof window === 'undefined' || !window.location?.hostname) return false;
+  return !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/i.test(window.location.hostname);
+}
+
 /**
  * 后台轻量拉取瓦奇娅（Prime 重生）与虚空商人当前在售遗物，用于实时核验限时复刻
  */
@@ -993,10 +998,24 @@ async function fetchLiveVendorRelics() {
     return m ? `${m[1].toLowerCase()} ${m[2].toLowerCase()}` : '';
   };
 
+  const fetchJsonWithEdge = async (edgeTarget, directUrl) => {
+    if (isEdgeProxyHost()) {
+      try {
+        const edgeRes = await fetch(`./api/live?target=${encodeURIComponent(edgeTarget)}`);
+        if (edgeRes.ok) return await edgeRes.json();
+      } catch {}
+    }
+    try {
+      const res = await fetch(directUrl);
+      if (res.ok) return await res.json();
+    } catch {}
+    return null;
+  };
+
   try {
     const [varziaRes, baroRes] = await Promise.all([
-      fetch('https://api.warframestat.us/pc/vaultTrader').then(r => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('https://api.warframestat.us/pc/voidTrader').then(r => (r.ok ? r.json() : null)).catch(() => null)
+      fetchJsonWithEdge('vaultTrader', 'https://api.warframestat.us/pc/vaultTrader'),
+      fetchJsonWithEdge('voidTrader', 'https://api.warframestat.us/pc/voidTrader')
     ]);
 
     for (const item of (varziaRes?.inventory || [])) {
@@ -2592,7 +2611,14 @@ function getArtworkUrls(entry, { large = false, preferCdnArt = false } = {}) {
   const file = large ? (entry.icon || entry.thumb) : (entry.thumb || entry.icon);
   const marketUrl = file ? `https://warframe.market/static/assets/${file}` : '';
   const cdnUrl = entry.art ? `https://cdn.warframestat.us/img/${encodeURIComponent(entry.art)}` : '';
-  return (preferCdnArt ? [cdnUrl, marketUrl] : [marketUrl, cdnUrl]).filter(Boolean);
+  const raw = (preferCdnArt ? [cdnUrl, marketUrl] : [marketUrl, cdnUrl]).filter(Boolean);
+  if (!raw.length) return [];
+  if (isEdgeProxyHost()) {
+    const proxiedPrimary = `./api/img?u=${encodeURIComponent(raw[0])}`;
+    const proxiedSecondary = raw[1] ? `./api/img?u=${encodeURIComponent(raw[1])}` : raw[0];
+    return [proxiedPrimary, proxiedSecondary];
+  }
+  return raw;
 }
 
 function getArtworkHtml(key, { large = false, extraClass = '', preferCdnArt = false } = {}) {

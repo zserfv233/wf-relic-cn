@@ -719,7 +719,20 @@ function renderWorld(data) {
  * 当站点无同源 /api/world 后端（如纯静态 GitHub Pages）时，降级至公开 CORS Worldstate 接口
  */
 async function fetchFallbackWorld(signal) {
-  const res = await fetch('https://api.warframestat.us/pc/', { signal, cache: 'no-store' });
+  const canUseEdge = typeof window !== 'undefined' && window.location?.hostname &&
+    !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/i.test(window.location.hostname);
+  let res = null;
+  if (canUseEdge) {
+    try {
+      const edgeRes = await fetch('./api/live?target=pc', { signal, cache: 'no-store' });
+      if (edgeRes.ok) res = edgeRes;
+    } catch {
+      // ignore and fall back to direct API
+    }
+  }
+  if (!res) {
+    res = await fetch('https://api.warframestat.us/pc/', { signal, cache: 'no-store' });
+  }
   if (!res.ok) throw new Error('fallback worldstate failed');
   const raw = await res.json();
 

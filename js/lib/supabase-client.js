@@ -109,6 +109,7 @@ export class SupabaseInventoryClient {
     this.lastError = '';
     this._syncTimer = null;
     this._syncInFlight = null;
+    this._edgeProxyDisabled = false;
 
     if (!this.isConfigured()) {
       this.status = 'unconfigured';
@@ -194,6 +195,27 @@ export class SupabaseInventoryClient {
     return headers;
   }
 
+  _canUseEdgeProxy() {
+    if (this._edgeProxyDisabled || this.overrideUrl) return false;
+    if (typeof window === 'undefined' || !window.location?.hostname) return false;
+    return !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/i.test(window.location.hostname);
+  }
+
+  async _fetchSupabase(subPath, init) {
+    if (this._canUseEdgeProxy()) {
+      try {
+        const proxyRes = await this.fetch(`${window.location.origin}/api/supabase${subPath}`, init);
+        if (proxyRes.status !== 404 && proxyRes.status !== 405) {
+          return proxyRes;
+        }
+        this._edgeProxyDisabled = true;
+      } catch {
+        this._edgeProxyDisabled = true;
+      }
+    }
+    return this.fetch(`${this.getUrl()}${subPath}`, init);
+  }
+
   async _parseResponse(res) {
     const text = await res.text();
     if (!text) return {};
@@ -215,7 +237,7 @@ export class SupabaseInventoryClient {
     if (!cleanEmail || !cleanEmail.includes('@')) throw new Error('请输入有效的邮箱地址');
     if (!password || password.length < 6) throw new Error('密码长度至少需要 6 位');
 
-    const res = await this.fetch(`${this.getUrl()}/auth/v1/signup`, {
+    const res = await this._fetchSupabase('/auth/v1/signup', {
       method: 'POST',
       headers: this._headers(),
       body: JSON.stringify({ email: cleanEmail, password })
@@ -249,7 +271,7 @@ export class SupabaseInventoryClient {
     if (!cleanEmail || !cleanEmail.includes('@')) throw new Error('请输入有效的邮箱地址');
     if (!password) throw new Error('请输入密码');
 
-    const res = await this.fetch(`${this.getUrl()}/auth/v1/token?grant_type=password`, {
+    const res = await this._fetchSupabase('/auth/v1/token?grant_type=password', {
       method: 'POST',
       headers: this._headers(),
       body: JSON.stringify({ email: cleanEmail, password })
@@ -288,7 +310,7 @@ export class SupabaseInventoryClient {
     }
     if (!this.session.refreshToken) return this.session.accessToken;
 
-    const res = await this.fetch(`${this.getUrl()}/auth/v1/token?grant_type=refresh_token`, {
+    const res = await this._fetchSupabase('/auth/v1/token?grant_type=refresh_token', {
       method: 'POST',
       headers: this._headers(),
       body: JSON.stringify({ refresh_token: this.session.refreshToken })
@@ -309,7 +331,7 @@ export class SupabaseInventoryClient {
     clearTimeout(this._syncTimer);
     if (this.session?.accessToken && this.isConfigured()) {
       try {
-        await this.fetch(`${this.getUrl()}/auth/v1/logout`, {
+        await this._fetchSupabase('/auth/v1/logout', {
           method: 'POST',
           headers: this._headers(this.session.accessToken)
         });
@@ -408,8 +430,8 @@ export class SupabaseInventoryClient {
     const localTargets = this.getLocalPrimeTargets ? this.getLocalPrimeTargets() : [];
 
     // 1. 拉取远端记录
-    const getRes = await this.fetch(
-      `${this.getUrl()}/rest/v1/user_inventories?user_id=eq.${encodeURIComponent(userId)}&select=snapshot,prime_targets,updated_at`,
+    const getRes = await this._fetchSupabase(
+      `/rest/v1/user_inventories?user_id=eq.${encodeURIComponent(userId)}&select=snapshot,prime_targets,updated_at`,
       { method: 'GET', headers: this._headers(token) }
     );
     const rows = await this._parseResponse(getRes);
@@ -441,8 +463,8 @@ export class SupabaseInventoryClient {
 
     // 2. 写回合并后的最新数据
     if (pushIfNew || remoteRow) {
-      const putRes = await this.fetch(
-        `${this.getUrl()}/rest/v1/user_inventories?on_conflict=user_id`,
+      const putRes = await this._fetchSupabase(
+        '/rest/v1/user_inventories?on_conflict=user_id',
         {
           method: 'POST',
           headers: {
@@ -473,7 +495,7 @@ export class SupabaseInventoryClient {
     const localTargets = this.getLocalPrimeTargets ? this.getLocalPrimeTargets() : [];
 
     // 1. 通过安全 RPC 读取
-    const getRes = await this.fetch(`${this.getUrl()}/rest/v1/rpc/get_code_inventory`, {
+    const getRes = await this._fetchSupabase('/rest/v1/rpc/get_code_inventory', {
       method: 'POST',
       headers: this._headers(),
       body: JSON.stringify({
@@ -509,7 +531,7 @@ export class SupabaseInventoryClient {
 
     // 2. 通过安全 RPC 写回合并结果
     if (pushIfNew || remote?.exists) {
-      const upRes = await this.fetch(`${this.getUrl()}/rest/v1/rpc/upsert_code_inventory`, {
+      const upRes = await this._fetchSupabase('/rest/v1/rpc/upsert_code_inventory', {
         method: 'POST',
         headers: this._headers(),
         body: JSON.stringify({
