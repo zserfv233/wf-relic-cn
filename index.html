@@ -358,8 +358,8 @@
               <p>直接点部件里的数字改库存，或在下方<strong>粘贴游戏仓库截图</strong>自动识别。点装备右上角按钮可切换<strong>收集 → 已制作 → 已满级 → 已获得段位</strong>，已做装备不再算缺件。</p>
             </div>
             <div class="guide-step-card">
-              <div class="guide-step-head"><span class="guide-step-badge">4</span><strong>电脑 / 手机免注册同步</strong></div>
-              <p>数据默认存在本机，无需注册。想在手机看时，点右上角「<strong>同步库存</strong>」→「<strong>一键复制同步链接</strong>」发到微信/QQ，<strong>手机点开链接自动合并全部库存</strong>！</p>
+              <div class="guide-step-head"><span class="guide-step-badge">4</span><strong>电脑 / 手机 16 位短码实时同步</strong></div>
+              <p>免注册直接用！点右上角「<strong>同步库存</strong>」→「<strong>一键生成 16 位同步码</strong>」，把码记下来在手机输入，之后电脑和手机修改库存都会<strong>自动实时云同步</strong>，清理浏览器也不丢！</p>
             </div>
           </div>
         </div>
@@ -424,25 +424,24 @@
 
       <!-- 3. Unified Cloud Sync Hub & Screenshot/Text Import Hub (Each Collapsible) -->
       <div class="inv-hub-grid">
-        <!-- Left Hub: Simple Cross-Device Sync & Backup -->
+        <!-- Left Hub: Ultra-Simple 16-Digit Sync Code & Backup -->
         <details class="hub-card collapsible-module" id="sync-hub-card" open data-collapse-key="inv-sync">
           <summary class="module-summary">
             <div class="module-summary-left">
               <span class="module-chevron" aria-hidden="true"></span>
-              <span class="module-title">手机 / 电脑同步 & 备份</span>
+              <span class="module-title">16 位同步码 · 手机电脑实时同步</span>
             </div>
-            <span class="module-summary-hint">本机自动保存 · 免注册一键传手机</span>
+            <span class="module-summary-hint">免注册 · 改一次电脑手机自动变</span>
           </summary>
           <div class="module-body">
-            <!-- Step 1: One-click share to another device -->
+            <!-- Primary Status & Quick Actions -->
             <div class="sync-quick-local">
               <div class="sync-quick-local-info">
-                <strong id="inv-account-summary-title">本机已自动保存，无需注册</strong>
-                <span id="inv-account-summary-desc">点「复制同步链接」发到微信/QQ，在手机上点开即可直接看到全部库存与收集进度。</span>
+                <strong id="inv-account-summary-title">本机已自动保存，开启同步码可多端实时同步</strong>
+                <span id="inv-account-summary-desc">输入同一个 16 位同步码（WF-XXXX-...），电脑和手机修改库存自动同步，清浏览器也不丢。</span>
               </div>
               <div class="backup-file-row">
-                <button type="button" id="btn-inv-copy-sync-link" class="btn btn-xs btn-gold">一键复制同步链接</button>
-                <button type="button" id="btn-inv-copy-sync-token" class="btn btn-xs btn-cyan">复制同步口令</button>
+                <button type="button" id="btn-open-auth-modal" class="btn btn-xs btn-gold">打开 16 位同步码</button>
                 <button type="button" id="btn-export-json" class="btn btn-xs btn-outline">导出 JSON</button>
                 <label class="btn btn-xs btn-outline file-btn-label">
                   导入 JSON
@@ -451,31 +450,44 @@
               </div>
             </div>
 
-            <!-- Step 2: Receive from another device -->
+            <!-- Inline 16-Digit Sync Code Box (Zero Friction) -->
             <div class="quick-sync-receive-box">
-              <label class="form-label" for="input-inv-quick-sync">收到同步链接或口令？粘贴即可导入并合并</label>
+              <label class="form-label" for="input-inv-code-direct">已有 16 位同步码？输入后直接看库存（或点右侧一键生成）</label>
               <div class="sync-connect-form">
                 <input
                   type="text"
-                  id="input-inv-quick-sync"
+                  id="input-inv-code-direct"
                   class="input-control code-font"
-                  placeholder="粘贴同步链接或 WFS1... 口令"
+                  placeholder="WF-XXXX-XXXX-XXXX-XXXX"
                   autocomplete="off"
                   spellcheck="false"
                 >
-                <button type="button" id="btn-inv-apply-quick-sync" class="btn btn-gold">立即同步</button>
+                <button type="button" id="btn-inv-code-connect" class="btn btn-gold">连接同步码</button>
+                <button type="button" id="btn-inv-code-create" class="btn btn-cyan">生成新码</button>
               </div>
             </div>
 
-            <!-- Collapsed Advanced Cloud Options (Hidden from newcomers by default) -->
+            <!-- Collapsed Alternative & Advanced Sync Options -->
             <details class="hub-details" id="sync-advanced-details">
-              <summary>进阶：自动实时云同步设置（普通玩家无需配置）</summary>
+              <summary>其他方式：免云端同步链接 / 口令 / 进阶设置</summary>
               <div class="hub-details-body">
-                <div style="margin-bottom: 0.7rem;">
-                  <button type="button" id="btn-open-auth-modal" class="btn btn-xs btn-outline">打开同步与账号弹窗</button>
+                <div class="backup-file-row" style="margin-bottom: 0.7rem;">
+                  <button type="button" id="btn-inv-copy-sync-link" class="btn btn-xs btn-outline">复制免云端同步链接</button>
+                  <button type="button" id="btn-inv-copy-sync-token" class="btn btn-xs btn-outline">复制同步口令</button>
+                </div>
+                <div class="sync-connect-form" style="margin-bottom: 0.8rem;">
+                  <input
+                    type="text"
+                    id="input-inv-quick-sync"
+                    class="input-control code-font"
+                    placeholder="粘贴同步链接或 WFS1... 口令"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <button type="button" id="btn-inv-apply-quick-sync" class="btn btn-sm btn-outline">导入链接</button>
                 </div>
 
-                <!-- Disconnected State -->
+                <!-- Disconnected State (Legacy Gist/Worker) -->
                 <div id="sync-setup-view" class="sync-view-box">
                   <div class="form-group">
                     <label class="form-label" for="input-gist-token">GitHub 私密 Gist 同步（可选）</label>
@@ -491,7 +503,7 @@
                     </div>
                   </div>
 
-                  <div class="sync-divider"><span>或连接已有恢复码 / Worker 节点</span></div>
+                  <div class="sync-divider"><span>或连接自建 Worker 恢复码</span></div>
                   <div class="sync-connect-form">
                     <input
                       type="text"
@@ -505,11 +517,11 @@
                   </div>
                 </div>
 
-                <!-- Connected State -->
+                <!-- Connected State (Legacy Gist/Worker) -->
                 <div id="sync-connected-view" class="sync-view-box" style="display: none;">
                   <div class="recovery-code-box">
                     <div class="recovery-code-label">
-                      <span>云同步恢复码</span>
+                      <span>自建节点恢复码</span>
                       <button type="button" id="btn-toggle-code-mask" class="btn-text-link">显示完整</button>
                     </div>
                     <div class="recovery-code-display-row">
@@ -812,138 +824,117 @@
     </div>
   </div>
 
-  <!-- Simple Cross-Device Sync Modal (Zero-Config for Newcomers) -->
+  <!-- Ultra-Simple 16-Digit Sync Code Modal -->
   <div id="auth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="modal-content auth-modal-content">
       <div class="modal-header">
         <div>
-          <h2 id="auth-modal-title" class="auth-modal-title">手机 / 电脑同步库存</h2>
-          <p class="auth-modal-sub">无需注册账号！本机已自动保存，复制链接发到微信/QQ 即可在另一台设备打开</p>
+          <h2 id="auth-modal-title" class="auth-modal-title">16 位同步码 · 手机电脑实时同步</h2>
+          <p class="auth-modal-sub">免注册直接用！手机和电脑输入同一个 16 位同步码，改库存自动云端同步，清浏览器也不丢</p>
         </div>
         <button id="auth-modal-close-btn" class="modal-close-btn" type="button" aria-label="关闭同步窗口">×</button>
       </div>
       <div class="modal-body auth-modal-body">
-        <!-- Primary Newcomer-Friendly Flow -->
-        <div id="quick-sync-modal-pane" class="quick-sync-modal-pane">
-          <div class="quick-sync-card">
-            <div class="quick-sync-step-head">
-              <span class="quick-sync-step-num">1</span>
-              <div>
-                <strong>把本机库存发给手机 / 另一台电脑</strong>
-                <p>将当前库存和 Prime 收集进度打包成一条链接，发到微信/QQ 点开即可自动同步。</p>
-              </div>
+        <!-- Active Session View (Connected) -->
+        <div id="auth-active-view" class="auth-active-box" style="display: none;">
+          <div class="auth-active-badge" id="auth-active-badge">✓ 云端实时同步已开启</div>
+          <div class="auth-active-identity" id="auth-active-identity">-</div>
+          <div class="auth-active-meta" id="auth-active-meta">电脑与手机修改库存后将自动同步</div>
+          <div class="auth-active-code-row" id="auth-active-code-row" style="display: none;">
+            <code id="auth-active-code-val" class="recovery-code-value"></code>
+            <button type="button" id="btn-auth-copy-code" class="btn btn-xs btn-gold">复制 16 位同步码</button>
+          </div>
+          <div class="auth-active-actions">
+            <button type="button" id="btn-auth-goto-inventory" class="btn btn-sm btn-gold">查看我的库存</button>
+            <button type="button" id="btn-auth-sync-now" class="btn btn-sm btn-outline">立即同步</button>
+            <button type="button" id="btn-auth-signout" class="btn btn-sm btn-danger-ghost">更换 / 断开</button>
+          </div>
+        </div>
+
+        <!-- Default Newcomer View: 16-Digit Sync Code First, Optional Email Tab -->
+        <div id="auth-guest-view">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab-btn active" data-auth-tab="code" role="tab" aria-selected="true">16 位同步码（推荐·免注册）</button>
+            <button type="button" class="auth-tab-btn" data-auth-tab="account" role="tab" aria-selected="false">邮箱密码登录</button>
+          </div>
+
+          <!-- Default Tab: 16-Digit Sync Code -->
+          <div id="auth-code-pane" class="auth-pane">
+            <div class="form-group">
+              <label class="form-label" for="auth-code-input">输入你的 16 位同步码</label>
+              <input type="text" id="auth-code-input" class="input-control code-font" placeholder="WF-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+              <p class="form-hint">已有同步码直接粘贴并点金色按钮；第一次使用点右边青色按钮，1 秒生成专属 16 位同步码。</p>
             </div>
-            <div class="quick-sync-btn-row">
-              <button type="button" id="btn-modal-copy-sync-link" class="btn btn-gold">一键复制同步链接</button>
-              <button type="button" id="btn-modal-copy-sync-token" class="btn btn-outline">复制同步口令</button>
+            <div class="auth-submit-row">
+              <button type="button" id="btn-auth-code-connect" class="btn btn-gold">输入同步码看库存</button>
+              <button type="button" id="btn-auth-code-create" class="btn btn-cyan">一键生成我的 16 位同步码</button>
             </div>
           </div>
 
-          <div class="quick-sync-card">
-            <div class="quick-sync-step-head">
-              <span class="quick-sync-step-num">2</span>
-              <div>
-                <strong>从另一台设备接收库存</strong>
-                <p>把收到的同步链接或 <code>WFS1...</code> 口令粘贴到下方，点一下即可合并到本机。</p>
-              </div>
+          <!-- Optional Tab: Email & Password -->
+          <form id="auth-account-form" class="auth-pane" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="auth-email">邮箱账号</label>
+              <input type="email" id="auth-email" class="input-control" placeholder="输入你的邮箱（如 tenno@example.com）" autocomplete="email" required>
             </div>
-            <div class="sync-connect-form">
-              <input
-                type="text"
-                id="input-modal-quick-sync"
-                class="input-control code-font"
-                placeholder="粘贴同步链接或同步口令..."
-                autocomplete="off"
-                spellcheck="false"
-              >
-              <button type="button" id="btn-modal-apply-quick-sync" class="btn btn-cyan">同步到本机</button>
+            <div class="form-group">
+              <label class="form-label" for="auth-password">密码（至少 6 位）</label>
+              <input type="password" id="auth-password" class="input-control" placeholder="输入密码" autocomplete="current-password" minlength="6" required>
             </div>
-          </div>
-
-          <div class="quick-sync-file-bar">
-            <span>本地文件备份（兼容旧版库存 JSON）：</span>
-            <div class="quick-sync-file-actions">
-              <button type="button" id="btn-modal-export-json" class="btn btn-xs btn-outline">导出备份</button>
-              <button type="button" id="btn-modal-import-json" class="btn btn-xs btn-outline">导入备份</button>
+            <div class="auth-submit-row">
+              <button type="submit" id="btn-auth-signin" class="btn btn-gold">登录并查看库存</button>
+              <button type="button" id="btn-auth-signup" class="btn btn-cyan">注册新账号</button>
             </div>
-          </div>
+          </form>
         </div>
 
         <div id="auth-modal-feedback" class="auth-feedback" style="display: none;" role="status"></div>
 
-        <!-- Collapsed Cloud Account / Admin Setup (Never auto-opened for newcomers) -->
+        <!-- Collapsed Secondary Backup & Offline Link Share -->
         <details id="auth-cloud-advanced-details" class="hub-details">
-          <summary>进阶：云端账号登录 / 站长配置（普通玩家无需操作）</summary>
+          <summary>其他方式：本地 JSON 备份 / 一次性分享链接</summary>
           <div class="hub-details-body">
-            <!-- Active Session View -->
-            <div id="auth-active-view" class="auth-active-box" style="display: none;">
-              <div class="auth-active-badge" id="auth-active-badge">已登录</div>
-              <div class="auth-active-identity" id="auth-active-identity">-</div>
-              <div class="auth-active-meta" id="auth-active-meta">云同步已开启</div>
-              <div class="auth-active-code-row" id="auth-active-code-row" style="display: none;">
-                <code id="auth-active-code-val" class="recovery-code-value"></code>
-                <button type="button" id="btn-auth-copy-code" class="btn btn-xs btn-gold">复制同步码</button>
-              </div>
-              <div class="auth-active-actions">
-                <button type="button" id="btn-auth-goto-inventory" class="btn btn-sm btn-gold">查看我的库存</button>
-                <button type="button" id="btn-auth-sync-now" class="btn btn-sm btn-outline">立即同步</button>
-                <button type="button" id="btn-auth-signout" class="btn btn-sm btn-danger-ghost">退出登录 / 断开</button>
-              </div>
-            </div>
-
-            <!-- Logged-Out Dual Entry View -->
-            <div id="auth-guest-view">
-              <div class="auth-tabs" role="tablist">
-                <button type="button" class="auth-tab-btn active" data-auth-tab="account" role="tab" aria-selected="true">邮箱密码登录</button>
-                <button type="button" class="auth-tab-btn" data-auth-tab="code" role="tab" aria-selected="false">云端短码直连</button>
+            <div id="quick-sync-modal-pane" class="quick-sync-modal-pane">
+              <div class="quick-sync-file-bar">
+                <span>本地文件备份（兼容旧版库存 JSON）：</span>
+                <div class="quick-sync-file-actions">
+                  <button type="button" id="btn-modal-export-json" class="btn btn-xs btn-outline">导出备份</button>
+                  <button type="button" id="btn-modal-import-json" class="btn btn-xs btn-outline">导入备份</button>
+                </div>
               </div>
 
-              <!-- Tab 1: Email & Password -->
-              <form id="auth-account-form" class="auth-pane">
-                <div class="form-group">
-                  <label class="form-label" for="auth-email">邮箱账号</label>
-                  <input type="email" id="auth-email" class="input-control" placeholder="输入你的邮箱（如 tenno@example.com）" autocomplete="email" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="auth-password">密码（至少 6 位）</label>
-                  <input type="password" id="auth-password" class="input-control" placeholder="输入密码" autocomplete="current-password" minlength="6" required>
-                </div>
-                <div class="auth-submit-row">
-                  <button type="submit" id="btn-auth-signin" class="btn btn-gold">登录并查看库存</button>
-                  <button type="button" id="btn-auth-signup" class="btn btn-cyan">注册新账号</button>
-                </div>
-              </form>
+              <div class="quick-sync-btn-row">
+                <button type="button" id="btn-modal-copy-sync-link" class="btn btn-xs btn-outline">复制一次性分享链接</button>
+                <button type="button" id="btn-modal-copy-sync-token" class="btn btn-xs btn-outline">复制分享口令</button>
+              </div>
 
-              <!-- Tab 2: Cloud Sync Code Entry -->
-              <div id="auth-code-pane" class="auth-pane" style="display: none;">
-                <div class="form-group">
-                  <label class="form-label" for="auth-code-input">云端同步码</label>
-                  <input type="text" id="auth-code-input" class="input-control code-font" placeholder="WF-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
-                </div>
-                <div class="auth-submit-row">
-                  <button type="button" id="btn-auth-code-connect" class="btn btn-gold">连接同步码</button>
-                  <button type="button" id="btn-auth-code-create" class="btn btn-secondary">生成云端同步码</button>
-                </div>
+              <div class="sync-connect-form">
+                <input
+                  type="text"
+                  id="input-modal-quick-sync"
+                  class="input-control code-font"
+                  placeholder="粘贴一次性分享链接或 WFS1... 口令"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <button type="button" id="btn-modal-apply-quick-sync" class="btn btn-sm btn-outline">导入</button>
               </div>
             </div>
 
-            <!-- Supabase Config Drawer (Admin only, collapsed by default) -->
+            <!-- Admin-only Supabase Override (Always collapsed) -->
             <details id="auth-sb-config-details" class="hub-details" style="margin-top: 0.7rem;">
-              <summary id="auth-sb-config-summary">站长配置：连接自建 Supabase 云库</summary>
+              <summary id="auth-sb-config-summary">站长设置：自定义云库地址（已内置，无需修改）</summary>
               <div class="hub-details-body">
-                <p class="form-hint" style="margin-bottom: 0.55rem;">
-                  仅站长需要：填写 Project URL 和 Anon Key 后全站可启用实时云端账号同步。
-                </p>
                 <div class="form-group">
                   <label class="form-label" for="auth-sb-url">Supabase Project URL</label>
                   <input type="url" id="auth-sb-url" class="input-control" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="auth-sb-key">Supabase Anon Key</label>
-                  <input type="password" id="auth-sb-key" class="input-control" placeholder="eyJhbGciOi..." autocomplete="off">
+                  <label class="form-label" for="auth-sb-key">Supabase Publishable / Anon Key</label>
+                  <input type="password" id="auth-sb-key" class="input-control" placeholder="sb_publishable_..." autocomplete="off">
                 </div>
                 <div class="auth-submit-row">
-                  <button type="button" id="btn-auth-save-sb" class="btn btn-sm btn-cyan">保存并连接</button>
+                  <button type="button" id="btn-auth-save-sb" class="btn btn-sm btn-cyan">保存覆盖</button>
                   <button type="button" id="btn-auth-clear-sb" class="btn btn-sm btn-outline">恢复默认</button>
                 </div>
               </div>
@@ -979,8 +970,8 @@
             <p>切到「<strong>我的库存</strong>」：可以直接点 Prime 部件里的数字修改拥有数量（支持 <code>1/2</code> 双部件配方），也可以在下方直接 <kbd>Ctrl+V</kbd> <strong>粘贴游戏仓库截图</strong>自动识别。点装备状态按钮可切<strong>收集 → 已制作 → 已满级 → 已获得段位</strong>，下方会自动生成「缺件对应遗物」和开核桃用的「裂缝结算小抄」。</p>
           </div>
           <div class="guide-step-card">
-            <div class="guide-step-head"><span class="guide-step-badge">4</span><strong>怎么把电脑库存同步到手机？</strong></div>
-            <p><strong>不用注册账号、不用配任何服务器！</strong>点右上角「<strong>同步库存</strong>」→「<strong>一键复制同步链接</strong>」，把链接发到微信或 QQ 给自己，在手机上点开链接就会自动合并全部库存并进入库存页。也可以随时点「导出 JSON」留一份本地备份。</p>
+            <div class="guide-step-head"><span class="guide-step-badge">4</span><strong>怎么用 16 位同步码跨设备同步？</strong></div>
+            <p><strong>免注册直接用！</strong>点右上角「<strong>同步库存</strong>」→「<strong>一键生成我的 16 位同步码</strong>」（如 <code>WF-XXXX-XXXX-XXXX-XXXX</code>），把码保存到备忘录，在手机输入同一个码后，电脑和手机改库存都会<strong>自动实时云同步</strong>，清理浏览器缓存也不丢！</p>
           </div>
         </div>
         <div class="guide-tips-bar">

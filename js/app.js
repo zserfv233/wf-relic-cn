@@ -365,6 +365,9 @@ const elements = {
 
   // Unified Login & Sync-Code Modal (Simple Quick-Share + Optional Cloud)
   btnOpenAuthModal: document.getElementById('btn-open-auth-modal'),
+  inputInvCodeDirect: document.getElementById('input-inv-code-direct'),
+  btnInvCodeConnect: document.getElementById('btn-inv-code-connect'),
+  btnInvCodeCreate: document.getElementById('btn-inv-code-create'),
   btnInvCopySyncLink: document.getElementById('btn-inv-copy-sync-link'),
   btnInvCopySyncToken: document.getElementById('btn-inv-copy-sync-token'),
   inputInvQuickSync: document.getElementById('input-inv-quick-sync'),
@@ -565,11 +568,16 @@ async function init() {
       debounceMs: syncConfigRes.autoSyncDebounceMs || 1000,
       getLocalSnapshot: () => state.inventorySnapshot,
       getLocalPrimeTargets: () => state.primePlanTargets,
-      applyMergedState: async ({ snapshot, primeTargets, source }) => {
+      getLocalCraftedStates: () => state.primeCraftedStates,
+      applyMergedState: async ({ snapshot, primeTargets, craftedStates, source }) => {
         state.inventorySnapshot = await localStore.save(snapshot);
         if (Array.isArray(primeTargets)) {
           state.primePlanTargets = primeTargets;
           try { localStorage.setItem('wf_prime_plan_v1', JSON.stringify(primeTargets)); } catch {}
+        }
+        if (craftedStates && typeof craftedStates === 'object') {
+          state.primeCraftedStates = craftedStates;
+          try { localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(craftedStates)); } catch {}
         }
         refreshInventoryBadgesAndActiveUI();
         if (source === 'cloud_pull') {
@@ -775,7 +783,7 @@ function setAuthFeedback(message = '', type = 'info') {
   elements.authModalFeedback.textContent = message;
 }
 
-function openAuthModal(defaultTab = 'account') {
+function openAuthModal(defaultTab = 'code') {
   if (!elements.authModal) return;
   setAuthFeedback('');
   renderAuthUI();
@@ -806,9 +814,6 @@ function renderAuthUI() {
   }
 
   const isConnected = st.configured && st.mode !== 'none';
-  if (elements.authCloudAdvancedDetails && isConnected) {
-    elements.authCloudAdvancedDetails.open = true;
-  }
 
   // 更新弹窗内部视图
   if (elements.authActiveView && elements.authGuestView) {
@@ -869,8 +874,8 @@ function renderAuthUI() {
     }
   } else {
     if (elements.invAccountSummaryTitle && elements.invAccountSummaryDesc) {
-      elements.invAccountSummaryTitle.textContent = '本机已自动保存，无需注册';
-      elements.invAccountSummaryDesc.textContent = '点「一键复制同步链接」发到微信/QQ，在手机上点开即可直接看到全部库存与收集进度。';
+      elements.invAccountSummaryTitle.textContent = '本机已自动保存，开启 16 位同步码可实时云同步';
+      elements.invAccountSummaryDesc.textContent = '在下方输入同一个 16 位同步码（WF-XXXX-...）或点「生成新码」，电脑与手机自动同步，清浏览器也不丢。';
     }
     if (syncManager) {
       renderSyncStatusUI(syncManager.getState());
@@ -3679,6 +3684,21 @@ function handleHashRouting() {
   if (!hash) return;
 
   const params = new URLSearchParams(hash);
+  const directCode = params.get('code');
+  if (directCode && supabaseClient?.isConfigured()) {
+    supabaseClient.connectWithCode(directCode).then(() => {
+      switchView('inventory');
+      showToast('✅ 已连接 16 位同步码，云端库存实时同步中', 'success', 3200);
+    }).catch((err) => {
+      showToast(err?.message || '同步码连接失败', 'error', 3600);
+    }).finally(() => {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
+      } catch {}
+    });
+    return;
+  }
+
   if (params.get('load') === 'owner') {
     loadOwnerWarehousePreset().finally(() => {
       try {
@@ -3749,6 +3769,7 @@ function savePrimeCraftedStates() {
   try {
     localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(state.primeCraftedStates));
   } catch {}
+  if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
 }
 
 function renderPrimePlanner() {
@@ -4019,12 +4040,12 @@ function setupEventListeners() {
   }
   if (elements.headerSyncBtn) {
     elements.headerSyncBtn.addEventListener('click', () => {
-      openAuthModal('account');
+      openAuthModal('code');
     });
   }
   if (elements.btnOpenAuthModal) {
     elements.btnOpenAuthModal.addEventListener('click', () => {
-      openAuthModal('account');
+      openAuthModal('code');
     });
   }
   if (elements.authModalCloseBtn) {
@@ -4940,14 +4961,62 @@ function setupEventListeners() {
     });
   }
 
+  // 库存页内联 16 位同步码快捷入口（免弹窗直接连接 / 一键生成）
+  if (elements.btnInvCodeConnect && elements.inputInvCodeDirect) {
+    const runInlineCodeConnect = async () => {
+      const code = elements.inputInvCodeDirect.value.trim();
+      if (!code) {
+        showToast('请输入 16 位同步码（如 WF-XXXX-XXXX-XXXX-XXXX）', 'error');
+        return;
+      }
+      elements.btnInvCodeConnect.disabled = true;
+      try {
+        await supabaseClient.connectWithCode(code);
+        elements.inputInvCodeDirect.value = '';
+        showToast('✅ 已连接 16 位同步码！电脑与手机自动实时云同步', 'success', 3400);
+      } catch (err) {
+        showToast(err?.message || '同步码连接失败', 'error', 3600);
+      } finally {
+        elements.btnInvCodeConnect.disabled = false;
+      }
+    };
+    elements.btnInvCodeConnect.addEventListener('click', runInlineCodeConnect);
+    elements.inputInvCodeDirect.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runInlineCodeConnect();
+      }
+    });
+  }
+  if (elements.btnInvCodeCreate) {
+    elements.btnInvCodeCreate.addEventListener('click', async () => {
+      elements.btnInvCodeCreate.disabled = true;
+      try {
+        const res = await supabaseClient.createCodeVault();
+        await copyToClipboard(res.recoveryCode, `🔑 已生成并复制你的 16 位同步码：${res.recoveryCode}`);
+        openAuthModal('code');
+      } catch (err) {
+        showToast(err?.message || '生成 16 位同步码失败', 'error', 3600);
+      } finally {
+        elements.btnInvCodeCreate.disabled = false;
+      }
+    });
+  }
+
   // 切回标签页或网络恢复时自动拉取云端最新库存（手机改完切回电脑浏览器即刻无感刷新！）
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && syncManager?.isConfigured()) {
-      syncManager.syncNow({ pushIfNew: false }).catch(() => {});
+    if (document.visibilityState === 'visible') {
+      if (supabaseClient?.isConnected()) {
+        supabaseClient.syncNow({ pushIfNew: false }).catch(() => {});
+      } else if (syncManager?.isConfigured()) {
+        syncManager.syncNow({ pushIfNew: false }).catch(() => {});
+      }
     }
   });
   window.addEventListener('online', () => {
-    if (syncManager?.isConfigured()) {
+    if (supabaseClient?.isConnected()) {
+      supabaseClient.syncNow({ pushIfNew: true }).catch(() => {});
+    } else if (syncManager?.isConfigured()) {
       syncManager.syncNow({ pushIfNew: true }).catch(() => {});
     }
   });

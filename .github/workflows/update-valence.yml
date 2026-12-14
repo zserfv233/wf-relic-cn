@@ -19,6 +19,20 @@ jobs:
           node-version: '22'
       - name: Fetch weapon valence rotations
         run: node scripts/fetch-valence.mjs
+      - name: Keep Supabase cloud sync database warm
+        continue-on-error: true
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const cfg = JSON.parse(fs.readFileSync("./config/sync-config.json", "utf8"));
+            if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) process.exit(0);
+            const res = await fetch(`${cfg.supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/get_code_inventory`, {
+              method: "POST",
+              headers: { apikey: cfg.supabaseAnonKey, "Content-Type": "application/json" },
+              body: JSON.stringify({ p_vault_id: "0".repeat(32), p_auth_hash: "0".repeat(64) })
+            });
+            console.log("Supabase keep-alive status:", res.status);
+          '
       - name: Commit updated data/valence.json if changed
         run: |
           if git diff --quiet data/valence.json && [ -z "$(git ls-files --others --exclude-standard data/valence.json)" ]; then

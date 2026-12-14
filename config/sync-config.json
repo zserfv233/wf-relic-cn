@@ -1,6 +1,6 @@
 {
-  "supabaseUrl": "",
-  "supabaseAnonKey": "",
+  "supabaseUrl": "https://lidftcfeltlghmwvtucp.supabase.co",
+  "supabaseAnonKey": "sb_publishable_RIGpEMgY2_mDCMoyfiCQ2A_9erFEZ96",
   "workerEndpoint": "",
   "autoSyncDebounceMs": 1000
 }

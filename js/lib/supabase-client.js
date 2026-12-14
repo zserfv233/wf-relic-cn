@@ -83,6 +83,7 @@ export class SupabaseInventoryClient {
     fetchImpl = (...args) => globalThis.fetch(...args),
     getLocalSnapshot,
     getLocalPrimeTargets = () => [],
+    getLocalCraftedStates = () => ({}),
     applyMergedState,
     onStateChange = () => {}
   } = {}) {
@@ -92,6 +93,7 @@ export class SupabaseInventoryClient {
     this.fetch = fetchImpl;
     this.getLocalSnapshot = getLocalSnapshot;
     this.getLocalPrimeTargets = getLocalPrimeTargets;
+    this.getLocalCraftedStates = getLocalCraftedStates;
     this.applyMergedState = applyMergedState;
     this.onStateChange = onStateChange;
 
@@ -180,11 +182,16 @@ export class SupabaseInventoryClient {
 
   _headers(bearerToken = '') {
     const key = this.getAnonKey();
-    return {
+    const headers = {
       apikey: key,
-      Authorization: `Bearer ${bearerToken || key}`,
       'Content-Type': 'application/json'
     };
+    if (bearerToken) {
+      headers.Authorization = `Bearer ${bearerToken}`;
+    } else if (key && !key.startsWith('sb_publishable_')) {
+      headers.Authorization = `Bearer ${key}`;
+    }
+    return headers;
   }
 
   async _parseResponse(res) {
@@ -414,11 +421,20 @@ export class SupabaseInventoryClient {
     const remoteSnap = remoteRow?.snapshot ? normalizeSnapshot(remoteRow.snapshot) : createEmptySnapshot();
     const { snapshot: mergedSnap } = mergeInventorySnapshots(localSnap, remoteSnap);
     const mergedTargets = mergePrimeTargets(remoteRow?.prime_targets, localTargets);
+    const localCrafted = this.getLocalCraftedStates ? this.getLocalCraftedStates() : {};
+    const remoteCrafted = remoteRow?.snapshot?.craftedStates && typeof remoteRow.snapshot.craftedStates === 'object'
+      ? remoteRow.snapshot.craftedStates
+      : {};
+    const mergedCrafted = { ...remoteCrafted, ...localCrafted };
+    const snapWithCrafted = Object.keys(mergedCrafted).length > 0
+      ? { ...mergedSnap, craftedStates: mergedCrafted }
+      : mergedSnap;
 
     if (this.applyMergedState) {
       await this.applyMergedState({
         snapshot: mergedSnap,
         primeTargets: mergedTargets,
+        craftedStates: mergedCrafted,
         source: remoteRow ? 'cloud_pull' : 'cloud_init'
       });
     }
@@ -435,7 +451,7 @@ export class SupabaseInventoryClient {
           },
           body: JSON.stringify({
             user_id: userId,
-            snapshot: mergedSnap,
+            snapshot: snapWithCrafted,
             prime_targets: mergedTargets,
             updated_at: new Date().toISOString()
           })
@@ -473,11 +489,20 @@ export class SupabaseInventoryClient {
     const remoteSnap = remote?.exists && remote.snapshot ? normalizeSnapshot(remote.snapshot) : createEmptySnapshot();
     const { snapshot: mergedSnap } = mergeInventorySnapshots(localSnap, remoteSnap);
     const mergedTargets = mergePrimeTargets(remote?.primeTargets, localTargets);
+    const localCrafted = this.getLocalCraftedStates ? this.getLocalCraftedStates() : {};
+    const remoteCrafted = remote?.snapshot?.craftedStates && typeof remote.snapshot.craftedStates === 'object'
+      ? remote.snapshot.craftedStates
+      : {};
+    const mergedCrafted = { ...remoteCrafted, ...localCrafted };
+    const snapWithCrafted = Object.keys(mergedCrafted).length > 0
+      ? { ...mergedSnap, craftedStates: mergedCrafted }
+      : mergedSnap;
 
     if (this.applyMergedState) {
       await this.applyMergedState({
         snapshot: mergedSnap,
         primeTargets: mergedTargets,
+        craftedStates: mergedCrafted,
         source: remote?.exists ? 'cloud_pull' : 'cloud_init'
       });
     }
@@ -490,7 +515,7 @@ export class SupabaseInventoryClient {
         body: JSON.stringify({
           p_vault_id: creds.vaultId,
           p_auth_hash: authHash,
-          p_snapshot: mergedSnap,
+          p_snapshot: snapWithCrafted,
           p_prime_targets: mergedTargets
         })
       });
