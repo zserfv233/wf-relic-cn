@@ -21,8 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Fetch weapon valence rotations
-        run: node scripts/fetch-valence.mjs
+      - name: Fetch weapon valence rotations & Varzia Prime Resurgence relics
+        run: |
+          node scripts/fetch-valence.mjs
+          node scripts/fetch-resurgence.mjs
       - name: Keep Supabase cloud sync database warm
         continue-on-error: true
         run: |
@@ -37,16 +39,16 @@ jobs:
             });
             console.log("Supabase keep-alive status:", res.status);
           '
-      - name: Commit updated data/valence.json if changed
+      - name: Commit updated data/valence.json and resurgence data if changed
         run: |
-          if git diff --quiet data/valence.json && [ -z "$(git ls-files --others --exclude-standard data/valence.json)" ]; then
-            echo "No valence changes."
+          if git diff --quiet data/valence.json data/resurgence.json data/relic-projections.json && [ -z "$(git ls-files --others --exclude-standard data/valence.json data/resurgence.json data/relic-projections.json)" ]; then
+            echo "No valence or resurgence changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/valence.json
-          git commit -m "chore(data): update weapon valence rotations [skip ci]"
+          git add data/valence.json data/resurgence.json data/relic-projections.json
+          git commit -m "chore(data): update weapon valence & Varzia resurgence rotations [skip ci]"
           for i in 1 2 3; do
             git pull --rebase origin main && git push && exit 0
             sleep 5

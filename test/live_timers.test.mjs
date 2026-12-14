@@ -269,4 +269,34 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     const updateDataYml = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows/update-data.yml'), 'utf8');
     assert.ok(updateDataYml.includes('scripts/build-details.mjs'), 'update-data.yml 应每日自动更新 details.json');
   });
+
+  it('瓦奇娅 Prime 重生投影映射与可换状态正确联动 Prime 收集计划与“仅可获取”筛选', () => {
+    const projPath = path.join(ROOT_DIR, 'data/relic-projections.json');
+    const resPath = path.join(ROOT_DIR, 'data/resurgence.json');
+    assert.ok(fs.existsSync(projPath), 'data/relic-projections.json 必须存在');
+    assert.ok(fs.existsSync(resPath), 'data/resurgence.json 必须存在');
+
+    const proj = JSON.parse(fs.readFileSync(projPath, 'utf8'));
+    assert.ok(Object.keys(proj).length >= 700, '投影映射表应覆盖全部遗物');
+    assert.strictEqual(proj.t3voidprojectionsevagothhydroidvaulta, 'neo_n25');
+
+    const relicsJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/relics.json'), 'utf8'));
+    const sets = buildPrimeSetsCatalog(relicsJson.items);
+    let snap = createEmptySnapshot();
+    snap = setEntryQuantity(snap, { kind: 'item', id: 'nautilus_prime_carapace', variant: '', qty: 1 });
+    snap = setEntryQuantity(snap, { kind: 'item', id: 'nautilus_prime_cerebrum', variant: '', qty: 1 });
+    snap = setEntryQuantity(snap, { kind: 'item', id: 'nautilus_prime_systems', variant: '', qty: 1 });
+
+    const vendorMap = new Map([['neo_n25', { label: '瓦奇娅重生可换', source: 'varzia', costText: '1 阿耶精华' }]]);
+    const summary = computePrimePlanSummary({
+      targetSetIds: ['nautilus_prime'],
+      setsCatalog: sets,
+      inventorySnapshot: snap,
+      obtainableOnly: true,
+      vendorRelics: vendorMap
+    });
+    assert.strictEqual(summary.recommendedRelics.length, 1);
+    assert.strictEqual(summary.recommendedRelics[0].relicId, 'neo_n25');
+    assert.strictEqual(summary.recommendedRelics[0].vendorLabel, '瓦奇娅重生可换');
+  });
 });

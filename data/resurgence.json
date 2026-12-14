@@ -1,0 +1,37 @@
+{
+  "updatedAt": "2026-12-14T09:04:10.962Z",
+  "varziaExpiry": "2027-01-07T19:20:00.000Z",
+  "baroActive": false,
+  "relics": {
+    "lith_s20": {
+      "label": "瓦奇娅重生可换",
+      "source": "varzia",
+      "costText": "1 阿耶精华"
+    },
+    "meso_e8": {
+      "label": "瓦奇娅重生可换",
+      "source": "varzia",
+      "costText": "1 阿耶精华"
+    },
+    "neo_n25": {
+      "label": "瓦奇娅重生可换",
+      "source": "varzia",
+      "costText": "1 阿耶精华"
+    },
+    "neo_h5": {
+      "label": "瓦奇娅重生可换",
+      "source": "varzia",
+      "costText": "1 阿耶精华"
+    },
+    "axi_b10": {
+      "label": "瓦奇娅重生可换",
+      "source": "varzia",
+      "costText": "1 阿耶精华"
+    },
+    "axi_n14": {
+      "label": "瓦奇娅重生可换",
+      "source": "varzia",
+      "costText": "1 阿耶精华"
+    }
+  }
+}

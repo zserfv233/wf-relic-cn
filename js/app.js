@@ -610,10 +610,12 @@ async function init() {
       if (state.activeModal) reopenActiveModal();
     });
 
-    // 后台静默核验瓦奇娅复刻与虚空商人当前在售遗物，用于交叉消歧已入库遗物
+    // 后台静默加载瓦奇娅 Prime 重生与虚空商人在售遗物，实时点亮可换遗物
     fetchLiveVendorRelics().then((changed) => {
-      if (changed && state.activeView === 'relics') renderRelicsView();
-      if (changed && state.activeModal?.type === 'relic') reopenActiveModal();
+      if (!changed) return;
+      if (state.activeView === 'relics') renderRelicsView();
+      else if (state.activeView === 'inventory') renderPrimePlanner();
+      if (state.activeModal?.type === 'relic' || state.activeModal?.type === 'item') reopenActiveModal();
     });
 
     // 若已登录或已连接同步码，启动后静默拉取合并一次远端最新库存
@@ -993,9 +995,26 @@ function isEdgeProxyHost() {
  */
 async function fetchLiveVendorRelics() {
   const next = new Map();
-  const extractRelicKey = (rawName = '') => {
+
+  // 第一步：优先读取站内每 6 小时自动更新的 data/resurgence.json（国内零延迟、必成功）
+  try {
+    const localRes = await fetch('./data/resurgence.json');
+    if (localRes.ok) {
+      const localData = await localRes.json();
+      for (const [relicId, info] of Object.entries(localData?.relics || {})) {
+        if (relicId && info?.label) next.set(relicId, info);
+      }
+    }
+  } catch {}
+
+  const parseRelicIdFromName = (rawName = '') => {
     const m = String(rawName).match(/\b(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Z0-9]+)\b/i);
-    return m ? `${m[1].toLowerCase()} ${m[2].toLowerCase()}` : '';
+    return m ? `${m[1].toLowerCase()}_${m[2].toLowerCase()}` : '';
+  };
+  const extractProjKey = (uniqueName = '') => {
+    const tail = String(uniqueName || '').split('/').pop() || '';
+    if (!/VoidProjection|Projection/i.test(tail)) return '';
+    return tail.replace(/(Bronze|Silver|Gold|Platinum)$/i, '').toLowerCase();
   };
 
   const fetchJsonWithEdge = async (edgeTarget, directUrl) => {
@@ -1012,25 +1031,46 @@ async function fetchLiveVendorRelics() {
     return null;
   };
 
+  // 第二步：结合内部投影映射表实时解析瓦奇娅 Prime 重生与虚空商人当前在售遗物
   try {
-    const [varziaRes, baroRes] = await Promise.all([
+    const [projMap, varziaRes, baroRes] = await Promise.all([
+      fetch('./data/relic-projections.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
       fetchJsonWithEdge('vaultTrader', 'https://api.warframestat.us/pc/vaultTrader'),
       fetchJsonWithEdge('voidTrader', 'https://api.warframestat.us/pc/voidTrader')
     ]);
 
+    const resolveId = (item) => {
+      const byName = parseRelicIdFromName(item?.item || '');
+      if (byName) return byName;
+      const pk = extractProjKey(item?.uniqueName || '');
+      return pk ? (projMap?.[pk] || '') : '';
+    };
+
+    const liveFound = new Map();
     for (const item of (varziaRes?.inventory || [])) {
-      const k = extractRelicKey(item?.item || item?.uniqueName || '');
-      if (k) next.set(k, '瓦奇娅复刻在售');
+      const id = resolveId(item);
+      if (id) {
+        const aya = Number(item?.credits || 1);
+        liveFound.set(id, { label: '瓦奇娅重生可换', source: 'varzia', costText: `${aya} 阿耶精华` });
+      }
     }
     if (baroRes?.active) {
       for (const item of (baroRes?.inventory || [])) {
-        const k = extractRelicKey(item?.item || item?.uniqueName || '');
-        if (k) next.set(k, '虚空商人在售');
+        const id = resolveId(item);
+        if (id) {
+          liveFound.set(id, {
+            label: '虚空商人在售',
+            source: 'baro',
+            costText: item?.ducats ? `${item.ducats} 杜卡德金币` : '限时出售'
+          });
+        }
       }
     }
-  } catch {
-    return false;
-  }
+    if (liveFound.size > 0) {
+      next.clear();
+      for (const [k, v] of liveFound.entries()) next.set(k, v);
+    }
+  } catch {}
 
   if (next.size === 0) return false;
   state.liveVendorRelics = next;
@@ -1324,7 +1364,7 @@ function renderRelicsView() {
       if (r.unlisted) {
         return state.includeUnlisted;
       }
-      return !r.vaulted;
+      return !r.vaulted || state.liveVendorRelics.has(r.id);
     }
     return true;
   });
@@ -1386,13 +1426,13 @@ function renderRelicsView() {
   }
 
   const buildRelicBadge = (r) => {
-    const vendorTag = state.liveVendorRelics.get(String(r.name || '').toLowerCase());
+    const vendorInfo = state.liveVendorRelics.get(r.id);
     if (r.dataConflict) {
       return `<span class="badge badge-danger" title="${escapeHtml(r.dataConflictNote || '')}">资料冲突</span>`;
     } else if (r.unlisted) {
       return `<span class="badge badge-unlisted" title="${escapeHtml(r.statusReason || '')}">特殊来源</span>`;
-    } else if (vendorTag) {
-      return `<span class="badge badge-gold" title="实时世界状态核验：${escapeHtml(vendorTag)}">${escapeHtml(vendorTag)}</span>`;
+    } else if (vendorInfo?.label) {
+      return `<span class="badge badge-gold" title="${escapeHtml(vendorInfo.label)}${vendorInfo.costText ? `（${escapeHtml(vendorInfo.costText)}）` : ''}">${escapeHtml(vendorInfo.label)}</span>`;
     } else if (!r.vaulted) {
       const tip = r.conflict
         ? `已核验：以 DE 官方掉落表为准（当前可刷）；${r.conflictNote || 'WFCD 社区库更新滞后'}`
@@ -2722,13 +2762,14 @@ export function openRelicModal(relicId) {
   const expValues = calculateAllRefinementValues(relic.rewards, state.prices, { priceType });
 
   let badgeHtml = '';
-  const vendorTag = state.liveVendorRelics.get(String(relic.name || '').toLowerCase());
+  const vendorInfo = state.liveVendorRelics.get(relic.id);
+  const vendorTag = vendorInfo?.label || '';
   if (relic.dataConflict) {
     badgeHtml = `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);" title="${escapeHtml(relic.dataConflictNote || '')}">⚠️ 资料冲突</span>`;
   } else if (relic.unlisted) {
     badgeHtml = `<span class="badge badge-unlisted" title="${escapeHtml(relic.statusReason || '')}">特殊来源 (永不入库)</span>`;
   } else if (vendorTag) {
-    badgeHtml = `<span class="badge badge-gold">${escapeHtml(vendorTag)}</span>`;
+    badgeHtml = `<span class="badge badge-gold">${escapeHtml(vendorTag)}${vendorInfo.costText ? ` · ${escapeHtml(vendorInfo.costText)}` : ''}</span>`;
   } else if (!relic.vaulted) {
     badgeHtml = `<span class="badge badge-obtainable">可获取</span>`;
   } else {
@@ -2792,8 +2833,14 @@ export function openRelicModal(relicId) {
         <strong>机制说明：</strong>${relic.statusReason}。来源认定：${relic.statusSource}。
       </div>
     `;
+  } else if (vendorInfo?.label) {
+    alertBanner = `
+      <div style="background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.38); border-radius: 6px; padding: 0.7rem 0.95rem; margin-bottom: 1rem; font-size: 0.84rem; color: var(--gold-light);">
+        <strong>✨ ${escapeHtml(vendorInfo.label)}：</strong>该遗物虽已退出普通星图掉落，但目前可直接在<strong>${vendorInfo.source === 'varzia' ? '玛鲁的市集 · 瓦奇娅（Prime 重生）' : '虚空商人（奸商）'}</strong>限时兑换${vendorInfo.costText ? `（${escapeHtml(vendorInfo.costText)}）` : ''}！
+      </div>
+    `;
   } else if (relic.conflict) {
-    const verdict = vendorTag ? vendorTag : (!relic.vaulted ? '可获取（星图正常掉落）' : '已入库（星图已停止掉落）');
+    const verdict = !relic.vaulted ? '可获取（星图正常掉落）' : '已入库（星图已停止掉落）';
     alertBanner = `
       <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 0.7rem 0.95rem; margin-bottom: 1rem; font-size: 0.83rem; color: #bae6fd;">
         <strong>数据源核验（以 DE 官方为准 · 当前判定：${escapeHtml(verdict)}）：</strong>${escapeHtml(relic.conflictNote || '')}。社区库 WFCD 在版本更迭或入库轮换后常有滞后，本站始终以 <a href="https://www.warframe.com/droptables" target="_blank" rel="noopener" style="color: var(--teal-light); text-decoration: underline;">DE 官方掉落表</a> 与瓦奇娅/奸商实时货单为准。
@@ -2963,6 +3010,9 @@ export function openItemModal(itemKey) {
 
   const relicRows = (item.relics || []).map(r => {
     const ownedRelic = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.relicId);
+    const vendorInfo = state.liveVendorRelics.get(r.relicId);
+    const statusCls = vendorInfo?.label ? 'badge-gold' : (r.unlisted ? 'badge-unlisted' : (!r.vaulted ? 'badge-obtainable' : 'badge-vaulted'));
+    const statusTxt = vendorInfo?.label ? `${vendorInfo.label}${vendorInfo.costText ? ` (${vendorInfo.costText})` : ''}` : (r.unlisted ? '特殊来源' : (!r.vaulted ? '可获取' : '已入库'));
     return `
       <tr>
         <td>
@@ -2973,8 +3023,8 @@ export function openItemModal(itemKey) {
         </td>
         <td>${r.tierZh} (${r.tier})</td>
         <td>
-          <span class="badge ${r.unlisted ? 'badge-unlisted' : (!r.vaulted ? 'badge-obtainable' : 'badge-vaulted')}">
-            ${r.unlisted ? '特殊来源' : (!r.vaulted ? '可获取' : '已入库')}
+          <span class="badge ${statusCls}">
+            ${escapeHtml(statusTxt)}
           </span>
         </td>
         <td>${r.quantity > 1 ? `<span class="quantity-tag">×${r.quantity}</span>` : ''}${formatRarity(r.rarity)}</td>
@@ -3882,7 +3932,8 @@ function renderPrimePlanner() {
     prices: state.prices,
     priceType: state.currentPriceType,
     onlyOwnedRelics: state.plannerOnlyOwnedRelics,
-    obtainableOnly: state.plannerObtainableOnly
+    obtainableOnly: state.plannerObtainableOnly,
+    vendorRelics: state.liveVendorRelics
   });
 
   if (elements.plannerSummaryPill) {
@@ -3997,8 +4048,8 @@ function renderPrimePlanner() {
         <div class="planner-relic-row" data-planner-open-relic="${escapeHtml(rel.relicId)}">
           <div class="planner-relic-main">
             <span class="planner-relic-name">${escapeHtml(rel.relicZhName)}</span>
-            <span class="badge ${rel.unlisted ? 'badge-unlisted' : (!rel.vaulted ? 'badge-obtainable' : 'badge-vaulted')}">
-              ${rel.unlisted ? '特殊来源' : (!rel.vaulted ? '可获取' : '已入库')}
+            <span class="badge ${rel.vendorLabel ? 'badge-gold' : (rel.unlisted ? 'badge-unlisted' : (!rel.vaulted ? 'badge-obtainable' : 'badge-vaulted'))}">
+              ${rel.vendorLabel ? `${escapeHtml(rel.vendorLabel)}${rel.vendorCost ? ` · ${escapeHtml(rel.vendorCost)}` : ''}` : (rel.unlisted ? '特殊来源' : (!rel.vaulted ? '可获取' : '已入库'))}
             </span>
             ${rel.ownedTotal > 0 ? `<span class="badge badge-gold">我有 ×${rel.ownedTotal}</span>` : ''}
           </div>

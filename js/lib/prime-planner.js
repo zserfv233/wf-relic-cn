@@ -247,7 +247,8 @@ export function computePrimePlanSummary({
   prices = {},
   priceType = 'sellMin',
   onlyOwnedRelics = false,
-  obtainableOnly = false
+  obtainableOnly = false,
+  vendorRelics = null
 }) {
   const byId = new Map(setsCatalog.map(s => [s.id, s]));
   const idSet = new Set(targetSetIds);
@@ -323,8 +324,12 @@ export function computePrimePlanSummary({
 
       for (const rel of part.relics) {
         const ownedSummary = getEntityOwnedSummary(inventorySnapshot, 'relic', rel.relicId);
+        const vendorInfo = vendorRelics instanceof Map
+          ? vendorRelics.get(rel.relicId)
+          : (vendorRelics && typeof vendorRelics === 'object' ? vendorRelics[rel.relicId] : null);
+        const isVendorAvailable = Boolean(vendorInfo?.label);
         if (onlyOwnedRelics && ownedSummary.total <= 0) continue;
-        if (obtainableOnly && rel.vaulted && !rel.unlisted) continue;
+        if (obtainableOnly && rel.vaulted && !rel.unlisted && !isVendorAvailable) continue;
 
         if (!relicHits.has(rel.relicId)) {
           relicHits.set(rel.relicId, {
@@ -334,6 +339,8 @@ export function computePrimePlanSummary({
             tier: rel.tier,
             vaulted: Boolean(rel.vaulted),
             unlisted: Boolean(rel.unlisted),
+            vendorLabel: vendorInfo?.label || '',
+            vendorCost: vendorInfo?.costText || '',
             ownedTotal: ownedSummary.total,
             drops: []
           });
@@ -367,7 +374,9 @@ export function computePrimePlanSummary({
   const recommendedRelics = [...relicHits.values()].sort((a, b) => {
     if (b.drops.length !== a.drops.length) return b.drops.length - a.drops.length;
     if ((b.ownedTotal > 0 ? 1 : 0) !== (a.ownedTotal > 0 ? 1 : 0)) return b.ownedTotal - a.ownedTotal;
-    if (a.vaulted !== b.vaulted) return a.vaulted ? 1 : -1;
+    const aAvail = !a.vaulted || a.unlisted || Boolean(a.vendorLabel);
+    const bAvail = !b.vaulted || b.unlisted || Boolean(b.vendorLabel);
+    if (aAvail !== bAvail) return aAvail ? -1 : 1;
     return a.relicName.localeCompare(b.relicName, undefined, { numeric: true });
   });
 
