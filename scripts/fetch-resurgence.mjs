@@ -3,6 +3,7 @@
  * scripts/fetch-resurgence.mjs
  * 1. 从 WFCD Relics.json 维护所有遗物内部 uniqueName -> relicId 映射表 (data/relic-projections.json)
  * 2. 抓取当前瓦奇娅（Prime 重生）与虚空商人（奸商）在售遗物，写入 data/resurgence.json 供前端零延迟展示
+ * 3. P2-04 故障容错：严格区分 HTTP 错误 / 超时 / 坏 JSON 与合法空表；单个或全部来源失败时保留该来源最后成功货单与时间并告警
  */
 
 import fs from 'node:fs';
@@ -12,13 +13,13 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DEFAULT_DATA_DIR = path.join(ROOT_DIR, 'data');
 
 const RELICS_WFCD_URL = 'https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Relics.json';
 const VAULT_TRADER_URL = 'https://api.warframestat.us/pc/vaultTrader';
 const VOID_TRADER_URL = 'https://api.warframestat.us/pc/voidTrader';
 
-function extractProjectionKey(uniqueName = '') {
+export function extractProjectionKey(uniqueName = '') {
   const s = String(uniqueName || '').trim();
   if (!s) return '';
   const tail = s.split('/').pop() || '';
@@ -26,46 +27,73 @@ function extractProjectionKey(uniqueName = '') {
   return tail.replace(/(Bronze|Silver|Gold|Platinum)$/i, '').toLowerCase();
 }
 
-function parseRelicIdFromName(rawName = '') {
+export function parseRelicIdFromName(rawName = '') {
   const m = String(rawName || '').match(/\b(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Z0-9]+)\b/i);
   if (!m) return '';
   return `${m[1].toLowerCase()}_${m[2].toLowerCase()}`;
 }
 
-async function fetchJson(url, timeoutMs = 20000) {
+export async function fetchJsonDetailed(url, { fetchImpl = globalThis.fetch, timeoutMs = 20000 } = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
+    const res = await fetchImpl(url, {
       headers: { Accept: 'application/json', 'User-Agent': 'wf-relic-cn/resurgence-fetcher' },
       signal: ctrl.signal
     });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
+    if (!res || !res.ok) {
+      return {
+        ok: false,
+        reason: `http_${res?.status || 'error'}`,
+        status: res?.status || 0,
+        message: `HTTP ${res?.status || 'unknown'}`
+      };
+    }
+    const rawText = typeof res.text === 'function' ? await res.text() : JSON.stringify(await res.json());
+    try {
+      const data = JSON.parse(rawText);
+      return { ok: true, data, status: res.status || 200 };
+    } catch (parseErr) {
+      return { ok: false, reason: 'invalid_json', status: res.status || 200, message: parseErr?.message || 'JSON 解析失败' };
+    }
+  } catch (err) {
+    const isTimeout = err?.name === 'AbortError' || /abort|timeout/i.test(String(err?.message || ''));
+    return {
+      ok: false,
+      reason: isTimeout ? 'timeout' : 'network_error',
+      status: 0,
+      message: err?.message || '网络请求失败'
+    };
   } finally {
     clearTimeout(timer);
   }
 }
 
-export async function updateResurgenceData({ refreshProjections = true } = {}) {
-  const projPath = path.join(DATA_DIR, 'relic-projections.json');
-  const resPath = path.join(DATA_DIR, 'resurgence.json');
-
-  let projectionMap = {};
+function readJsonSafe(filePath, fallback = null) {
   try {
-    if (fs.existsSync(projPath)) {
-      projectionMap = JSON.parse(fs.readFileSync(projPath, 'utf8')) || {};
-    }
+    if (!fs.existsSync(filePath)) return fallback;
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
   } catch {
-    projectionMap = {};
+    return fallback;
   }
+}
 
+export async function updateResurgenceData({
+  refreshProjections = true,
+  dataDir = DEFAULT_DATA_DIR,
+  fetchImpl = globalThis.fetch,
+  now = new Date(),
+  timeoutMs = 20000
+} = {}) {
+  const nowIso = now instanceof Date ? now.toISOString() : new Date(now).toISOString();
+  const projPath = path.join(dataDir, 'relic-projections.json');
+  const resPath = path.join(dataDir, 'resurgence.json');
+
+  let projectionMap = readJsonSafe(projPath, {}) || {};
   if (refreshProjections || Object.keys(projectionMap).length < 500) {
-    const wfcdRelics = await fetchJson(RELICS_WFCD_URL, 30000);
-    if (Array.isArray(wfcdRelics)) {
-      for (const r of wfcdRelics) {
+    const wfcdRes = await fetchJsonDetailed(RELICS_WFCD_URL, { fetchImpl, timeoutMs: Math.max(timeoutMs, 30000) });
+    if (wfcdRes.ok && Array.isArray(wfcdRes.data)) {
+      for (const r of wfcdRes.data) {
         const key = extractProjectionKey(r?.uniqueName);
         const id = parseRelicIdFromName(r?.name);
         if (key && id) projectionMap[key] = id;
@@ -76,12 +104,21 @@ export async function updateResurgenceData({ refreshProjections = true } = {}) {
     }
   }
 
-  const [varzia, baro] = await Promise.all([
-    fetchJson(VAULT_TRADER_URL),
-    fetchJson(VOID_TRADER_URL)
+  const prev = readJsonSafe(resPath, {}) || {};
+  const prevRelics = prev?.relics && typeof prev.relics === 'object' ? prev.relics : {};
+  const prevVarziaRelics = {};
+  const prevBaroRelics = {};
+  for (const [id, info] of Object.entries(prevRelics)) {
+    if (!id || !info || typeof info !== 'object') continue;
+    if (info.source === 'baro') prevBaroRelics[id] = { ...info };
+    else prevVarziaRelics[id] = { ...info };
+  }
+
+  const [varziaRes, baroRes] = await Promise.all([
+    fetchJsonDetailed(VAULT_TRADER_URL, { fetchImpl, timeoutMs }),
+    fetchJsonDetailed(VOID_TRADER_URL, { fetchImpl, timeoutMs })
   ]);
 
-  const relics = {}; // relicId -> { label, source, aya, ducats }
   const resolveRelicId = (item) => {
     const byName = parseRelicIdFromName(item?.item || '');
     if (byName) return byName;
@@ -89,41 +126,112 @@ export async function updateResurgenceData({ refreshProjections = true } = {}) {
     return pKey ? (projectionMap[pKey] || '') : '';
   };
 
-  for (const item of (varzia?.inventory || [])) {
-    const id = resolveRelicId(item);
-    if (!id) continue;
-    const aya = Number(item?.credits || 1);
-    relics[id] = {
-      label: '瓦奇娅重生可换',
-      source: 'varzia',
-      costText: `${aya} 阿耶精华`
+  const warnings = [];
+  const nextVarziaRelics = {};
+  let varziaMeta;
+  const varziaValidPayload = varziaRes.ok && varziaRes.data && typeof varziaRes.data === 'object' && Array.isArray(varziaRes.data.inventory);
+
+  if (varziaValidPayload) {
+    for (const item of varziaRes.data.inventory) {
+      const id = resolveRelicId(item);
+      if (!id) continue;
+      const aya = Number(item?.credits || 1);
+      nextVarziaRelics[id] = {
+        label: '瓦奇娅重生可换',
+        source: 'varzia',
+        costText: `${aya} 阿耶精华`
+      };
+    }
+    varziaMeta = {
+      status: 'ok',
+      updatedAt: nowIso,
+      expiry: varziaRes.data.expiry || null,
+      count: Object.keys(nextVarziaRelics).length
+    };
+  } else {
+    const errReason = varziaRes.ok ? 'invalid_payload' : varziaRes.reason;
+    warnings.push(`varzia 抓取失败 (${errReason})，保留上次成功货单 (${Object.keys(prevVarziaRelics).length} 条)`);
+    Object.assign(nextVarziaRelics, prevVarziaRelics);
+    varziaMeta = {
+      status: 'error',
+      updatedAt: prev?.sources?.varzia?.updatedAt || prev?.updatedAt || null,
+      expiry: prev?.sources?.varzia?.expiry ?? prev?.varziaExpiry ?? null,
+      count: Object.keys(nextVarziaRelics).length,
+      lastError: errReason
     };
   }
 
-  if (baro?.active) {
-    for (const item of (baro?.inventory || [])) {
-      const id = resolveRelicId(item);
-      if (!id) continue;
-      relics[id] = {
-        label: '虚空商人在售',
-        source: 'baro',
-        costText: item?.ducats ? `${item.ducats} 杜卡德金币` : '限时出售'
-      };
+  const nextBaroRelics = {};
+  let baroMeta;
+  const baroValidPayload = baroRes.ok && baroRes.data && typeof baroRes.data === 'object'
+    && (typeof baroRes.data.active === 'boolean' || Array.isArray(baroRes.data.inventory));
+
+  if (baroValidPayload) {
+    const active = Boolean(baroRes.data.active);
+    if (active) {
+      for (const item of (baroRes.data.inventory || [])) {
+        const id = resolveRelicId(item);
+        if (!id) continue;
+        nextBaroRelics[id] = {
+          label: '虚空商人在售',
+          source: 'baro',
+          costText: item?.ducats ? `${item.ducats} 杜卡德金币` : '限时出售'
+        };
+      }
     }
+    baroMeta = {
+      status: 'ok',
+      active,
+      updatedAt: nowIso,
+      expiry: baroRes.data.expiry || null,
+      count: Object.keys(nextBaroRelics).length
+    };
+  } else {
+    const errReason = baroRes.ok ? 'invalid_payload' : baroRes.reason;
+    warnings.push(`baro 抓取失败 (${errReason})，保留上次成功货单 (${Object.keys(prevBaroRelics).length} 条)`);
+    Object.assign(nextBaroRelics, prevBaroRelics);
+    baroMeta = {
+      status: 'error',
+      active: prev?.sources?.baro?.active ?? Boolean(prev?.baroActive),
+      updatedAt: prev?.sources?.baro?.updatedAt || prev?.updatedAt || null,
+      expiry: prev?.sources?.baro?.expiry ?? null,
+      count: Object.keys(nextBaroRelics).length,
+      lastError: errReason
+    };
   }
 
+  const mergedRelics = { ...nextVarziaRelics, ...nextBaroRelics };
+  const anySucceeded = varziaMeta.status === 'ok' || baroMeta.status === 'ok';
   const payload = {
-    updatedAt: new Date().toISOString(),
-    varziaExpiry: varzia?.expiry || null,
-    baroActive: Boolean(baro?.active),
-    relics
+    updatedAt: anySucceeded ? nowIso : (prev?.updatedAt || nowIso),
+    varziaExpiry: varziaMeta.expiry || null,
+    baroExpiry: baroMeta.expiry || null,
+    baroActive: Boolean(baroMeta.active),
+    sources: {
+      varzia: varziaMeta,
+      baro: baroMeta
+    },
+    relics: mergedRelics
   };
+
   fs.writeFileSync(resPath, JSON.stringify(payload, null, 2));
-  return { projectionCount: Object.keys(projectionMap).length, activeRelics: Object.keys(relics) };
+  return {
+    projectionCount: Object.keys(projectionMap).length,
+    activeRelics: Object.keys(mergedRelics),
+    sources: payload.sources,
+    warnings,
+    allFailed: !anySucceeded
+  };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
   const res = await updateResurgenceData({ refreshProjections: true });
+  for (const w of res.warnings) {
+    console.warn(`[fetch-resurgence] ⚠️ ${w}`);
+  }
   console.log(`[fetch-resurgence] 映射 ${res.projectionCount} 条遗物投影，当前在售复刻/商人遗物 (${res.activeRelics.length}):`, res.activeRelics.join(', '));
+  if (res.allFailed) {
+    console.error('[fetch-resurgence] 两个商店接口均失败，已保留最后成功货单与时间（未清空数据）');
+  }
 }

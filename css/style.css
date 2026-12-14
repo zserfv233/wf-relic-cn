@@ -859,7 +859,7 @@ code {
    ========================================================================== */
 .relic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr));
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -1234,7 +1234,7 @@ code {
 /* 2-Column Cloud Sync & Screenshot Import Hub */
 .inv-hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 1.1rem;
   align-items: start;
 }
@@ -1582,7 +1582,7 @@ code {
 
 .inv-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 0.85rem;
 }
 
@@ -2198,7 +2198,9 @@ code {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .site-title {
@@ -2788,7 +2790,7 @@ code {
 /* Refined Warframe.Market Cards */
 .relic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr));
   gap: 0.85rem;
 }
 
@@ -3340,7 +3342,7 @@ img.coin {
 /* World Cycles Grid */
 .cycles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 0.85rem;
 }
 
@@ -3834,10 +3836,14 @@ img.coin {
   }
   .header-right {
     width: 100%;
+    flex-wrap: wrap;
+    min-width: 0;
   }
   .search-wrapper {
-    flex: 1;
+    flex: 1 1 200px;
+    min-width: 0;
     width: auto;
+    max-width: 100%;
   }
   .main-nav .nav-tab-btn {
     height: 42px;
@@ -4219,7 +4225,7 @@ img.coin {
 
 .planner-targets-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 305px), 1fr));
   gap: 0.7rem;
 }
 
@@ -4673,12 +4679,30 @@ textarea {
   }
   .header-right {
     gap: 0.45rem;
+    flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+  .search-wrapper {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .search-dropdown {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
   }
   .search-input,
   .inline-filter-input,
   .input-control,
   .select-control {
     font-size: 16px; /* 防止 iOS Safari 聚焦输入框自动放大页面 */
+    min-width: 0;
+    max-width: 100%;
   }
   .search-input {
     padding: 0.46rem 2rem 0.46rem 2.1rem;
@@ -4690,6 +4714,7 @@ textarea {
     padding: 0.42rem 0.65rem;
     font-size: 0.78rem;
     white-space: nowrap;
+    max-width: 100%;
   }
   .cycle-card {
     padding: 0.8rem 0.85rem;

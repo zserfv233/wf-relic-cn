@@ -32,6 +32,13 @@ import {
   getEntityOwnedSummary,
   buildCatalogLookup,
   calculateInventoryValuation,
+  normalizeTargetMeta,
+  setTargetMetaState,
+  normalizeCraftedMeta,
+  setCraftedMetaState,
+  createBackupPayload,
+  summarizeBackupPayload,
+  applyBackupPayload,
   InventoryLocalStore
 } from './lib/inventory.js';
 import {
@@ -59,9 +66,29 @@ import {
   mergeQuickSyncIntoLocal
 } from './lib/quick-share.js';
 import { mountLiveIntel } from './live.js';
+import {
+  createVendorStoreState,
+  applyCachedResurgence,
+  applyLiveSourceResult,
+  getActiveVendorRelicsMap,
+  getNextVendorExpiryMs,
+  sortItemRelics
+} from './lib/vendor-store.js';
 
 const PAGE_STEP_MODS = 100;
 const PAGE_STEP_SOURCES = 80;
+const ASSET_VERSION = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+
+function versionedUrl(url) {
+  if (!ASSET_VERSION || typeof url !== 'string' || !url.startsWith('./')) return url;
+  return `${url}${url.includes('?') ? '&' : '?'}v=${encodeURIComponent(ASSET_VERSION)}`;
+}
 
 // 应用全局状态
 const state = {
@@ -146,6 +173,18 @@ const state = {
       return Array.isArray(raw) ? raw.filter(x => typeof x === 'string') : [];
     } catch { return []; }
   })(),
+  primeTargetMeta: (() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('wf_prime_target_meta_v1') || '{}');
+      return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch { return {}; }
+  })(),
+  primeCraftedMeta: (() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('wf_prime_crafted_meta_v1') || '{}');
+      return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch { return {}; }
+  })(),
   plannerShowOwnedAuto: true,
   plannerQuery: '',
   plannerOnlyOwnedRelics: false,
@@ -154,8 +193,10 @@ const state = {
   // 活动弹窗
   activeModal: null, // { type: 'relic'|'item'|'arcane'|'riven'|'mod'|'source', id: string }
 
-  // 实时瓦奇娅/奸商在售遗物映射（用于交叉核验已入库遗物是否限时复刻）
+  // 实时瓦奇娅/奸商在售遗物映射（分来源状态管理，防互相覆盖与过期误显）
+  vendorStore: createVendorStoreState(),
   liveVendorRelics: new Map(),
+  itemModalRelicSort: 'recommended',
 
   // 懒加载完成标记（首屏只拉遗物/价格/紫卡，大幅减少首屏体积）
   loadedSets: {
@@ -200,7 +241,7 @@ async function ensureDatasetLoaded(key) {
   const cfg = fileMap[key];
   if (!cfg) return;
 
-  lazyLoadPromises[key] = fetch(cfg.url)
+  lazyLoadPromises[key] = fetch(versionedUrl(cfg.url))
     .then(r => (r.ok ? r.json() : cfg.fallback))
     .catch(() => cfg.fallback)
     .then(data => {
@@ -538,11 +579,11 @@ async function init() {
       syncConfigRes,
       persistedSnap
     ] = await Promise.all([
-      fetch('./data/meta.json').then(r => r.json()),
-      fetch('./data/prices.json').then(r => r.json()).catch(() => ({ items: {} })),
-      fetch('./data/relics.json').then(r => r.json()),
-      fetch('./data/rivens.json').then(r => r.json()).catch(() => []),
-      fetch('./config/sync-config.json').then(r => r.json()).catch(() => ({})),
+      fetch(versionedUrl('./data/meta.json')).then(r => r.json()),
+      fetch(versionedUrl('./data/prices.json')).then(r => r.json()).catch(() => ({ items: {} })),
+      fetch(versionedUrl('./data/relics.json')).then(r => r.json()),
+      fetch(versionedUrl('./data/rivens.json')).then(r => r.json()).catch(() => []),
+      fetch(versionedUrl('./config/sync-config.json')).then(r => r.json()).catch(() => ({})),
       localStore.load()
     ]);
 
@@ -582,7 +623,18 @@ async function init() {
       getLocalPrimeTargets: () => state.primePlanTargets,
       getLocalCraftedStates: () => state.primeCraftedStates,
       getLocalRemovedTargets: () => state.primeRemovedTargets,
-      applyMergedState: async ({ snapshot, primeTargets, craftedStates, removedTargets, source }) => {
+      getLocalTargetMeta: () => normalizeTargetMeta(state.primeTargetMeta, {
+        fallbackTargets: state.primePlanTargets,
+        fallbackRemoved: state.primeRemovedTargets,
+        fallbackUpdatedAt: state.inventorySnapshot?.updatedAt || 0,
+        fallbackDeviceId: state.inventorySnapshot?.deviceId || ''
+      }),
+      getLocalCraftedMeta: () => normalizeCraftedMeta(state.primeCraftedMeta, {
+        fallbackStates: state.primeCraftedStates,
+        fallbackUpdatedAt: state.inventorySnapshot?.updatedAt || 0,
+        fallbackDeviceId: state.inventorySnapshot?.deviceId || ''
+      }),
+      applyMergedState: async ({ snapshot, primeTargets, craftedStates, removedTargets, targetMeta, craftedMeta, source }) => {
         state.inventorySnapshot = await localStore.save(snapshot);
         if (Array.isArray(primeTargets)) {
           state.primePlanTargets = primeTargets;
@@ -595,6 +647,14 @@ async function init() {
         if (Array.isArray(removedTargets)) {
           state.primeRemovedTargets = removedTargets;
           try { localStorage.setItem('wf_prime_removed_v1', JSON.stringify(removedTargets)); } catch {}
+        }
+        if (targetMeta && typeof targetMeta === 'object') {
+          state.primeTargetMeta = targetMeta;
+          try { localStorage.setItem('wf_prime_target_meta_v1', JSON.stringify(targetMeta)); } catch {}
+        }
+        if (craftedMeta && typeof craftedMeta === 'object') {
+          state.primeCraftedMeta = craftedMeta;
+          try { localStorage.setItem('wf_prime_crafted_meta_v1', JSON.stringify(craftedMeta)); } catch {}
         }
         refreshInventoryBadgesAndActiveUI();
         if (source === 'cloud_pull') {
@@ -622,13 +682,8 @@ async function init() {
       if (state.activeModal) reopenActiveModal();
     });
 
-    // 后台静默加载瓦奇娅 Prime 重生与虚空商人在售遗物，实时点亮可换遗物
-    fetchLiveVendorRelics().then((changed) => {
-      if (!changed) return;
-      if (state.activeView === 'relics') renderRelicsView();
-      else if (state.activeView === 'inventory') renderPrimePlanner();
-      if (state.activeModal?.type === 'relic' || state.activeModal?.type === 'item') reopenActiveModal();
-    });
+    // 后台静默加载瓦奇娅 Prime 重生与虚空商人在售遗物，实时点亮可换遗物并自动在到期/切回前台/手动刷新时更新
+    refreshLiveVendorRelics({ reason: 'init' });
 
     // 若已登录或已连接同步码，启动后静默拉取合并一次远端最新库存
     if (supabaseClient.isConnected()) {
@@ -655,6 +710,7 @@ function mutateInventory(mutatorFn, { rerenderModal = false, rerenderGrid = true
   const next = mutatorFn(state.inventorySnapshot);
   state.inventorySnapshot = localStore.saveSync(next);
   localStore.save(next).catch(() => {});
+  if (supabaseClient) supabaseClient.notifyLocalMutation();
   if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
   if (syncManager) syncManager.schedulePush();
 
@@ -957,8 +1013,17 @@ async function applyQuickSyncInput(rawInput, { closeModalAfter = false, silentEm
 
     state.inventorySnapshot = localStore.saveSync(merged.snapshot);
     localStore.save(merged.snapshot).catch(() => {});
+    const devId = state.inventorySnapshot?.deviceId || '';
+    const nowTs = Date.now();
+    for (const tid of decoded.primeTargets) {
+      state.primeTargetMeta = setTargetMetaState(state.primeTargetMeta, tid, true, { now: nowTs, deviceId: devId });
+    }
+    state.primeRemovedTargets = state.primeRemovedTargets.filter(id => !decoded.primeTargets.includes(id));
     state.primePlanTargets = merged.primeTargets;
     savePrimePlanTargets();
+    for (const [cid, cval] of Object.entries(decoded.craftedStates || {})) {
+      state.primeCraftedMeta = setCraftedMetaState(state.primeCraftedMeta, cid, cval, { now: nowTs, deviceId: devId });
+    }
     state.primeCraftedStates = merged.craftedStates;
     savePrimeCraftedStates();
 
@@ -1002,91 +1067,128 @@ function isEdgeProxyHost() {
   return !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/i.test(window.location.hostname);
 }
 
-/**
- * 后台轻量拉取瓦奇娅（Prime 重生）与虚空商人当前在售遗物，用于实时核验限时复刻
- */
-async function fetchLiveVendorRelics() {
-  const next = new Map();
+let vendorFetchSeq = 0;
+let vendorExpiryTimer = null;
+let cachedProjMap = null;
 
-  // 第一步：优先读取站内每 6 小时自动更新的 data/resurgence.json（国内零延迟、必成功）
-  try {
-    const localRes = await fetch('./data/resurgence.json');
-    if (localRes.ok) {
-      const localData = await localRes.json();
-      for (const [relicId, info] of Object.entries(localData?.relics || {})) {
-        if (relicId && info?.label) next.set(relicId, info);
-      }
+function vendorMapsEqual(a, b) {
+  if (a.size !== b.size) return false;
+  for (const [k, v] of a.entries()) {
+    const bv = b.get(k);
+    if (!bv || bv.label !== v.label || bv.source !== v.source || bv.costText !== v.costText) {
+      return false;
     }
-  } catch {}
-
-  const parseRelicIdFromName = (rawName = '') => {
-    const m = String(rawName).match(/\b(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Z0-9]+)\b/i);
-    return m ? `${m[1].toLowerCase()}_${m[2].toLowerCase()}` : '';
-  };
-  const extractProjKey = (uniqueName = '') => {
-    const tail = String(uniqueName || '').split('/').pop() || '';
-    if (!/VoidProjection|Projection/i.test(tail)) return '';
-    return tail.replace(/(Bronze|Silver|Gold|Platinum)$/i, '').toLowerCase();
-  };
-
-  const fetchJsonWithEdge = async (edgeTarget, directUrl) => {
-    if (isEdgeProxyHost()) {
-      try {
-        const edgeRes = await fetch(`./api/live?target=${encodeURIComponent(edgeTarget)}`);
-        if (edgeRes.ok) return await edgeRes.json();
-      } catch {}
-    }
-    try {
-      const res = await fetch(directUrl);
-      if (res.ok) return await res.json();
-    } catch {}
-    return null;
-  };
-
-  // 第二步：结合内部投影映射表实时解析瓦奇娅 Prime 重生与虚空商人当前在售遗物
-  try {
-    const [projMap, varziaRes, baroRes] = await Promise.all([
-      fetch('./data/relic-projections.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetchJsonWithEdge('vaultTrader', 'https://api.warframestat.us/pc/vaultTrader'),
-      fetchJsonWithEdge('voidTrader', 'https://api.warframestat.us/pc/voidTrader')
-    ]);
-
-    const resolveId = (item) => {
-      const byName = parseRelicIdFromName(item?.item || '');
-      if (byName) return byName;
-      const pk = extractProjKey(item?.uniqueName || '');
-      return pk ? (projMap?.[pk] || '') : '';
-    };
-
-    const liveFound = new Map();
-    for (const item of (varziaRes?.inventory || [])) {
-      const id = resolveId(item);
-      if (id) {
-        const aya = Number(item?.credits || 1);
-        liveFound.set(id, { label: '瓦奇娅重生可换', source: 'varzia', costText: `${aya} 阿耶精华` });
-      }
-    }
-    if (baroRes?.active) {
-      for (const item of (baroRes?.inventory || [])) {
-        const id = resolveId(item);
-        if (id) {
-          liveFound.set(id, {
-            label: '虚空商人在售',
-            source: 'baro',
-            costText: item?.ducats ? `${item.ducats} 杜卡德金币` : '限时出售'
-          });
-        }
-      }
-    }
-    if (liveFound.size > 0) {
-      next.clear();
-      for (const [k, v] of liveFound.entries()) next.set(k, v);
-    }
-  } catch {}
-
-  if (next.size === 0) return false;
-  state.liveVendorRelics = next;
+  }
   return true;
+}
+
+function rerenderVendorDependentViews() {
+  if (state.activeView === 'relics') renderRelicsView();
+  else if (state.activeView === 'inventory') renderPrimePlanner();
+  if (state.activeModal?.type === 'relic' || state.activeModal?.type === 'item') {
+    reopenActiveModal();
+  }
+}
+
+function scheduleVendorExpiryRefresh() {
+  if (vendorExpiryTimer) {
+    clearTimeout(vendorExpiryTimer);
+    vendorExpiryTimer = null;
+  }
+  const now = Date.now();
+  const nextExp = getNextVendorExpiryMs(state.vendorStore, { now });
+  if (!nextExp) return;
+  const delay = Math.min(2147483647, Math.max(1000, nextExp - now + 500));
+  vendorExpiryTimer = setTimeout(() => {
+    vendorExpiryTimer = null;
+    // 到期瞬间先剔除过期条目标记并立即触发一次实时刷新，防止过期货单无提示滞留
+    const afterExpire = getActiveVendorRelicsMap(state.vendorStore, { now: Date.now() });
+    if (!vendorMapsEqual(state.liveVendorRelics, afterExpire)) {
+      state.liveVendorRelics = afterExpire;
+      rerenderVendorDependentViews();
+    }
+    refreshLiveVendorRelics({ reason: 'expiry' });
+  }, delay);
+}
+
+/**
+ * 后台分来源拉取瓦奇娅（Prime 重生）与虚空商人当前在售遗物：
+ * - 单来源失败不清空另一来源
+ * - 双方返回合法空表时正确清空
+ * - 单调序号防止旧响应覆盖新响应
+ * - 统一挂接前台恢复、到期定时器与今日情报手动刷新
+ */
+async function fetchLiveVendorRelics({ skipLocalCache = false } = {}) {
+  const seq = ++vendorFetchSeq;
+  const now = Date.now();
+
+  // 第一步：首次读取站内每 6 小时自动更新的 data/resurgence.json（国内零延迟、按来源初始化）
+  if (!skipLocalCache) {
+    try {
+      const localRes = await fetch(versionedUrl('./data/resurgence.json'));
+      if (localRes.ok) {
+        const localData = await localRes.json();
+        applyCachedResurgence(state.vendorStore, localData, { now });
+      }
+    } catch {}
+  }
+
+  const fetchJsonStatus = async (edgeTarget, directUrl) => {
+    const urls = [];
+    if (isEdgeProxyHost()) {
+      urls.push(`./api/live?target=${encodeURIComponent(edgeTarget)}`);
+    }
+    urls.push(directUrl);
+    let lastReason = 'network_error';
+    for (const u of urls) {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) {
+          lastReason = `http_${res.status}`;
+          continue;
+        }
+        const data = await res.json();
+        return { ok: true, data };
+      } catch {
+        lastReason = 'network_error';
+      }
+    }
+    return { ok: false, reason: lastReason };
+  };
+
+  if (!cachedProjMap) {
+    try {
+      const pRes = await fetch(versionedUrl('./data/relic-projections.json'));
+      if (pRes.ok) cachedProjMap = await pRes.json();
+    } catch {}
+  }
+  const projMap = cachedProjMap || {};
+
+  // 第二步：分来源并发请求瓦奇娅与虚空商人实时接口
+  const [varziaRes, baroRes] = await Promise.all([
+    fetchJsonStatus('vaultTrader', 'https://api.warframestat.us/pc/vaultTrader'),
+    fetchJsonStatus('voidTrader', 'https://api.warframestat.us/pc/voidTrader')
+  ]);
+
+  const applyNow = Date.now();
+  applyLiveSourceResult(state.vendorStore, 'varzia', varziaRes, projMap, { now: applyNow, seq });
+  applyLiveSourceResult(state.vendorStore, 'baro', baroRes, projMap, { now: applyNow, seq });
+
+  const nextMap = getActiveVendorRelicsMap(state.vendorStore, { now: applyNow });
+  scheduleVendorExpiryRefresh();
+
+  const changed = !vendorMapsEqual(state.liveVendorRelics, nextMap);
+  state.liveVendorRelics = nextMap;
+  return changed;
+}
+
+function refreshLiveVendorRelics({ reason = 'manual' } = {}) {
+  return fetchLiveVendorRelics({ skipLocalCache: reason !== 'init' })
+    .then((changed) => {
+      if (changed) rerenderVendorDependentViews();
+      return changed;
+    })
+    .catch(() => false);
 }
 
 function formatFreshnessNote(isoOrTs, staleHours = 24) {
@@ -3020,7 +3122,13 @@ export function openItemModal(itemKey) {
   `;
   bindModalActionButtons(elements.modalHeaderContent);
 
-  const relicRows = (item.relics || []).map(r => {
+  const sortedRelics = sortItemRelics(item.relics || [], {
+    inventorySnapshot: state.inventorySnapshot,
+    liveVendorRelics: state.liveVendorRelics,
+    sortMode: state.itemModalRelicSort || 'recommended'
+  });
+
+  const relicRows = sortedRelics.map(r => {
     const ownedRelic = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.relicId);
     const vendorInfo = state.liveVendorRelics.get(r.relicId);
     const statusCls = vendorInfo?.label ? 'badge-gold' : (r.unlisted ? 'badge-unlisted' : (!r.vaulted ? 'badge-obtainable' : 'badge-vaulted'));
@@ -3070,9 +3178,16 @@ export function openItemModal(itemKey) {
       </div>
     </div>
 
-    <h4 style="color: var(--text-primary); font-size: 1rem; margin: 1rem 0 0.5rem 0;">
-      📦 所在遗物列表 (${item.relics ? item.relics.length : 0} 个)
-    </h4>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 0.5rem 0;">
+      <h4 style="color: var(--text-primary); font-size: 1rem; margin: 0;">
+        📦 所在遗物列表 (${item.relics ? item.relics.length : 0} 个)
+      </h4>
+      <select id="item-modal-relic-sort" class="select-control" style="padding: 0.25rem 0.5rem; font-size: 0.78rem; width: auto;" aria-label="所在遗物排序方式">
+        <option value="recommended" ${state.itemModalRelicSort === 'recommended' ? 'selected' : ''}>默认排序（持有 → 可兑换 → 可刷 → 入库）</option>
+        <option value="name" ${state.itemModalRelicSort === 'name' ? 'selected' : ''}>按遗物名称</option>
+        <option value="rarity" ${state.itemModalRelicSort === 'rarity' ? 'selected' : ''}>按掉落稀有度</option>
+      </select>
+    </div>
     <div style="overflow-x: auto;">
       <table class="rewards-table">
         <thead>
@@ -3097,6 +3212,14 @@ export function openItemModal(itemKey) {
       openRelicModal(link.getAttribute('data-relic-id'));
     });
   });
+
+  const itemRelicSortEl = elements.modalBodyContent.querySelector('#item-modal-relic-sort');
+  if (itemRelicSortEl) {
+    itemRelicSortEl.addEventListener('change', (e) => {
+      state.itemModalRelicSort = e.target.value || 'recommended';
+      openItemModal(itemKey);
+    });
+  }
 
   bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
   elements.detailModal.classList.add('active');
@@ -3807,30 +3930,49 @@ function closeGuideModal() {
 }
 
 /**
- * 加载仓库预置库存（通过 #load=owner 触发，不污染新访客默认空库存）
+ * 加载虚构示例仓库（通过 #load=sample 触发，导入前必须预览确认，取消后本地与云端零改动）
  */
-async function loadOwnerWarehousePreset() {
+async function loadSampleWarehousePreset() {
   try {
-    const res = await fetch('./data/owner-inventory.json');
-    if (!res.ok) throw new Error('未能读取预置仓库数据');
+    const res = await fetch('./data/sample-inventory.json');
+    if (!res.ok) throw new Error('未能读取示例仓库数据');
     const raw = await res.json();
     const converted = convertLegacyChatgptBackup(raw, state.inventorySnapshot, state.primeSetsCatalog);
-    if (!converted) throw new Error('预置仓库数据格式无效');
+    if (!converted) throw new Error('示例仓库数据格式无效');
+
+    const ok = window.confirm(
+      `即将导入虚构示例仓库：\n` +
+      `• 收集目标：${converted.stats.targets} 套\n` +
+      `• Prime 部件：${converted.stats.parts} 种\n` +
+      `• 遗物：${converted.stats.relics} 种\n\n` +
+      `导入将合并到当前本机库存${supabaseClient?.isConnected() ? '并同步至云端' : ''}，确认继续？`
+    );
+    if (!ok) {
+      showToast('已取消示例仓库导入，未修改任何库存数据', 'info', 2400);
+      return;
+    }
 
     state.inventorySnapshot = localStore.saveSync(converted.snapshot);
     localStore.save(converted.snapshot).catch(() => {});
     if (converted.targetIds.length > 0) {
+      const devId = state.inventorySnapshot?.deviceId || '';
+      const nowTs = Date.now();
+      for (const tid of converted.targetIds) {
+        state.primeTargetMeta = setTargetMetaState(state.primeTargetMeta, tid, true, { now: nowTs, deviceId: devId });
+      }
+      state.primeRemovedTargets = state.primeRemovedTargets.filter(id => !converted.targetIds.includes(id));
       state.primePlanTargets = [...new Set([...converted.targetIds, ...state.primePlanTargets])];
       savePrimePlanTargets();
     }
+    if (supabaseClient) supabaseClient.notifyLocalMutation();
     if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
     if (syncManager) syncManager.schedulePush();
 
     refreshInventoryBadgesAndActiveUI();
     switchView('inventory');
-    showToast(`✅ 已同步你的仓库：${converted.stats.targets} 套目标、${converted.stats.parts} 种 Prime 部件`, 'success', 4500);
+    showToast(`✅ 已导入示例仓库：${converted.stats.targets} 套目标、${converted.stats.parts} 种 Prime 部件`, 'success', 4000);
   } catch (err) {
-    showToast(err?.message || '同步仓库失败', 'error', 3600);
+    showToast(err?.message || '导入示例仓库失败', 'error', 3600);
   }
 }
 
@@ -3857,12 +3999,20 @@ function handleHashRouting() {
     return;
   }
 
-  if (params.get('load') === 'owner') {
-    loadOwnerWarehousePreset().finally(() => {
+  const loadPreset = params.get('load');
+  if (loadPreset === 'sample') {
+    loadSampleWarehousePreset().finally(() => {
       try {
         window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
       } catch {}
     });
+    return;
+  }
+  if (loadPreset === 'owner') {
+    showToast('出于隐私保护，公开发布站点已移除个人预置库存；请使用 16 位同步码或 JSON 备份导入', 'info', 4200);
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
+    } catch {}
     return;
   }
 
@@ -3898,7 +4048,9 @@ function savePrimePlanTargets() {
   try {
     localStorage.setItem('wf_prime_plan_v1', JSON.stringify(state.primePlanTargets));
     localStorage.setItem('wf_prime_removed_v1', JSON.stringify(state.primeRemovedTargets));
+    localStorage.setItem('wf_prime_target_meta_v1', JSON.stringify(state.primeTargetMeta));
   } catch {}
+  if (supabaseClient) supabaseClient.notifyLocalMutation();
   if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
 }
 
@@ -3928,7 +4080,9 @@ function populatePlannerSelect() {
 function savePrimeCraftedStates() {
   try {
     localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(state.primeCraftedStates));
+    localStorage.setItem('wf_prime_crafted_meta_v1', JSON.stringify(state.primeCraftedMeta));
   } catch {}
+  if (supabaseClient) supabaseClient.notifyLocalMutation();
   if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
 }
 
@@ -4094,6 +4248,11 @@ function renderPrimePlanner() {
       const id = btn.getAttribute('data-planner-remove');
       state.primePlanTargets = state.primePlanTargets.filter(x => x !== id);
       if (id && !state.primeRemovedTargets.includes(id)) state.primeRemovedTargets.push(id);
+      if (id) {
+        state.primeTargetMeta = setTargetMetaState(state.primeTargetMeta, id, false, {
+          deviceId: state.inventorySnapshot?.deviceId || ''
+        });
+      }
       savePrimePlanTargets();
       renderPrimePlanner();
     });
@@ -4103,8 +4262,11 @@ function renderPrimePlanner() {
     sel.addEventListener('change', () => {
       const id = sel.getAttribute('data-planner-craft');
       const next = sel.value || '';
-      // 使用显式空字符串覆盖而非 delete，确保云端同步时也能正确改回“收集中”不被旧状态覆写
+      // 使用显式空字符串 + 逐装备版本元数据，确保云端同步时能正确退回“收集中”不被旧状态覆写
       state.primeCraftedStates[id] = next;
+      state.primeCraftedMeta = setCraftedMetaState(state.primeCraftedMeta, id, next, {
+        deviceId: state.inventorySnapshot?.deviceId || ''
+      });
       savePrimeCraftedStates();
       renderPrimePlanner();
       const labelMap = { '': '收集中', crafted: '已制作', mastered: '已满级', xp_done: '已获得段位' };
@@ -4680,6 +4842,9 @@ function setupEventListeners() {
       if (!id || state.primePlanTargets.includes(id)) return;
       state.primePlanTargets.unshift(id);
       state.primeRemovedTargets = state.primeRemovedTargets.filter(x => x !== id);
+      state.primeTargetMeta = setTargetMetaState(state.primeTargetMeta, id, true, {
+        deviceId: state.inventorySnapshot?.deviceId || ''
+      });
       savePrimePlanTargets();
       renderPrimePlanner();
       showToast('已加入 Prime 收集计划', 'success', 1600);
@@ -4799,10 +4964,10 @@ function setupEventListeners() {
         closeGuideModal();
       } else if (elements.authModal?.classList.contains('active')) {
         closeAuthModal();
-      } else if (elements.searchDropdown.classList.contains('active')) {
-        elements.searchDropdown.classList.remove('active');
       } else if (elements.detailModal.classList.contains('active')) {
         closeModal();
+      } else if (elements.searchDropdown.classList.contains('active')) {
+        elements.searchDropdown.classList.remove('active');
       }
     }
   });
@@ -4936,13 +5101,24 @@ function setupEventListeners() {
     });
   }
 
-  // JSON 本地导出 / 导入兜底
+  // JSON 本地导出 / 导入兜底（P2-01：完整备份含墓碑、目标与制作状态元数据；导入区分完整恢复与合并）
   const exportInventoryJsonFile = () => {
-    const exportPayload = {
-      ...state.inventorySnapshot,
+    const exportPayload = createBackupPayload({
+      snapshot: state.inventorySnapshot,
       primeTargets: state.primePlanTargets,
-      craftedStates: state.primeCraftedStates
-    };
+      targetMeta: normalizeTargetMeta(state.primeTargetMeta, {
+        fallbackTargets: state.primePlanTargets,
+        fallbackRemoved: state.primeRemovedTargets,
+        fallbackUpdatedAt: state.inventorySnapshot?.updatedAt || 0,
+        fallbackDeviceId: state.inventorySnapshot?.deviceId || ''
+      }),
+      craftedStates: state.primeCraftedStates,
+      craftedMeta: normalizeCraftedMeta(state.primeCraftedMeta, {
+        fallbackStates: state.primeCraftedStates,
+        fallbackUpdatedAt: state.inventorySnapshot?.updatedAt || 0,
+        fallbackDeviceId: state.inventorySnapshot?.deviceId || ''
+      })
+    });
     const dataStr = JSON.stringify(exportPayload, null, 2);
     const blob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -4951,7 +5127,7 @@ function setupEventListeners() {
     a.download = `wf-relic-cn-inventory-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('已导出库存 JSON 备份文件', 'success');
+    showToast('已导出完整库存 JSON 备份文件（含删除记录、收集目标与制作状态）', 'success');
   };
 
   if (elements.btnExportJson) {
@@ -5014,16 +5190,32 @@ function setupEventListeners() {
         const text = await file.text();
         const raw = JSON.parse(text);
 
-        // 优先兼容旧版 chatgpt.site 导出的 Warframe库存-*.json 备份格式
+        // 1. 优先兼容旧版 chatgpt.site 导出的 Warframe库存-*.json 备份格式
         const legacy = convertLegacyChatgptBackup(raw, state.inventorySnapshot, state.primeSetsCatalog);
         if (legacy) {
+          const ok = window.confirm(
+            `检测到旧版仓库备份：\n` +
+            `• 收集目标：${legacy.stats.targets} 套\n` +
+            `• 部件：${legacy.stats.parts} 种 · 遗物：${legacy.stats.relics} 种\n\n` +
+            `确认合并导入到当前库存？`
+          );
+          if (!ok) {
+            showToast('已取消备份导入', 'info', 2000);
+            return;
+          }
           state.inventorySnapshot = localStore.saveSync(legacy.snapshot);
           localStore.save(legacy.snapshot).catch(() => {});
           if (legacy.targetIds.length > 0) {
-            const mergedTargets = [...new Set([...legacy.targetIds, ...state.primePlanTargets])];
-            state.primePlanTargets = mergedTargets;
+            const devId = state.inventorySnapshot?.deviceId || '';
+            const nowTs = Date.now();
+            for (const tid of legacy.targetIds) {
+              state.primeTargetMeta = setTargetMetaState(state.primeTargetMeta, tid, true, { now: nowTs, deviceId: devId });
+            }
+            state.primeRemovedTargets = state.primeRemovedTargets.filter(id => !legacy.targetIds.includes(id));
+            state.primePlanTargets = [...new Set([...legacy.targetIds, ...state.primePlanTargets])];
             savePrimePlanTargets();
           }
+          if (supabaseClient) supabaseClient.notifyLocalMutation();
           if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
           if (syncManager) syncManager.schedulePush();
           refreshInventoryBadgesAndActiveUI();
@@ -5031,26 +5223,70 @@ function setupEventListeners() {
           switchView('inventory');
           showToast(`已兼容导入旧版备份：${legacy.stats.targets} 套目标、${legacy.stats.parts} 种部件、${legacy.stats.relics} 种遗物`, 'success', 4000);
         } else {
-          const importedSnap = normalizeSnapshot(raw);
-          const entries = Object.values(importedSnap.entries).filter(x => !x.deleted && x.qty > 0);
-          if (Array.isArray(raw?.primeTargets) && raw.primeTargets.length > 0) {
-            state.primePlanTargets = [...new Set([...raw.primeTargets.filter(x => typeof x === 'string'), ...state.primePlanTargets])];
-            savePrimePlanTargets();
+          // 2. 先完整校验，损坏文件直接抛错且不产生任何部分写入
+          const preview = summarizeBackupPayload(raw);
+          const proceed = window.confirm(
+            `备份文件校验通过 (v${preview.version})：\n` +
+            `• 有效物品：${preview.activeEntryCount} 种（共 ${preview.totalPieces} 件）\n` +
+            `• 清零/删除记录：${preview.tombstoneCount} 条\n` +
+            `• 收集目标：${preview.targetCount} 套 · 已标记制作状态：${preview.craftedCount} 套\n\n` +
+            `点击「确定」进入导入方式选择；点击「取消」不做任何改动。`
+          );
+          if (!proceed) {
+            showToast('已取消备份导入，未修改本地与云端数据', 'info', 2200);
+            return;
           }
-          if (raw?.craftedStates && typeof raw.craftedStates === 'object') {
-            state.primeCraftedStates = { ...state.primeCraftedStates, ...raw.craftedStates };
-            savePrimeCraftedStates();
-          }
-          mutateInventory((snap) => applyBatchImport(snap, entries, {
-            mode: 'set',
+
+          const useFullRestore = window.confirm(
+            `请选择导入方式：\n\n` +
+            `• 点击「确定」= 完整恢复（严格按备份覆盖，当前多余条目与目标将被清零并同步到云端）\n` +
+            `• 点击「取消」= 合并导入（按修改时间合并到现有库存，保留本机其他较新改动）`
+          );
+
+          const applied = applyBackupPayload(raw, {
+            snapshot: state.inventorySnapshot,
+            primeTargets: state.primePlanTargets,
+            removedTargets: state.primeRemovedTargets,
+            targetMeta: state.primeTargetMeta,
+            craftedStates: state.primeCraftedStates,
+            craftedMeta: state.primeCraftedMeta
+          }, {
+            mode: useFullRestore ? 'restore' : 'merge',
+            deviceId: state.inventorySnapshot?.deviceId || '',
             deviceLabel: detectDeviceLabel()
-          }));
+          });
+
+          state.inventorySnapshot = localStore.saveSync(applied.snapshot);
+          localStore.save(applied.snapshot).catch(() => {});
+          state.primePlanTargets = applied.primeTargets;
+          state.primeRemovedTargets = applied.removedTargets;
+          state.primeTargetMeta = applied.targetMeta;
+          state.primeCraftedStates = applied.craftedStates;
+          state.primeCraftedMeta = applied.craftedMeta;
+          try {
+            localStorage.setItem('wf_prime_plan_v1', JSON.stringify(state.primePlanTargets));
+            localStorage.setItem('wf_prime_removed_v1', JSON.stringify(state.primeRemovedTargets));
+            localStorage.setItem('wf_prime_target_meta_v1', JSON.stringify(state.primeTargetMeta));
+            localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(state.primeCraftedStates));
+            localStorage.setItem('wf_prime_crafted_meta_v1', JSON.stringify(state.primeCraftedMeta));
+          } catch {}
+          if (supabaseClient) supabaseClient.notifyLocalMutation();
+          if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
+          if (syncManager) syncManager.schedulePush();
+
+          refreshInventoryBadgesAndActiveUI();
           closeAuthModal();
           switchView('inventory');
-          showToast(`已成功导入 ${entries.length} 种库存记录`, 'success');
+          showToast(
+            useFullRestore
+              ? `已完整恢复备份：${preview.activeEntryCount} 种库存、${preview.targetCount} 套目标`
+              : `已合并导入备份：${preview.activeEntryCount} 种库存记录`,
+            'success',
+            3600
+          );
         }
       } catch (err) {
-        showToast(`JSON 文件解析失败: ${err.message}`, 'error');
+        showToast(`JSON 备份无效，未修改现有库存：${err.message}`, 'error', 4200);
       } finally {
         e.target.value = '';
       }
@@ -5231,9 +5467,10 @@ function setupEventListeners() {
     });
   }
 
-  // 切回标签页或网络恢复时自动拉取云端最新库存（手机改完切回电脑浏览器即刻无感刷新！）
+  // 切回标签页或网络恢复时自动拉取云端最新库存并统一刷新瓦奇娅/奸商在售遗物（P3-03）
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
+      refreshLiveVendorRelics({ reason: 'visibility' });
       if (supabaseClient?.isConnected()) {
         supabaseClient.syncNow({ pushIfNew: false }).catch(() => {});
       } else if (syncManager?.isConfigured()) {
@@ -5242,11 +5479,15 @@ function setupEventListeners() {
     }
   });
   window.addEventListener('online', () => {
+    refreshLiveVendorRelics({ reason: 'online' });
     if (supabaseClient?.isConnected()) {
       supabaseClient.syncNow({ pushIfNew: true }).catch(() => {});
     } else if (syncManager?.isConfigured()) {
       syncManager.syncNow({ pushIfNew: true }).catch(() => {});
     }
+  });
+  window.addEventListener('wf:vendor-sync-needed', (e) => {
+    refreshLiveVendorRelics({ reason: e?.detail?.reason || 'live_refresh' });
   });
 
   // 游戏原版插图双源自动降级（WFM 静态资源 <-> WarframeStat CDN，两源都不可达时优雅隐藏）

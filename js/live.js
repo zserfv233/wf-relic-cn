@@ -882,7 +882,7 @@ function scheduleExpiry() {
   }
 }
 
-async function refresh() {
+async function refresh(reason = 'manual') {
   if (dom.refreshBtn?.disabled) return;
   if (dom.refreshBtn) {
     dom.refreshBtn.disabled = true;
@@ -890,6 +890,9 @@ async function refresh() {
   }
   try {
     await Promise.all(FEEDS.map(refreshFeed));
+    if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('wf:vendor-sync-needed', { detail: { reason } }));
+    }
   } finally {
     if (dom.refreshBtn) {
       dom.refreshBtn.disabled = false;
@@ -905,25 +908,25 @@ export function mountLiveIntel() {
 
   if (!mounted) {
     mounted = true;
-    dom.refreshBtn?.addEventListener('click', refresh);
+    dom.refreshBtn?.addEventListener('click', () => refresh('live_manual'));
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && isLivePanelVisible()) {
         tickAllDials();
-        refresh();
+        refresh('live_visibility');
       }
     });
     tickTimer = setInterval(() => {
       if (isLivePanelVisible()) tickAllDials();
     }, 1000);
     pollTimer = setInterval(() => {
-      if (!document.hidden && isLivePanelVisible()) refresh();
+      if (!document.hidden && isLivePanelVisible()) refresh('live_poll');
     }, REFRESH_INTERVAL_MS);
     tickAllDials();
-    refresh();
+    refresh('live_init');
   } else {
     tickAllDials();
     if (!snapshots.has('world') || !snapshots.has('valence')) {
-      refresh();
+      refresh('live_remount');
     }
   }
 }

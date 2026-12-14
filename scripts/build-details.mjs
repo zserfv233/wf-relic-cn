@@ -2,8 +2,8 @@
 /**
  * scripts/build-details.mjs
  * 自动增量构建与更新 data/details.json（游戏原版插图、MOD 卡面、中文说明与各等级属性）
- * 策略：以现有 data/details.json 为安全基线，合并最新 WFCD + Warframe.Market v2 元数据，
- * 新增 Prime 战甲/武器/遗物/MOD/赋能自动补图补文，永不因单个源波动丢失已有数据。
+ * - P2-08：按来源有效性更新同长度 MOD 等级/描述/兼容类型/插图，人工覆盖翻译独立保留（config/details-overrides.json）
+ * - P2-09：分来源输出成功状态、时间与各字段覆盖率报告；关键来源失败保留旧内容并显式告警
  */
 
 import fs from 'node:fs';
@@ -14,10 +14,11 @@ import { getExtraPrimeItems } from '../js/lib/prime-planner.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DEFAULT_DATA_DIR = path.join(ROOT_DIR, 'data');
+const DEFAULT_OVERRIDES_PATH = path.join(ROOT_DIR, 'config', 'details-overrides.json');
 
 const WFCD_BASE = 'https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json';
-const EXTRA_WFCD_FILES = [
+export const EXTRA_WFCD_FILES = [
   'Mods.json',
   'Arcanes.json',
   'Warframes.json',
@@ -68,12 +69,18 @@ const COMPAT_ZH = {
 };
 
 function parseArgs(argv) {
-  const opts = { rawDir: path.join(ROOT_DIR, '.tmp-raw-details'), download: false };
+  const opts = {
+    rawDir: path.join(ROOT_DIR, '.tmp-raw-details'),
+    download: false,
+    strict: false
+  };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--raw' && argv[i + 1]) {
       opts.rawDir = path.resolve(argv[++i]);
     } else if (argv[i] === '--download') {
       opts.download = true;
+    } else if (argv[i] === '--strict') {
+      opts.strict = true;
     }
   }
   return opts;
@@ -88,35 +95,48 @@ function readJsonSafe(filePath, fallback = null) {
   }
 }
 
-async function fetchJsonWithTimeout(url, headers = {}, timeoutMs = 25000) {
+async function fetchJsonWithTimeout(url, headers = {}, { fetchImpl = globalThis.fetch, timeoutMs = 25000 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
+    const res = await fetchImpl(url, {
       headers: { 'User-Agent': 'wf-relic-cn/details-builder', ...headers },
       signal: controller.signal
     });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
+    if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+    const data = await res.json();
+    return { ok: true, data };
+  } catch (err) {
+    return { ok: false, error: err?.message || 'network_error' };
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function loadOrFetchRaw(rawDir, fileName, url, headers = {}, allowDownload = false) {
+async function loadOrFetchRaw(rawDir, fileName, url, headers = {}, { allowDownload = false, fetchImpl = globalThis.fetch } = {}) {
   const filePath = path.join(rawDir, fileName);
-  const cached = readJsonSafe(filePath, null);
-  if (cached !== null) return cached;
-  if (!allowDownload) return null;
-
-  const data = await fetchJsonWithTimeout(url, headers);
-  if (data !== null) {
-    fs.mkdirSync(rawDir, { recursive: true });
-    fs.writeFileSync(filePath, JSON.stringify(data));
+  if (fs.existsSync(filePath)) {
+    try {
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      const stat = fs.statSync(filePath);
+      return { status: 'ok', data, updatedAt: stat.mtime.toISOString(), source: 'cache' };
+    } catch (err) {
+      if (!allowDownload) {
+        return { status: 'error', data: null, error: `corrupted_cache: ${err?.message || 'parse error'}` };
+      }
+    }
   }
-  return data;
+  if (!allowDownload) {
+    return { status: 'missing', data: null, error: 'not_downloaded' };
+  }
+
+  const fetched = await fetchJsonWithTimeout(url, headers, { fetchImpl });
+  if (fetched.ok && fetched.data !== null) {
+    fs.mkdirSync(rawDir, { recursive: true });
+    fs.writeFileSync(filePath, JSON.stringify(fetched.data));
+    return { status: 'ok', data: fetched.data, updatedAt: new Date().toISOString(), source: 'download' };
+  }
+  return { status: 'error', data: null, error: fetched.error || 'fetch_failed' };
 }
 
 function normalizeNameKey(name = '') {
@@ -148,32 +168,67 @@ function translateCompat(rawCompat = '') {
   return COMPAT_ZH[upper] || clean;
 }
 
-export async function buildDetails({ rawDir, download = false } = {}) {
-  const detailsPath = path.join(DATA_DIR, 'details.json');
+function hasCjk(text = '') {
+  return /[\u4e00-\u9fff]/.test(String(text || ''));
+}
+
+export async function buildDetails({
+  rawDir,
+  dataDir = DEFAULT_DATA_DIR,
+  overridesPath = DEFAULT_OVERRIDES_PATH,
+  download = false,
+  fetchImpl = globalThis.fetch
+} = {}) {
+  const detailsPath = path.join(dataDir, 'details.json');
   const existing = readJsonSafe(detailsPath, {}) || {};
+  const manualOverrides = readJsonSafe(overridesPath, {}) || {};
   const details = {};
   for (const [k, v] of Object.entries(existing)) {
     if (v && typeof v === 'object') details[k] = { ...v };
   }
 
-  const relicsJson = readJsonSafe(path.join(DATA_DIR, 'relics.json'), { relics: [], items: {} });
-  const arcanes = readJsonSafe(path.join(DATA_DIR, 'arcanes.json'), []);
-  const mods = readJsonSafe(path.join(DATA_DIR, 'mods.json'), []);
-  const rivens = readJsonSafe(path.join(DATA_DIR, 'rivens.json'), []);
+  const relicsJson = readJsonSafe(path.join(dataDir, 'relics.json'), { relics: [], items: {} });
+  const arcanes = readJsonSafe(path.join(dataDir, 'arcanes.json'), []);
+  const mods = readJsonSafe(path.join(dataDir, 'mods.json'), []);
+  const rivens = readJsonSafe(path.join(dataDir, 'rivens.json'), []);
+
+  const sourceReport = {};
 
   // 1. 加载共享原始数据（WFM v2 图标 + WFCD 中文翻译表）
-  const wfmRaw = await loadOrFetchRaw(
+  const wfmLoaded = await loadOrFetchRaw(
     rawDir,
     'wfm_items_v2.json',
     'https://api.warframe.market/v2/items',
     { Language: 'zh-hans' },
-    download
+    { allowDownload: download, fetchImpl }
   );
-  const zhMap = await loadOrFetchRaw(rawDir, 'zh.json', `${WFCD_BASE}/i18n/zh.json`, {}, download) || {};
+  const wfmItems = Array.isArray(wfmLoaded.data?.data)
+    ? wfmLoaded.data.data
+    : (Array.isArray(wfmLoaded.data) ? wfmLoaded.data : []);
+  sourceReport['wfm_items_v2.json'] = {
+    status: wfmLoaded.status === 'ok' && wfmItems.length > 0 ? 'ok' : (wfmLoaded.status === 'ok' ? 'error' : wfmLoaded.status),
+    count: wfmItems.length,
+    updatedAt: wfmLoaded.updatedAt || null,
+    error: wfmLoaded.error || (wfmLoaded.status === 'ok' && wfmItems.length === 0 ? 'empty_payload' : null)
+  };
+
+  const zhLoaded = await loadOrFetchRaw(
+    rawDir,
+    'zh.json',
+    `${WFCD_BASE}/i18n/zh.json`,
+    {},
+    { allowDownload: download, fetchImpl }
+  );
+  const zhMap = zhLoaded.data && typeof zhLoaded.data === 'object' && !Array.isArray(zhLoaded.data) ? zhLoaded.data : {};
+  sourceReport['zh.json'] = {
+    status: zhLoaded.status === 'ok' && Object.keys(zhMap).length > 0 ? 'ok' : (zhLoaded.status === 'ok' ? 'error' : zhLoaded.status),
+    count: Object.keys(zhMap).length,
+    updatedAt: zhLoaded.updatedAt || null,
+    error: zhLoaded.error || null
+  };
 
   // 索引 WFM v2 物品的 icon 与 thumb
   const wfmBySlug = new Map();
-  const wfmItems = Array.isArray(wfmRaw?.data) ? wfmRaw.data : (Array.isArray(wfmRaw) ? wfmRaw : []);
   for (const it of wfmItems) {
     const slug = String(it?.slug || '').trim();
     if (!slug) continue;
@@ -185,12 +240,20 @@ export async function buildDetails({ rawDir, download = false } = {}) {
     }
   }
 
-  // 2. 加载 WFCD 装备 / MOD / 赋能元数据（取原版插图 art、中文描述与等级属性）
+  // 2. 加载 WFCD 装备 / MOD / 赋能元数据（分来源记录状态，任一失败保留已有条目并告警）
   const wfcdByName = new Map();
   const wfcdSetBySlug = new Map();
   for (const fileName of EXTRA_WFCD_FILES) {
-    const list = await loadOrFetchRaw(rawDir, fileName, `${WFCD_BASE}/${fileName}`, {}, download);
-    if (!Array.isArray(list)) continue;
+    const loaded = await loadOrFetchRaw(rawDir, fileName, `${WFCD_BASE}/${fileName}`, {}, { allowDownload: download, fetchImpl });
+    const list = Array.isArray(loaded.data) ? loaded.data : null;
+    sourceReport[fileName] = {
+      status: loaded.status === 'ok' && list ? 'ok' : (loaded.status === 'ok' ? 'error' : loaded.status),
+      count: list ? list.length : 0,
+      updatedAt: loaded.updatedAt || null,
+      error: loaded.error || (loaded.status === 'ok' && !list ? 'invalid_array' : null)
+    };
+    if (!list) continue;
+
     for (const item of list) {
       const name = String(item?.name || '').trim();
       if (!name) continue;
@@ -210,17 +273,42 @@ export async function buildDetails({ rawDir, download = false } = {}) {
     }
   }
 
+  // P2-08：按上游有效性更新已有字段（包括同长度 MOD 等级变动、描述、兼容类型与插图），
+  // 若上游缺失则保留旧值不清空；人工覆盖字段在最后统一独立保留。
   const upsert = (key, patch = {}) => {
     if (!key) return;
     const cur = details[key] ? { ...details[key] } : {};
-    if (patch.description && !cur.description) cur.description = patch.description;
-    if (patch.levels && (!Array.isArray(cur.levels) || cur.levels.length < patch.levels.length)) {
-      cur.levels = patch.levels;
+    if (patch.description && String(patch.description).trim()) {
+      // 若现有是中文描述而新上游因缺 zh.json 退化成了纯英文，则保留中文；否则正常更新
+      const nextDesc = String(patch.description).trim();
+      if (!cur.description || hasCjk(nextDesc) || !hasCjk(cur.description)) {
+        cur.description = nextDesc;
+      }
     }
-    if (patch.compat && !cur.compat) cur.compat = patch.compat;
-    if (patch.art && !cur.art) cur.art = patch.art;
-    if (patch.icon) cur.icon = patch.icon;
-    if (patch.thumb) cur.thumb = patch.thumb;
+    if (Array.isArray(patch.levels) && patch.levels.length > 0) {
+      const nextHasZh = patch.levels.some(hasCjk);
+      const curHasZh = Array.isArray(cur.levels) && cur.levels.some(hasCjk);
+      if (!Array.isArray(cur.levels) || nextHasZh || !curHasZh) {
+        cur.levels = patch.levels;
+      }
+    }
+    if (patch.compat && String(patch.compat).trim()) {
+      cur.compat = String(patch.compat).trim();
+    }
+    if (patch.art && String(patch.art).trim()) {
+      cur.art = String(patch.art).trim();
+    }
+    if (patch.icon && String(patch.icon).trim()) cur.icon = String(patch.icon).trim();
+    if (patch.thumb && String(patch.thumb).trim()) cur.thumb = String(patch.thumb).trim();
+
+    // 独立应用人工覆盖（高优先级，永不被上游覆盖）
+    const ov = manualOverrides[key];
+    if (ov && typeof ov === 'object') {
+      for (const [fk, fv] of Object.entries(ov)) {
+        if (fv !== undefined && fv !== null && fv !== '') cur[fk] = fv;
+      }
+    }
+
     if (Object.keys(cur).length > 0) {
       details[key] = cur;
     }
@@ -297,19 +385,51 @@ export async function buildDetails({ rawDir, download = false } = {}) {
     });
   }
 
-  // 6. 排序写回（严格保护：条目数不得少于更新前基线）
+  // 确保纯人工覆盖条目也得到保留
+  for (const [k, ov] of Object.entries(manualOverrides)) {
+    if (ov && typeof ov === 'object' && details[k]) {
+      details[k] = { ...details[k], ...ov };
+    }
+  }
+
+  // 6. 排序写回与分维度覆盖率统计（P2-09）
   const prevCount = Object.keys(existing).length;
   const nextCount = Object.keys(details).length;
   if (nextCount < prevCount) {
     throw new Error(`details.json 安全保护触发：新条目数 (${nextCount}) 少于原有条目数 (${prevCount})`);
   }
 
+  const coverage = {
+    total: nextCount,
+    withArt: 0,
+    withIcon: 0,
+    withLevels: 0,
+    withZhDesc: 0
+  };
+  for (const rec of Object.values(details)) {
+    if (rec?.art) coverage.withArt++;
+    if (rec?.icon || rec?.thumb) coverage.withIcon++;
+    if (Array.isArray(rec?.levels) && rec.levels.length > 0) coverage.withLevels++;
+    if (rec?.description && hasCjk(rec.description)) coverage.withZhDesc++;
+  }
+
+  const failedSources = Object.entries(sourceReport)
+    .filter(([, info]) => info.status !== 'ok')
+    .map(([name, info]) => ({ name, status: info.status, error: info.error }));
+
   const sorted = {};
   for (const k of Object.keys(details).sort()) {
     sorted[k] = details[k];
   }
   fs.writeFileSync(detailsPath, JSON.stringify(sorted));
-  return { prevCount, nextCount, added: nextCount - prevCount };
+  return {
+    prevCount,
+    nextCount,
+    added: nextCount - prevCount,
+    sourceReport,
+    failedSources,
+    coverage
+  };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
@@ -317,4 +437,15 @@ if (isMain) {
   const opts = parseArgs(process.argv.slice(2));
   const res = await buildDetails(opts);
   console.log(`[build-details] 完成：${res.prevCount} -> ${res.nextCount} 条（新增 ${res.added} 条）`);
+  console.log(`[build-details] 覆盖率：插图 ${res.coverage.withArt}/${res.coverage.total} · 图标 ${res.coverage.withIcon}/${res.coverage.total} · 等级 ${res.coverage.withLevels} · 中文描述 ${res.coverage.withZhDesc}`);
+  for (const [name, info] of Object.entries(res.sourceReport)) {
+    const tag = info.status === 'ok' ? 'OK' : `WARN(${info.status})`;
+    console.log(`  - ${name}: ${tag} count=${info.count}${info.updatedAt ? ` updated=${info.updatedAt}` : ''}${info.error ? ` err=${info.error}` : ''}`);
+  }
+  if (res.failedSources.length > 0) {
+    console.warn(`::warning title=build-details partial source failure::部分上游来源未就绪（已保留旧内容）: ${res.failedSources.map(s => `${s.name}:${s.status}`).join(', ')}`);
+    if (opts.strict) {
+      process.exit(1);
+    }
+  }
 }
