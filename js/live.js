@@ -20,6 +20,26 @@ import {
   localizeRewardText
 } from './lib/live-timers.js';
 
+import { isBaroActive } from './lib/vendor-store.js';
+
+const LIVE_ASSET_VERSION = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+
+function liveVersionedUrl(url) {
+  if (!LIVE_ASSET_VERSION || typeof url !== 'string' || !url.startsWith('./')) return url;
+  return `${url}${url.includes('?') ? '&' : '?'}v=${encodeURIComponent(LIVE_ASSET_VERSION)}`;
+}
+
+function isStaticOnlyHost() {
+  if (typeof window === 'undefined' || !window.location?.hostname) return false;
+  return /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/i.test(window.location.hostname);
+}
+
 const REFRESH_INTERVAL_MS = 180_000;
 const DIAL_RADIUS = 41;
 const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS;
@@ -89,7 +109,7 @@ function formatCurrencyHtml(text) {
   const escaped = escapeHtml(text);
   return escaped.replace(/(\d[\d,]*)\s*(杜卡德金币|现金|白金)/g, (_, num, unit) => {
     const file = currencies[unit];
-    return `<span class="currency-amount">${num}<img class="coin" src="./css/${file}.png" alt="${unit}" title="${unit}" onerror="this.style.display='none'"></span>`;
+    return `<span class="currency-amount">${num}<img class="coin" src="./css/${file}.png" alt="${unit}" title="${unit}"></span>`;
   });
 }
 
@@ -750,21 +770,39 @@ async function fetchFallbackWorld(signal) {
   if (raw.voidTrader) {
     const vt = raw.voidTrader;
     const loc = localizeRewardText(vt.location || '中继站');
-    const rows = vt.active
+    const baroHere = isBaroActive(vt);
+    const rows = baroHere
       ? [`${loc} · 离开 ${toBjtTag(vt.expiry)}`, ...(vt.inventory || []).map(i => `${localizeRewardText(i.item)} · ${i.ducats} 杜卡德金币 / ${i.credits} 现金`)]
       : [`${loc} · 抵达 ${toBjtTag(vt.activation)}`, '商人尚未到站，本次货单待公布'];
     groups.push({
       title: '虚空商人 · Baro Ki’Teer',
       rows,
-      expires: vt.active ? vt.expiry : vt.activation
+      expires: baroHere ? vt.expiry : vt.activation
     });
   }
 
   if (Array.isArray(raw.invasions)) {
+    const formatInvReward = (rew) => {
+      if (!rew) return '无奖励';
+      if (rew.asString) return localizeRewardText(rew.asString);
+      const parts = [
+        ...(Array.isArray(rew.items) ? rew.items : []),
+        ...(Array.isArray(rew.countedItems)
+          ? rew.countedItems.map(c => `${c.count > 1 ? `${c.count}x ` : ''}${c.type || c.key || ''}`.trim())
+          : [])
+      ].filter(Boolean);
+      return parts.length ? localizeRewardText(parts.join(' + ')) : '无奖励';
+    };
     const activeInv = raw.invasions.filter(i => !i.completed);
     groups.push({
       title: '入侵任务',
-      rows: activeInv.map(i => `${localizeWorldNode(i.node)} ｜ ${i.attackingFaction}：${localizeRewardText(i.attackerReward?.asString)} ｜ ${i.defendingFaction}：${localizeRewardText(i.defenderReward?.asString)}`)
+      rows: activeInv.map(i => {
+        const atkFaction = i.attacker?.faction || i.attackingFaction || '进攻方';
+        const defFaction = i.defender?.faction || i.defendingFaction || '防守方';
+        const atkRew = formatInvReward(i.attacker?.reward || i.attackerReward);
+        const defRew = formatInvReward(i.defender?.reward || i.defenderReward);
+        return `${localizeWorldNode(i.node)} ｜ ${atkFaction}：${atkRew} ｜ ${defFaction}：${defRew}`;
+      })
     });
   }
 
@@ -813,23 +851,25 @@ async function refreshFeed(feed) {
   const timer = setTimeout(() => controller.abort(), 20_000);
   try {
     let data = null;
-    try {
-      const response = await fetch('./api/' + feed, { signal: controller.signal, cache: 'no-store' });
-      if (response.ok) {
-        const json = await response.json();
-        if (Array.isArray(json.groups) && Number.isFinite(Date.parse(json.updatedAt))) {
-          data = json;
+    if (!isStaticOnlyHost()) {
+      try {
+        const response = await fetch('./api/' + feed, { signal: controller.signal, cache: 'no-store' });
+        if (response.ok) {
+          const json = await response.json();
+          if (Array.isArray(json.groups) && Number.isFinite(Date.parse(json.updatedAt))) {
+            data = json;
+          }
         }
+      } catch {
+        // 同源 API 不存在或暂时不可达，走降级逻辑
       }
-    } catch {
-      // 同源 API 不存在或暂时不可达，走降级逻辑
     }
 
     if (!data && feed === 'world') {
       data = await fetchFallbackWorld(controller.signal);
     }
     if (!data && feed === 'valence') {
-      const staticRes = await fetch('./data/valence.json', { signal: controller.signal, cache: 'no-store' });
+      const staticRes = await fetch(liveVersionedUrl('./data/valence.json'), { signal: controller.signal, cache: 'no-store' });
       if (staticRes.ok) {
         const json = await staticRes.json();
         if (Array.isArray(json.groups) && Number.isFinite(Date.parse(json.updatedAt))) {
@@ -908,6 +948,12 @@ export function mountLiveIntel() {
 
   if (!mounted) {
     mounted = true;
+    document.addEventListener('error', (event) => {
+      const img = event.target;
+      if (img && img.tagName === 'IMG' && img.classList?.contains('coin')) {
+        img.style.display = 'none';
+      }
+    }, true);
     dom.refreshBtn?.addEventListener('click', () => refresh('live_manual'));
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && isLivePanelVisible()) {

@@ -6,8 +6,7 @@ on:
     - cron: '15 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: data-update
@@ -16,15 +15,21 @@ concurrency:
 jobs:
   update-valence:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Fetch weapon valence rotations & Varzia Prime Resurgence relics
         run: |
           node scripts/fetch-valence.mjs
           node scripts/fetch-resurgence.mjs
+      - name: Run tests (must pass before committing)
+        run: npm test
       - name: Keep Supabase cloud sync database warm
         continue-on-error: true
         run: |

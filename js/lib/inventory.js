@@ -150,7 +150,7 @@ export function normalizeSnapshot(raw, { now = Date.now() } = {}) {
     const deleted = Boolean(entry.deleted) || qty === 0;
     const updatedAt = Number.isFinite(Number(entry.updatedAt)) && Number(entry.updatedAt) > 0
       ? Math.floor(Number(entry.updatedAt))
-      : now;
+      : 0;
     const rev = Number.isFinite(Number(entry.rev)) && Number(entry.rev) >= 0
       ? Math.floor(Number(entry.rev))
       : 1;
@@ -1244,10 +1244,23 @@ export class InventoryLocalStore {
   }
 
   async load() {
+    const lsEpoch = this.readEpoch();
+    this.knownEpoch = lsEpoch;
     const lsSnap = this.loadSync();
     const idbRaw = await idbGet(this.storageKey);
     if (!idbRaw) return lsSnap;
-    const { snapshot } = mergeInventorySnapshots(lsSnap, idbRaw);
+
+    // P2-A：IndexedDB 携带存储代 epoch；若与 localStorage 当前代不一致（例如 replaceAll 后 IDB 写入失败/未落盘），绝不合并旧 IDB 复活已清空数据
+    const isWrapped = Boolean(idbRaw && typeof idbRaw === 'object' && Object.prototype.hasOwnProperty.call(idbRaw, 'epoch') && idbRaw.snapshot);
+    const idbEpoch = isWrapped ? String(idbRaw.epoch || '') : '';
+    const idbSnap = isWrapped ? idbRaw.snapshot : idbRaw;
+
+    if (lsEpoch && idbEpoch !== lsEpoch) {
+      await idbSet(this.storageKey, { epoch: lsEpoch, snapshot: lsSnap });
+      return lsSnap;
+    }
+
+    const { snapshot } = mergeInventorySnapshots(lsSnap, idbSnap);
     this.saveSync(snapshot);
     return snapshot;
   }
@@ -1266,7 +1279,7 @@ export class InventoryLocalStore {
 
   async save(snapshot) {
     const norm = this.saveSync(snapshot);
-    await idbSet(this.storageKey, norm);
+    await idbSet(this.storageKey, { epoch: this.knownEpoch || this.readEpoch(), snapshot: norm });
     return norm;
   }
 }

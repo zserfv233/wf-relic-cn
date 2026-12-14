@@ -23,6 +23,18 @@ function parseExpiryMs(isoOrMs) {
   return Number.isFinite(ms) ? ms : null;
 }
 
+/**
+ * 兼容 api.warframestat.us/pc/voidTrader 取消 active 布尔字段后的真实到站判定
+ */
+export function isBaroActive(vt, now = Date.now()) {
+  if (!vt || typeof vt !== 'object') return false;
+  if (typeof vt.active === 'boolean') return vt.active;
+  if (Array.isArray(vt.inventory) && vt.inventory.length > 0) return true;
+  const actMs = parseExpiryMs(vt.activation);
+  const expMs = parseExpiryMs(vt.expiry);
+  return Boolean(actMs !== null && expMs !== null && now >= actMs && now < expMs);
+}
+
 export function createVendorStoreState() {
   return {
     sources: {
@@ -40,10 +52,22 @@ export function applyCachedResurgence(store, localData, { now = Date.now() } = {
 
   const varziaRelics = {};
   const baroRelics = {};
-  for (const [relicId, info] of Object.entries(localData.relics || {})) {
-    if (!relicId || !info?.label) continue;
-    if (info.source === 'baro') baroRelics[relicId] = { ...info };
-    else varziaRelics[relicId] = { ...info, source: info.source || 'varzia' };
+  if (localData.sources?.varzia?.relics && typeof localData.sources.varzia.relics === 'object') {
+    for (const [relicId, info] of Object.entries(localData.sources.varzia.relics)) {
+      if (relicId && info?.label) varziaRelics[relicId] = { ...info, source: 'varzia' };
+    }
+  }
+  if (localData.sources?.baro?.relics && typeof localData.sources.baro.relics === 'object') {
+    for (const [relicId, info] of Object.entries(localData.sources.baro.relics)) {
+      if (relicId && info?.label) baroRelics[relicId] = { ...info, source: 'baro' };
+    }
+  }
+  if (Object.keys(varziaRelics).length === 0 && Object.keys(baroRelics).length === 0) {
+    for (const [relicId, info] of Object.entries(localData.relics || {})) {
+      if (!relicId || !info?.label) continue;
+      if (info.source === 'baro') baroRelics[relicId] = { ...info };
+      else varziaRelics[relicId] = { ...info, source: info.source || 'varzia' };
+    }
   }
 
   const varziaExpiryMs = parseExpiryMs(localData.sources?.varzia?.expiry ?? localData.varziaExpiry);
@@ -126,7 +150,7 @@ export function applyLiveSourceResult(store, sourceKey, result, projMap = {}, { 
       return false;
     }
     const nextRelics = {};
-    const active = Boolean(data.active);
+    const active = isBaroActive(data, now);
     if (active) {
       for (const item of (data.inventory || [])) {
         const id = resolveId(item);
@@ -168,12 +192,29 @@ export function getActiveVendorRelicsMap(store, { now = Date.now() } = {}) {
     }
     for (const [relicId, info] of Object.entries(slot.relics || {})) {
       if (!relicId || !info?.label) continue;
-      out.set(relicId, {
-        ...info,
-        source: sourceKey,
-        expiryMs: slot.expiryMs || null,
-        stale: slot.status === 'error'
-      });
+      const existing = out.get(relicId);
+      if (existing && existing.source !== sourceKey) {
+        const combinedCost = [existing.costText, info.costText].filter(Boolean).join(' / ');
+        out.set(relicId, {
+          ...existing,
+          label: '瓦奇娅 / 虚空商人均在售',
+          source: 'both',
+          sources: [existing.source, sourceKey],
+          costText: combinedCost,
+          expiryMs: Math.min(existing.expiryMs || Infinity, slot.expiryMs || Infinity) === Infinity
+            ? null
+            : Math.min(existing.expiryMs || Infinity, slot.expiryMs || Infinity),
+          stale: Boolean(existing.stale || slot.status === 'error')
+        });
+      } else {
+        out.set(relicId, {
+          ...info,
+          source: sourceKey,
+          sources: [sourceKey],
+          expiryMs: slot.expiryMs || null,
+          stale: slot.status === 'error'
+        });
+      }
     }
   }
   return out;

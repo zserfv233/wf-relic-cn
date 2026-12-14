@@ -5,10 +5,22 @@
  * - 并发无损合并：服务端在写入 KV 前对已有快照执行逐条目 LWW (Last-Write-Wins) 合并，防止手机与电脑同时编辑互相覆盖
  */
 
-const MAX_BODY_BYTES = 512 * 1024; // 512 KB 上限保护
+const MAX_BODY_BYTES = 512 * 1024; // 512 KB 上限保护（UTF-8 字节）
 const VALID_KINDS = new Set(['relic', 'item', 'arcane', 'riven', 'mod']);
 const RELIC_REFINEMENTS = new Set(['intact', 'exceptional', 'flawless', 'radiant']);
-const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+function compareEntryOrder(a, b) {
+  const aTs = Number(a?.updatedAt) || 0;
+  const bTs = Number(b?.updatedAt) || 0;
+  if (aTs !== bTs) return aTs - bTs;
+  const aRev = Number(a?.rev) || 0;
+  const bRev = Number(b?.rev) || 0;
+  if (aRev !== bRev) return aRev - bRev;
+  const aDev = String(a?.deviceId || '');
+  const bDev = String(b?.deviceId || '');
+  if (aDev !== bDev) return aDev > bDev ? 1 : -1;
+  return 0;
+}
 
 function corsHeaders(origin = '*') {
   return {
@@ -63,6 +75,10 @@ function makeEntryKey(kind, id, variant) {
 function sanitizeSnapshot(raw, now = Date.now()) {
   const entries = {};
   const rawEntries = raw?.entries && typeof raw.entries === 'object' ? raw.entries : {};
+  const snapDeviceId = typeof raw?.deviceId === 'string' ? raw.deviceId.slice(0, 48) : '';
+  const compactedBefore = Number.isFinite(Number(raw?.compactedBefore)) && Number(raw.compactedBefore) > 0
+    ? Math.floor(Number(raw.compactedBefore))
+    : 0;
   let count = 0;
 
   for (const [rawKey, entry] of Object.entries(rawEntries)) {
@@ -84,9 +100,9 @@ function sanitizeSnapshot(raw, now = Date.now()) {
     const deleted = Boolean(entry.deleted) || qty === 0;
     const updatedAt = Number.isFinite(Number(entry.updatedAt)) && Number(entry.updatedAt) > 0
       ? Math.floor(Number(entry.updatedAt))
-      : now;
-
-    if (deleted && updatedAt > TOMBSTONE_TTL_MS && now - updatedAt > TOMBSTONE_TTL_MS) continue;
+      : 0;
+    const rev = Number.isFinite(Number(entry.rev)) && Number(entry.rev) >= 0 ? Math.floor(Number(entry.rev)) : 1;
+    const deviceId = typeof entry.deviceId === 'string' ? entry.deviceId.slice(0, 48) : snapDeviceId;
 
     entries[key] = {
       key,
@@ -95,7 +111,9 @@ function sanitizeSnapshot(raw, now = Date.now()) {
       variant,
       qty: deleted ? 0 : qty,
       deleted,
-      updatedAt
+      updatedAt,
+      rev,
+      deviceId
     };
     count++;
   }
@@ -105,8 +123,9 @@ function sanitizeSnapshot(raw, now = Date.now()) {
     updatedAt: Number.isFinite(Number(raw?.updatedAt)) && Number(raw.updatedAt) > 0
       ? Math.floor(Number(raw.updatedAt))
       : now,
-    deviceId: typeof raw?.deviceId === 'string' ? raw.deviceId.slice(0, 48) : '',
+    deviceId: snapDeviceId,
     deviceLabel: typeof raw?.deviceLabel === 'string' ? raw.deviceLabel.slice(0, 64) : '',
+    compactedBefore,
     entries
   };
 }
@@ -114,6 +133,7 @@ function sanitizeSnapshot(raw, now = Date.now()) {
 function mergeSnapshotsLww(existingRaw, incomingRaw, now = Date.now()) {
   const a = sanitizeSnapshot(existingRaw, now);
   const b = sanitizeSnapshot(incomingRaw, now);
+  const mergedCompactedBefore = Math.max(a.compactedBefore || 0, b.compactedBefore || 0);
   const keys = new Set([...Object.keys(a.entries), ...Object.keys(b.entries)]);
   const entries = {};
 
@@ -121,17 +141,18 @@ function mergeSnapshotsLww(existingRaw, incomingRaw, now = Date.now()) {
     const ea = a.entries[k];
     const eb = b.entries[k];
     if (ea && !eb) {
-      entries[k] = ea;
+      entries[k] = (!ea.deleted && (b.compactedBefore || 0) > 0 && ea.updatedAt <= b.compactedBefore)
+        ? { ...ea, qty: 0, deleted: true, updatedAt: b.compactedBefore, rev: (ea.rev || 1) + 1 }
+        : ea;
     } else if (!ea && eb) {
-      entries[k] = eb;
-    } else if (eb.updatedAt > ea.updatedAt) {
-      entries[k] = eb;
-    } else if (ea.updatedAt > eb.updatedAt) {
-      entries[k] = ea;
+      entries[k] = (!eb.deleted && (a.compactedBefore || 0) > 0 && eb.updatedAt <= a.compactedBefore)
+        ? { ...eb, qty: 0, deleted: true, updatedAt: a.compactedBefore, rev: (eb.rev || 1) + 1 }
+        : eb;
     } else {
-      entries[k] = ea.deleted !== eb.deleted
-        ? (ea.deleted ? eb : ea)
-        : (eb.qty >= ea.qty ? eb : ea);
+      const cmp = compareEntryOrder(ea, eb);
+      if (cmp > 0) entries[k] = ea;
+      else if (cmp < 0) entries[k] = eb;
+      else entries[k] = ea.deleted !== eb.deleted ? (ea.deleted ? ea : eb) : (ea.qty <= eb.qty ? ea : eb);
     }
   }
 
@@ -140,6 +161,7 @@ function mergeSnapshotsLww(existingRaw, incomingRaw, now = Date.now()) {
     updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0, now),
     deviceId: b.deviceId || a.deviceId,
     deviceLabel: b.deviceLabel || a.deviceLabel,
+    compactedBefore: mergedCompactedBefore,
     entries
   };
 }
@@ -208,7 +230,7 @@ export default {
 
     if (request.method === 'PUT') {
       const rawBody = await request.text();
-      if (rawBody.length > MAX_BODY_BYTES) {
+      if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
         return jsonResponse({ ok: false, error: '库存数据超过 512KB 大小限制' }, 413, origin);
       }
 
@@ -217,6 +239,17 @@ export default {
         payload = JSON.parse(rawBody);
       } catch {
         return jsonResponse({ ok: false, error: '请求 JSON 格式无效' }, 400, origin);
+      }
+
+      const curRev = existingRecord?.revision || 0;
+      if (payload?.expectedRevision !== undefined && payload.expectedRevision !== null
+        && Number(payload.expectedRevision) !== curRev) {
+        return jsonResponse({
+          ok: false,
+          conflict: true,
+          revision: curRev,
+          snapshot: existingRecord?.snapshot || null
+        }, 409, origin);
       }
 
       const now = Date.now();

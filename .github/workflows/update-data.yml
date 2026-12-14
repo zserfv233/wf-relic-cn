@@ -5,8 +5,7 @@ on:
     - cron: '43 2 * * *'   # 每天 UTC 02:43
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: data-update
@@ -15,6 +14,8 @@ concurrency:
 jobs:
   data:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +39,7 @@ jobs:
 
       - name: Commit updated data
         run: |
-          if git diff --quiet -- data/; then
+          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
             echo "No data changes."
             exit 0
           fi

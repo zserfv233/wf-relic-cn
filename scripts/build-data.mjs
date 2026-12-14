@@ -554,7 +554,7 @@ export async function build(customOptions = {}) {
       if (item.tags?.includes('arcane_enhancement')) category = 'arcane';
       else if (item.tags?.includes('mod')) category = 'mod';
       else if (item.tags?.includes('veiled_riven')) category = 'riven';
-      else if (item.tags?.includes('prime')) category = 'relic';
+      else if (item.tags?.includes('relic') || item.tags?.includes('prime') || /\brelic\b/i.test(baseName)) category = 'relic';
       return { item, slug: item.slug, category, quantity, baseName };
     }
 

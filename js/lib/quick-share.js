@@ -61,16 +61,39 @@ async function compressDeflateRaw(bytes) {
   }
 }
 
-async function decompressDeflateRaw(bytes) {
+const MAX_DECOMPRESSED_BYTES = 512 * 1024; // 512KB 解压上限，防压缩炸弹
+
+async function decompressDeflateRaw(bytes, { maxBytes = MAX_DECOMPRESSED_BYTES } = {}) {
   if (typeof DecompressionStream !== 'function') {
     throw new Error('当前浏览器版本过旧，暂不支持解压同步口令，请改用「导入/导出 JSON」备份');
   }
   const ds = new DecompressionStream('deflate-raw');
   const writer = ds.writable.getWriter();
-  writer.write(bytes);
-  writer.close();
-  const buf = await new Response(ds.readable).arrayBuffer();
-  return new Uint8Array(buf);
+  const writePromise = writer.write(bytes).then(() => writer.close()).catch(() => {});
+  const reader = ds.readable.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        throw new Error('同步口令数据过大（超过 512KB 上限），已拒绝解压');
+      }
+      chunks.push(value);
+    }
+  } finally {
+    await writePromise;
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    out.set(c, offset);
+    offset += c.byteLength;
+  }
+  return out;
 }
 
 /**
@@ -137,7 +160,7 @@ export function extractQuickSyncToken(rawInput = '') {
 /**
  * 解码同步口令或同步链接，还原为标准库存快照、收集目标与制作状态
  */
-export async function decodeQuickSyncToken(rawInput, { now = Date.now(), deviceLabel = '同步链接' } = {}) {
+export async function decodeQuickSyncToken(rawInput, { now = Date.now(), deviceLabel = '同步链接', maxBytes = MAX_DECOMPRESSED_BYTES } = {}) {
   const token = extractQuickSyncToken(rawInput);
   if (!token) {
     throw new Error('未识别到有效的同步链接或同步口令（应包含 WFS1. 或 WFS0.）');
@@ -146,7 +169,10 @@ export async function decodeQuickSyncToken(rawInput, { now = Date.now(), deviceL
   const prefix = token.slice(0, 4);
   const body = token.slice(5);
   const rawBytes = base64UrlToBytes(body);
-  const jsonBytes = prefix === 'WFS1' ? await decompressDeflateRaw(rawBytes) : rawBytes;
+  if (rawBytes.byteLength > maxBytes) {
+    throw new Error('同步口令数据过大（超过 512KB 上限），已拒绝解析');
+  }
+  const jsonBytes = prefix === 'WFS1' ? await decompressDeflateRaw(rawBytes, { maxBytes }) : rawBytes;
   const parsed = JSON.parse(new TextDecoder().decode(jsonBytes));
 
   if (!parsed || parsed.v !== 1 || !Array.isArray(parsed.e)) {

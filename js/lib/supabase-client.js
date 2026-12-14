@@ -12,6 +12,7 @@ import {
   createEmptySnapshot,
   normalizeSnapshot,
   mergeInventorySnapshots,
+  compactTombstones,
   normalizeTargetMeta,
   mergeTargetMeta,
   normalizeCraftedMeta,
@@ -30,6 +31,7 @@ const LS_CODE_KEY = 'wf_supabase_code_v1';
 const LS_OVERRIDE_KEY = 'wf_supabase_override_v1';
 const LS_BOUND_KEY = 'wf_supabase_bound_target_v1';
 const REFRESH_LOCK_NAME = 'wf-relic-cn:supabase-token-refresh';
+const AUTO_COMPACT_THRESHOLD_BYTES = 400 * 1024; // 接近 512KB 上限前自动压缩旧墓碑
 
 /**
  * P1-01：判定页面 URL 中的 #code= 深链接应如何处理（纯函数，便于测试）
@@ -332,8 +334,8 @@ export class SupabaseInventoryClient {
     }
 
     if (body.access_token && body.user?.id) {
-      await this._activateAccountSession(body);
-      await this.syncNow({ pushIfNew: true });
+      const { alreadySynced } = await this._activateAccountSession(body);
+      if (!alreadySynced) await this.syncNow({ pushIfNew: true });
       return { signedIn: true, needsEmailConfirmation: false, email: body.user.email };
     }
 
@@ -361,13 +363,14 @@ export class SupabaseInventoryClient {
       throw new Error(translateAuthError(body.msg || body.error_description || body.message));
     }
 
-    await this._activateAccountSession(body);
-    await this.syncNow({ pushIfNew: true });
+    const { alreadySynced } = await this._activateAccountSession(body);
+    if (!alreadySynced) await this.syncNow({ pushIfNew: true });
     return { signedIn: true, email: this.session.user.email };
   }
 
   /**
-   * 登录/注册成功后：先完成本机库存归属确认（P2-04），确认后才切换为账号模式；取消则撤销本次会话
+   * 登录/注册成功后：先完成本机库存归属确认（P2-04）；
+   * 若用户选 replace，先拉取新账号远端验证成功后再清空本机并提交绑定，避免网络失败误删本机库存（P2-B）。
    */
   async _activateAccountSession(tokenBody) {
     const target = {
@@ -375,25 +378,60 @@ export class SupabaseInventoryClient {
       id: String(tokenBody.user?.id || ''),
       label: String(tokenBody.user?.email || '')
     };
-    try {
-      await this._ensureBinding(target);
-    } catch (err) {
-      if (err?.code === 'binding_cancelled' && tokenBody.access_token) {
-        try {
-          await this._fetchSupabase('/auth/v1/logout?scope=local', {
-            method: 'POST',
-            headers: this._headers(tokenBody.access_token)
-          });
-        } catch {
-          // ignore
-        }
+    const revokeToken = async () => {
+      if (!tokenBody.access_token) return;
+      try {
+        await this._fetchSupabase('/auth/v1/logout?scope=local', {
+          method: 'POST',
+          headers: this._headers(tokenBody.access_token)
+        });
+      } catch {
+        // ignore
       }
+    };
+
+    let plan;
+    try {
+      plan = await this._planBinding(target);
+    } catch (err) {
+      if (err?.code === 'binding_cancelled') await revokeToken();
       throw err;
     }
+
+    if (plan.decision === 'replace') {
+      // 先验证能成功拉取目标账号云端，再不可逆地清空本机并切换会话
+      let remoteRow;
+      try {
+        remoteRow = await this._fetchAccountRow(tokenBody.access_token, target.id);
+      } catch (err) {
+        await revokeToken();
+        throw err;
+      }
+      await this.resetLocalState();
+      this._commitBinding(target);
+      this._saveSession(tokenBody);
+      this.codeVault = null;
+      writeJsonStorage(LS_CODE_KEY, null);
+      this._emit();
+      const merged = this._captureAndMergeWithRemote({
+        remoteExists: Boolean(remoteRow),
+        remoteSnapshotRaw: remoteRow?.snapshot || null,
+        remotePrimeTargets: remoteRow?.prime_targets || []
+      });
+      await this._commitMergedLocal(merged, { remoteExists: Boolean(remoteRow) });
+      this.status = 'synced';
+      this.lastSyncedAt = Date.now();
+      this.lastError = '';
+      this._emit();
+      return { alreadySynced: true };
+    }
+
+    this._commitBinding(target);
     this._saveSession(tokenBody);
     this.codeVault = null;
     writeJsonStorage(LS_CODE_KEY, null);
     this._emit();
+    return { alreadySynced: false };
   }
 
   /**
@@ -422,34 +460,58 @@ export class SupabaseInventoryClient {
   _countLocalData() {
     const snap = normalizeSnapshot(this.getLocalSnapshot ? this.getLocalSnapshot() : createEmptySnapshot());
     const entries = getActiveEntries(snap).length;
+    const allEntries = Object.keys(snap.entries || {}).length;
+    const tombstones = Math.max(0, allEntries - entries);
     const targets = Array.isArray(this.getLocalPrimeTargets?.()) ? this.getLocalPrimeTargets().length : 0;
-    return { entries, targets, total: entries + targets };
+    const removedTargets = Array.isArray(this.getLocalRemovedTargets?.()) ? this.getLocalRemovedTargets().length : 0;
+    const crafted = this.getLocalCraftedStates ? Object.keys(this.getLocalCraftedStates() || {}).length : 0;
+    return {
+      entries,
+      targets,
+      tombstones,
+      removedTargets,
+      crafted,
+      total: allEntries + targets + removedTargets + crafted
+    };
   }
 
   /**
-   * P2-04：本机库存若来自另一个账号 / 同步码，必须由用户选择「合并 / 用云端覆盖本机 / 取消」，
-   * 防止共用设备上 A 的库存被静默并入 B 的云端（以及 A 已删除条目在 B 处复活）。
-   * @param {{mode:string,id:string,label?:string}} target
-   * @param {{ forceChoice?: boolean }} opts forceChoice：即使本机尚无绑定也要询问（如来自外部链接）
+   * P2-04 / P1-C：询问并规划本机绑定决策（不提前执行破坏性清空与落盘）
    */
-  async _ensureBinding(target, { forceChoice = false } = {}) {
+  async _planBinding(target, { forceChoice = false } = {}) {
     const bound = this.getBoundTarget();
     const sameTarget = bound && bound.mode === target.mode && bound.id === target.id;
     const local = this._countLocalData();
     const needChoice = !sameTarget && local.total > 0 && (Boolean(bound) || forceChoice);
 
-    if (needChoice) {
-      const decision = this.resolveBindingConflict
-        ? await this.resolveBindingConflict({ from: bound, to: target, local })
-        : 'merge';
-      if (decision === 'replace') {
-        if (!this.resetLocalState) throw new Error('当前页面不支持清空本机库存，请改用合并或取消');
-        await this.resetLocalState();
-      } else if (decision !== 'merge') {
-        throw new BindingCancelledError();
-      }
+    if (!needChoice) {
+      return { decision: 'merge', needChoice: false };
     }
+
+    const decision = this.resolveBindingConflict
+      ? await this.resolveBindingConflict({ from: bound, to: target, local })
+      : 'merge';
+    if (decision === 'replace') {
+      if (!this.resetLocalState) throw new Error('当前页面不支持清空本机库存，请改用合并或取消');
+      return { decision: 'replace', needChoice: true };
+    }
+    if (decision !== 'merge') {
+      throw new BindingCancelledError();
+    }
+    return { decision: 'merge', needChoice: true };
+  }
+
+  _commitBinding(target) {
     writeJsonStorage(LS_BOUND_KEY, { mode: target.mode, id: target.id, label: target.label || '' });
+  }
+
+  async _ensureBinding(target, { forceChoice = false } = {}) {
+    const plan = await this._planBinding(target, { forceChoice });
+    if (plan.decision === 'replace') {
+      await this.resetLocalState();
+    }
+    this._commitBinding(target);
+    return plan;
   }
 
   _saveSession(tokenBody) {
@@ -471,12 +533,24 @@ export class SupabaseInventoryClient {
   }
 
   /**
-   * 采用其他标签页刚刷新并写入 localStorage 的同一用户会话（refresh token 轮换后旧 token 即失效）
+   * 采用其他标签页刚刷新、登出或切换账号写入 localStorage 的会话状态（P2-03 / P2-D）
    */
   _adoptStoredSession() {
-    if (!this.session?.user?.id) return false;
+    if (!this.session?.user?.id || typeof localStorage === 'undefined') return false;
     const stored = readJsonStorage(LS_SESSION_KEY);
-    if (!stored?.accessToken || stored.user?.id !== this.session.user.id) return false;
+    if (!stored?.accessToken) {
+      // 其他标签页已主动退出登录，立即清空本页旧会话
+      this.session = null;
+      this.status = this.isConfigured() ? 'idle' : 'unconfigured';
+      this._emit();
+      return false;
+    }
+    if (stored.user?.id !== this.session.user.id) {
+      // 其他标签页已切换为另一个账号，采用最新会话
+      this.session = stored;
+      this._emit();
+      return true;
+    }
     if ((Number(stored.expiresAt) || 0) > (Number(this.session.expiresAt) || 0)
       || (stored.refreshToken && stored.refreshToken !== this.session.refreshToken)) {
       this.session = stored;
@@ -485,9 +559,31 @@ export class SupabaseInventoryClient {
     return false;
   }
 
+  /**
+   * 供 storage 事件调用：其他标签页登录、登出或切换同步码时立即对齐本页状态
+   */
+  syncAuthFromStorage() {
+    if (typeof localStorage === 'undefined') return false;
+    const storedSession = readJsonStorage(LS_SESSION_KEY);
+    const storedCode = readJsonStorage(LS_CODE_KEY);
+    const prevKey = `${this.session?.user?.id || ''}|${this.session?.accessToken || ''}|${this.codeVault?.recoveryCode || ''}`;
+    this.session = storedSession;
+    this.codeVault = storedCode;
+    const nextKey = `${this.session?.user?.id || ''}|${this.session?.accessToken || ''}|${this.codeVault?.recoveryCode || ''}`;
+    if (prevKey !== nextKey) {
+      clearTimeout(this._syncTimer);
+      this.status = this.isConnected() ? 'idle' : (this.isConfigured() ? 'idle' : 'unconfigured');
+      this.lastError = '';
+      this._emit();
+      return true;
+    }
+    return false;
+  }
+
   async _ensureFreshAccessToken() {
     if (!this.session?.accessToken) throw new Error('未登录');
     this._adoptStoredSession();
+    if (!this.session?.accessToken) throw new Error('登录状态已退出，请重新登录');
     if (this._isSessionFresh()) return this.session.accessToken;
     if (!this.session.refreshToken) return this.session.accessToken;
 
@@ -594,7 +690,42 @@ export class SupabaseInventoryClient {
     if (fromLink && this.getMode() === 'account') {
       throw new Error('当前已登录邮箱账号，已拒绝通过链接自动切换到同步码；如需切换请先手动退出登录');
     }
-    await this._ensureBinding({ mode: 'code', id: creds.vaultId, label: maskRecoveryCode(creds.formattedCode) }, { forceChoice: fromLink });
+    const target = { mode: 'code', id: creds.vaultId, label: maskRecoveryCode(creds.formattedCode) };
+    const plan = await this._planBinding(target, { forceChoice: fromLink });
+
+    if (plan.decision === 'replace') {
+      // 先验证可成功拉取新同步码远端，确认连通后再清空本机并切换绑定（P2-B）
+      const authHash = await sha256Hex(`wf-relic-cn:server-hash:v1:${creds.authToken}`);
+      const getRes = await this._fetchSupabase('/rest/v1/rpc/get_code_inventory', {
+        method: 'POST',
+        headers: this._headers(),
+        body: JSON.stringify({ p_vault_id: creds.vaultId, p_auth_hash: authHash })
+      });
+      const remote = await this._parseResponse(getRes);
+      if (!getRes.ok) {
+        throw new Error(translateSyncError(remote?.message, '拉取同步码库存失败，本机数据未改动'));
+      }
+      await this.resetLocalState();
+      this._commitBinding(target);
+      this.session = null;
+      writeJsonStorage(LS_SESSION_KEY, null);
+      this.codeVault = { recoveryCode: creds.formattedCode };
+      writeJsonStorage(LS_CODE_KEY, this.codeVault);
+      this._emit();
+      const merged = this._captureAndMergeWithRemote({
+        remoteExists: Boolean(remote?.exists),
+        remoteSnapshotRaw: remote?.snapshot || null,
+        remotePrimeTargets: remote?.primeTargets || []
+      });
+      await this._commitMergedLocal(merged, { remoteExists: Boolean(remote?.exists) });
+      this.status = 'synced';
+      this.lastSyncedAt = Date.now();
+      this.lastError = '';
+      this._emit();
+      return { recoveryCode: creds.formattedCode };
+    }
+
+    this._commitBinding(target);
     this.session = null;
     writeJsonStorage(LS_SESSION_KEY, null);
     this.codeVault = { recoveryCode: creds.formattedCode };
@@ -746,18 +877,40 @@ export class SupabaseInventoryClient {
       remoteDeviceId: remoteExists ? remoteSnap.deviceId : ''
     });
 
-    const snapWithMeta = { ...mergedSnap };
-    if (Object.keys(mergedC.craftedStates).length > 0) snapWithMeta.craftedStates = mergedC.craftedStates;
-    if (Object.keys(mergedC.craftedMeta).length > 0) snapWithMeta.craftedMeta = mergedC.craftedMeta;
-    if (mergedT.removedTargets.length > 0) snapWithMeta.removedTargets = mergedT.removedTargets;
-    if (Object.keys(mergedT.targetMeta).length > 0) snapWithMeta.targetMeta = mergedT.targetMeta;
+    const buildSnapWithMeta = (snap) => {
+      const s = { ...snap };
+      if (Object.keys(mergedC.craftedStates).length > 0) s.craftedStates = mergedC.craftedStates;
+      if (Object.keys(mergedC.craftedMeta).length > 0) s.craftedMeta = mergedC.craftedMeta;
+      if (mergedT.removedTargets.length > 0) s.removedTargets = mergedT.removedTargets;
+      if (Object.keys(mergedT.targetMeta).length > 0) s.targetMeta = mergedT.targetMeta;
+      return s;
+    };
 
-    const changedLocal = changedLocalEntries || mergedT.changedLocal || mergedC.changedLocal;
-    const changedRemote = changedRemoteEntries || mergedT.changedRemote || mergedC.changedRemote;
+    // P2-F：当快照接近 512KB 上限时自动按水位线阶梯压缩旧墓碑，避免长期同步卡死在 payload_too_large
+    let finalMergedSnap = mergedSnap;
+    let snapWithMeta = buildSnapWithMeta(finalMergedSnap);
+    let extraChangedLocal = false;
+    let extraChangedRemote = false;
+    if (JSON.stringify(snapWithMeta).length > AUTO_COMPACT_THRESHOLD_BYTES) {
+      const nowMs = Date.now();
+      for (const days of [90, 30, 7, 1, 0]) {
+        const compacted = compactTombstones(finalMergedSnap, { now: nowMs, maxAgeMs: days * 86400_000 });
+        if (Object.keys(compacted.entries).length < Object.keys(finalMergedSnap.entries).length) {
+          finalMergedSnap = compacted;
+          snapWithMeta = buildSnapWithMeta(finalMergedSnap);
+          extraChangedLocal = true;
+          extraChangedRemote = true;
+          if (JSON.stringify(snapWithMeta).length <= AUTO_COMPACT_THRESHOLD_BYTES) break;
+        }
+      }
+    }
+
+    const changedLocal = changedLocalEntries || mergedT.changedLocal || mergedC.changedLocal || extraChangedLocal;
+    const changedRemote = changedRemoteEntries || mergedT.changedRemote || mergedC.changedRemote || extraChangedRemote;
 
     return {
       epochBeforeMerge,
-      mergedSnap,
+      mergedSnap: finalMergedSnap,
       snapWithMeta,
       mergedTargets: mergedT.primeTargets,
       mergedRemoved: mergedT.removedTargets,

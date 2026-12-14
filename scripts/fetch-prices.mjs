@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RateLimiter, fetchWithRetry } from '../js/lib/rate-limiter.js';
 import { parseOrdersTop, calculatePriceCoverage, computeCategoryStats, PRICE_SCHEMA_VERSION } from '../js/lib/prices.js';
+import { getExtraPrimeItems } from '../js/lib/prime-planner.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -153,6 +154,9 @@ async function main() {
           for (const rew of r.rewards || []) {
             if (rew.marketSlug) slugs.add(rew.marketSlug);
           }
+        }
+        for (const extra of Object.values(getExtraPrimeItems())) {
+          if (extra?.marketSlug && !extra.optional) slugs.add(extra.marketSlug);
         }
         return Array.from(slugs).map(slug => ({
           category: 'relics',

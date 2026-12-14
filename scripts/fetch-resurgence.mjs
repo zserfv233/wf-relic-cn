@@ -78,6 +78,15 @@ function readJsonSafe(filePath, fallback = null) {
   }
 }
 
+export function isBaroActive(vt, nowMs = Date.now()) {
+  if (!vt || typeof vt !== 'object') return false;
+  if (typeof vt.active === 'boolean') return vt.active;
+  if (Array.isArray(vt.inventory) && vt.inventory.length > 0) return true;
+  const act = Date.parse(vt.activation);
+  const exp = Date.parse(vt.expiry);
+  return Number.isFinite(act) && Number.isFinite(exp) && nowMs >= act && nowMs < exp;
+}
+
 export async function updateResurgenceData({
   refreshProjections = true,
   dataDir = DEFAULT_DATA_DIR,
@@ -104,14 +113,23 @@ export async function updateResurgenceData({
     }
   }
 
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
   const prev = readJsonSafe(resPath, {}) || {};
   const prevRelics = prev?.relics && typeof prev.relics === 'object' ? prev.relics : {};
   const prevVarziaRelics = {};
   const prevBaroRelics = {};
-  for (const [id, info] of Object.entries(prevRelics)) {
-    if (!id || !info || typeof info !== 'object') continue;
-    if (info.source === 'baro') prevBaroRelics[id] = { ...info };
-    else prevVarziaRelics[id] = { ...info };
+  if (prev?.sources?.varzia?.relics && typeof prev.sources.varzia.relics === 'object') {
+    Object.assign(prevVarziaRelics, prev.sources.varzia.relics);
+  }
+  if (prev?.sources?.baro?.relics && typeof prev.sources.baro.relics === 'object') {
+    Object.assign(prevBaroRelics, prev.sources.baro.relics);
+  }
+  if (Object.keys(prevVarziaRelics).length === 0 && Object.keys(prevBaroRelics).length === 0) {
+    for (const [id, info] of Object.entries(prevRelics)) {
+      if (!id || !info || typeof info !== 'object') continue;
+      if (info.source === 'baro') prevBaroRelics[id] = { ...info };
+      else prevVarziaRelics[id] = { ...info };
+    }
   }
 
   const [varziaRes, baroRes] = await Promise.all([
@@ -146,7 +164,8 @@ export async function updateResurgenceData({
       status: 'ok',
       updatedAt: nowIso,
       expiry: varziaRes.data.expiry || null,
-      count: Object.keys(nextVarziaRelics).length
+      count: Object.keys(nextVarziaRelics).length,
+      relics: nextVarziaRelics
     };
   } else {
     const errReason = varziaRes.ok ? 'invalid_payload' : varziaRes.reason;
@@ -157,7 +176,8 @@ export async function updateResurgenceData({
       updatedAt: prev?.sources?.varzia?.updatedAt || prev?.updatedAt || null,
       expiry: prev?.sources?.varzia?.expiry ?? prev?.varziaExpiry ?? null,
       count: Object.keys(nextVarziaRelics).length,
-      lastError: errReason
+      lastError: errReason,
+      relics: nextVarziaRelics
     };
   }
 
@@ -167,7 +187,7 @@ export async function updateResurgenceData({
     && (typeof baroRes.data.active === 'boolean' || Array.isArray(baroRes.data.inventory));
 
   if (baroValidPayload) {
-    const active = Boolean(baroRes.data.active);
+    const active = isBaroActive(baroRes.data, nowMs);
     if (active) {
       for (const item of (baroRes.data.inventory || [])) {
         const id = resolveRelicId(item);
@@ -184,7 +204,8 @@ export async function updateResurgenceData({
       active,
       updatedAt: nowIso,
       expiry: baroRes.data.expiry || null,
-      count: Object.keys(nextBaroRelics).length
+      count: Object.keys(nextBaroRelics).length,
+      relics: nextBaroRelics
     };
   } else {
     const errReason = baroRes.ok ? 'invalid_payload' : baroRes.reason;
@@ -196,11 +217,27 @@ export async function updateResurgenceData({
       updatedAt: prev?.sources?.baro?.updatedAt || prev?.updatedAt || null,
       expiry: prev?.sources?.baro?.expiry ?? null,
       count: Object.keys(nextBaroRelics).length,
-      lastError: errReason
+      lastError: errReason,
+      relics: nextBaroRelics
     };
   }
 
-  const mergedRelics = { ...nextVarziaRelics, ...nextBaroRelics };
+  const mergedRelics = {};
+  for (const [id, info] of Object.entries(nextVarziaRelics)) {
+    mergedRelics[id] = { ...info };
+  }
+  for (const [id, info] of Object.entries(nextBaroRelics)) {
+    if (mergedRelics[id]) {
+      mergedRelics[id] = {
+        label: '瓦奇娅 / 虚空商人均在售',
+        source: 'both',
+        sources: ['varzia', 'baro'],
+        costText: [mergedRelics[id].costText, info.costText].filter(Boolean).join(' / ')
+      };
+    } else {
+      mergedRelics[id] = { ...info };
+    }
+  }
   const anySucceeded = varziaMeta.status === 'ok' || baroMeta.status === 'ok';
   const payload = {
     updatedAt: anySucceeded ? nowIso : (prev?.updatedAt || nowIso),

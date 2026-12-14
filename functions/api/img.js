@@ -15,6 +15,7 @@ const ALLOWED_IMAGE_SOURCES = [
 ];
 
 const MAX_TARGET_LENGTH = 2048;
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -27,8 +28,8 @@ const SECURITY_HEADERS = {
  */
 export function resolveAllowedImageUrl(rawTarget) {
   if (typeof rawTarget !== 'string' || !rawTarget || rawTarget.length > MAX_TARGET_LENGTH) return null;
-  // 编码后的斜杠 / 反斜杠可能被上游再次解码，直接拒绝
-  if (/%2f|%5c|\\/i.test(rawTarget)) return null;
+  // 拒绝编码斜杠、反斜杠、双重编码 (%25) 及控制字符 (%00-%1f)
+  if (/%2f|%5c|%25|%[01][0-9a-f]|\\/i.test(rawTarget)) return null;
 
   let url;
   try {
@@ -71,14 +72,25 @@ export async function onRequest(context) {
       headers: { 'User-Agent': 'wf-relic-cn-edge/1.0', Accept: 'image/*' }
     });
     if (upstreamRes.status >= 300 && upstreamRes.status < 400) {
+      await upstreamRes.body?.cancel?.().catch(() => {});
       return textResponse('Upstream redirect refused', 502);
     }
     if (!upstreamRes.ok) {
+      await upstreamRes.body?.cancel?.().catch(() => {});
       return textResponse('Upstream image error', upstreamRes.status >= 400 && upstreamRes.status < 600 ? upstreamRes.status : 502);
     }
     const contentType = String(upstreamRes.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
     if (!/^image\/[a-z0-9.+-]+$/.test(contentType) || contentType === 'image/svg+xml') {
+      await upstreamRes.body?.cancel?.().catch(() => {});
       return textResponse('Upstream content is not a raster image', 502);
+    }
+    const contentLength = Number(upstreamRes.headers.get('content-length') || 0);
+    if (Number.isFinite(contentLength) && contentLength > MAX_IMAGE_BYTES) {
+      await upstreamRes.body?.cancel?.().catch(() => {});
+      return textResponse('Upstream image too large', 502);
+    }
+    if (request.method === 'HEAD') {
+      await upstreamRes.body?.cancel?.().catch(() => {});
     }
     return new Response(request.method === 'HEAD' ? null : upstreamRes.body, {
       status: 200,

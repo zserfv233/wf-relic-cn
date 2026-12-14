@@ -34,8 +34,12 @@ import {
   calculateInventoryValuation,
   normalizeTargetMeta,
   setTargetMetaState,
+  targetMetaToLists,
+  mergeTargetMeta,
   normalizeCraftedMeta,
   setCraftedMetaState,
+  craftedMetaToStates,
+  mergeCraftedMeta,
   createBackupPayload,
   summarizeBackupPayload,
   applyBackupPayload,
@@ -294,6 +298,56 @@ function commitInventory(next) {
 }
 let syncManager = null;
 let supabaseClient = null;
+let lastFocusedBeforeModal = null;
+
+function captureModalOpener(modalEl) {
+  if (!modalEl || modalEl.classList.contains('active')) return;
+  const active = document.activeElement;
+  if (active && active !== document.body && !modalEl.contains(active)) {
+    lastFocusedBeforeModal = active;
+  }
+}
+
+function restoreModalFocus() {
+  const target = lastFocusedBeforeModal;
+  lastFocusedBeforeModal = null;
+  if (target && target.isConnected && typeof target.focus === 'function') {
+    try { target.focus({ preventScroll: true }); } catch {}
+  }
+}
+
+function activateDetailModal() {
+  if (!elements.detailModal) return;
+  const wasActive = elements.detailModal.classList.contains('active');
+  if (!wasActive) captureModalOpener(elements.detailModal);
+  elements.detailModal.classList.add('active');
+  if (!wasActive && elements.modalCloseBtn) {
+    try { elements.modalCloseBtn.focus({ preventScroll: true }); } catch {}
+  }
+}
+
+function reloadPrimePlanFromDisk() {
+  try {
+    const rawPlan = JSON.parse(localStorage.getItem('wf_prime_plan_v1') || '[]');
+    state.primePlanTargets = Array.isArray(rawPlan) ? rawPlan.filter(x => typeof x === 'string') : [];
+  } catch { state.primePlanTargets = []; }
+  try {
+    const rawCrafted = JSON.parse(localStorage.getItem('wf_prime_crafted_v1') || '{}');
+    state.primeCraftedStates = rawCrafted && typeof rawCrafted === 'object' && !Array.isArray(rawCrafted) ? rawCrafted : {};
+  } catch { state.primeCraftedStates = {}; }
+  try {
+    const rawRemoved = JSON.parse(localStorage.getItem('wf_prime_removed_v1') || '[]');
+    state.primeRemovedTargets = Array.isArray(rawRemoved) ? rawRemoved.filter(x => typeof x === 'string') : [];
+  } catch { state.primeRemovedTargets = []; }
+  try {
+    const rawTargetMeta = JSON.parse(localStorage.getItem('wf_prime_target_meta_v1') || '{}');
+    state.primeTargetMeta = rawTargetMeta && typeof rawTargetMeta === 'object' && !Array.isArray(rawTargetMeta) ? rawTargetMeta : {};
+  } catch { state.primeTargetMeta = {}; }
+  try {
+    const rawCraftedMeta = JSON.parse(localStorage.getItem('wf_prime_crafted_meta_v1') || '{}');
+    state.primeCraftedMeta = rawCraftedMeta && typeof rawCraftedMeta === 'object' && !Array.isArray(rawCraftedMeta) ? rawCraftedMeta : {};
+  } catch { state.primeCraftedMeta = {}; }
+}
 
 // DOM 元素缓存
 const elements = {
@@ -901,12 +955,17 @@ function openAuthModal(defaultTab = 'code') {
     if (elements.authAccountForm) elements.authAccountForm.style.display = defaultTab === 'account' ? 'flex' : 'none';
     if (elements.authCodePane) elements.authCodePane.style.display = defaultTab === 'code' ? 'flex' : 'none';
   }
+  captureModalOpener(elements.authModal);
   elements.authModal.classList.add('active');
+  if (elements.authModalCloseBtn) {
+    try { elements.authModalCloseBtn.focus({ preventScroll: true }); } catch {}
+  }
 }
 
 function closeAuthModal() {
   if (!elements.authModal) return;
   elements.authModal.classList.remove('active');
+  restoreModalFocus();
 }
 
 function renderAuthUI() {
@@ -3116,7 +3175,7 @@ export function openRelicModal(relicId) {
   });
 
   bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
-  elements.detailModal.classList.add('active');
+  activateDetailModal();
 }
 
 /**
@@ -3246,7 +3305,7 @@ export function openItemModal(itemKey) {
   }
 
   bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
-  elements.detailModal.classList.add('active');
+  activateDetailModal();
 }
 
 // renderDropSourcesGrouped 统一在 lib/sources.js 中实现并导出
@@ -3349,7 +3408,7 @@ export function openArcaneModal(slug) {
   });
 
   bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
-  elements.detailModal.classList.add('active');
+  activateDetailModal();
 }
 
 /**
@@ -3419,7 +3478,7 @@ export function openRivenModal(slug) {
   });
 
   bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
-  elements.detailModal.classList.add('active');
+  activateDetailModal();
 }
 
 /**
@@ -3513,7 +3572,7 @@ export function openModModal(slug) {
   });
 
   bindQuickStepperEvents(elements.modalBodyContent, { rerenderModal: true, rerenderGrid: true });
-  elements.detailModal.classList.add('active');
+  activateDetailModal();
 }
 
 /**
@@ -3816,17 +3875,26 @@ export function openSourceModal(sourceId) {
     ${missingItemsSection}
   `;
 
+  const wasDetailActive = elements.detailModal.classList.contains('active');
+  if (!wasDetailActive) captureModalOpener(elements.detailModal);
   elements.detailModal.classList.add('active');
+  if (!wasDetailActive && elements.modalCloseBtn) {
+    try { elements.modalCloseBtn.focus({ preventScroll: true }); } catch {}
+  }
 }
 
 /**
  * 关闭弹窗
  */
-function closeModal() {
+function closeModal({ skipHistoryReset = false } = {}) {
+  const wasActive = elements.detailModal?.classList.contains('active');
   elements.detailModal.classList.remove('active');
   state.activeModal = null;
-  const viewHash = state.activeView !== 'relics' ? `#view=${state.activeView}` : window.location.pathname;
-  history.pushState(null, '', viewHash);
+  if (!skipHistoryReset) {
+    const viewHash = state.activeView !== 'relics' ? `#view=${state.activeView}` : window.location.pathname;
+    history.pushState(null, '', viewHash);
+  }
+  if (wasActive) restoreModalFocus();
 }
 
 /**
@@ -3945,12 +4013,17 @@ function openSearchCandidate(cand) {
 
 function openGuideModal() {
   if (!elements.guideModal) return;
+  captureModalOpener(elements.guideModal);
   elements.guideModal.classList.add('active');
+  if (elements.guideModalCloseBtn) {
+    try { elements.guideModalCloseBtn.focus({ preventScroll: true }); } catch {}
+  }
 }
 
 function closeGuideModal() {
   if (!elements.guideModal) return;
   elements.guideModal.classList.remove('active');
+  restoreModalFocus();
 }
 
 /**
@@ -3958,7 +4031,7 @@ function closeGuideModal() {
  */
 async function loadSampleWarehousePreset() {
   try {
-    const res = await fetch('./data/sample-inventory.json');
+    const res = await fetch(versionedUrl('./data/sample-inventory.json'));
     if (!res.ok) throw new Error('未能读取示例仓库数据');
     const raw = await res.json();
     refreshInventoryFromDisk();
@@ -4051,7 +4124,12 @@ async function resetLocalInventoryAndPlan() {
 
 function handleHashRouting() {
   const hash = window.location.hash.slice(1);
-  if (!hash) return;
+  if (!hash) {
+    if (elements.detailModal?.classList.contains('active')) {
+      closeModal({ skipHistoryReset: true });
+    }
+    return;
+  }
 
   const params = new URLSearchParams(hash);
   const directCode = params.get('code');
@@ -4116,10 +4194,24 @@ function handleHashRouting() {
 
   const syncToken = params.get('sync') || extractQuickSyncToken(hash);
   if (syncToken) {
-    applyQuickSyncInput(syncToken, { closeModalAfter: true }).finally(() => {
-      try {
-        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
-      } catch {}
+    // P1-A：外部链接携带的快捷同步口令绝不静默合并入本机/云端，先清掉地址栏再预览确认
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
+    } catch {}
+    decodeQuickSyncToken(syncToken, { deviceLabel: detectDeviceLabel() }).then((decoded) => {
+      const ok = window.confirm(
+        `这个链接携带了一份快捷库存同步数据：\n` +
+        `• 物品条目：${decoded.itemCount} 种（共 ${decoded.totalPieces} 件）\n` +
+        `• Prime 收集目标：${decoded.primeTargets.length} 套\n\n` +
+        `导入将合并到当前本机库存${supabaseClient?.isConnected() ? '并同步至云端' : ''}，确认继续？`
+      );
+      if (!ok) {
+        showToast('已取消快捷同步，未修改任何库存数据', 'info', 2400);
+        return;
+      }
+      return applyQuickSyncInput(syncToken, { closeModalAfter: true });
+    }).catch((err) => {
+      showToast(err?.message || '同步口令无效或已截断，已忽略', 'error', 3600);
     });
     return;
   }
@@ -4140,10 +4232,39 @@ function handleHashRouting() {
   else if (rivenId) openRivenModal(rivenId);
   else if (modId) openModModal(modId);
   else if (sourceId) openSourceModal(sourceId);
+  else if (elements.detailModal?.classList.contains('active')) {
+    closeModal({ skipHistoryReset: true });
+  }
 }
 
 function savePrimePlanTargets() {
   try {
+    const devId = state.inventorySnapshot?.deviceId || '';
+    const diskTargets = JSON.parse(localStorage.getItem('wf_prime_plan_v1') || '[]');
+    const diskRemoved = JSON.parse(localStorage.getItem('wf_prime_removed_v1') || '[]');
+    const diskMetaRaw = JSON.parse(localStorage.getItem('wf_prime_target_meta_v1') || '{}');
+    const diskMeta = normalizeTargetMeta(diskMetaRaw, {
+      fallbackTargets: Array.isArray(diskTargets) ? diskTargets : [],
+      fallbackRemoved: Array.isArray(diskRemoved) ? diskRemoved : [],
+      fallbackUpdatedAt: 0,
+      fallbackDeviceId: ''
+    });
+    const localMeta = normalizeTargetMeta(state.primeTargetMeta, {
+      fallbackTargets: state.primePlanTargets,
+      fallbackRemoved: state.primeRemovedTargets,
+      fallbackUpdatedAt: Date.now(),
+      fallbackDeviceId: devId
+    });
+    const mergedMeta = mergeTargetMeta(localMeta, diskMeta, {
+      localTargets: state.primePlanTargets,
+      localRemoved: state.primeRemovedTargets,
+      remoteTargets: Array.isArray(diskTargets) ? diskTargets : [],
+      remoteRemoved: Array.isArray(diskRemoved) ? diskRemoved : []
+    });
+    const lists = targetMetaToLists(mergedMeta, state.primePlanTargets);
+    state.primeTargetMeta = mergedMeta;
+    state.primePlanTargets = lists.targets;
+    state.primeRemovedTargets = lists.removed;
     localStorage.setItem('wf_prime_plan_v1', JSON.stringify(state.primePlanTargets));
     localStorage.setItem('wf_prime_removed_v1', JSON.stringify(state.primeRemovedTargets));
     localStorage.setItem('wf_prime_target_meta_v1', JSON.stringify(state.primeTargetMeta));
@@ -4177,6 +4298,25 @@ function populatePlannerSelect() {
 
 function savePrimeCraftedStates() {
   try {
+    const devId = state.inventorySnapshot?.deviceId || '';
+    const diskStates = JSON.parse(localStorage.getItem('wf_prime_crafted_v1') || '{}');
+    const diskMetaRaw = JSON.parse(localStorage.getItem('wf_prime_crafted_meta_v1') || '{}');
+    const diskMeta = normalizeCraftedMeta(diskMetaRaw, {
+      fallbackStates: diskStates && typeof diskStates === 'object' ? diskStates : {},
+      fallbackUpdatedAt: 0,
+      fallbackDeviceId: ''
+    });
+    const localMeta = normalizeCraftedMeta(state.primeCraftedMeta, {
+      fallbackStates: state.primeCraftedStates,
+      fallbackUpdatedAt: Date.now(),
+      fallbackDeviceId: devId
+    });
+    const mergedMeta = mergeCraftedMeta(localMeta, diskMeta, {
+      localStates: state.primeCraftedStates,
+      remoteStates: diskStates && typeof diskStates === 'object' ? diskStates : {}
+    });
+    state.primeCraftedMeta = mergedMeta;
+    state.primeCraftedStates = craftedMetaToStates(mergedMeta);
     localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(state.primeCraftedStates));
     localStorage.setItem('wf_prime_crafted_meta_v1', JSON.stringify(state.primeCraftedMeta));
   } catch {}
@@ -5564,11 +5704,36 @@ function setupEventListeners() {
     });
   }
 
-  // P2-02：其他标签页修改了本机库存时，立即合并到本页内存并刷新界面，避免本页旧内存稍后整份覆盖
+  // P2-02 / P2-D：其他标签页修改了本机库存、收集计划、制作状态或登录会话时，立即对齐并刷新界面
+  const PRIME_PLAN_KEYS = new Set([
+    'wf_prime_plan_v1',
+    'wf_prime_crafted_v1',
+    'wf_prime_removed_v1',
+    'wf_prime_target_meta_v1',
+    'wf_prime_crafted_meta_v1'
+  ]);
+  const AUTH_STORAGE_KEYS = new Set([
+    'wf_supabase_session_v1',
+    'wf_supabase_code_v1'
+  ]);
   window.addEventListener('storage', (e) => {
     if (e.storageArea !== localStorage) return;
-    if (e.key !== null && e.key !== localStore.storageKey && e.key !== localStore.epochKey) return;
-    if (refreshInventoryFromDisk()) {
+    if (e.key === null || AUTH_STORAGE_KEYS.has(e.key)) {
+      supabaseClient?.syncAuthFromStorage?.();
+    }
+    let uiNeedsRefresh = false;
+    if (e.key === null || e.key === localStore.storageKey || e.key === localStore.epochKey) {
+      if (refreshInventoryFromDisk()) uiNeedsRefresh = true;
+      if (e.key === null || e.key === localStore.epochKey) {
+        reloadPrimePlanFromDisk();
+        uiNeedsRefresh = true;
+      }
+    }
+    if (e.key === null || PRIME_PLAN_KEYS.has(e.key)) {
+      reloadPrimePlanFromDisk();
+      uiNeedsRefresh = true;
+    }
+    if (uiNeedsRefresh) {
       refreshInventoryBadgesAndActiveUI();
     }
   });
