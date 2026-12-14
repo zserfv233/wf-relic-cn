@@ -19,7 +19,7 @@ import {
   localizeMissionType,
   localizeRewardText
 } from '../js/lib/live-timers.js';
-import { buildPrimeSetsCatalog, computePrimePlanSummary } from '../js/lib/prime-planner.js';
+import { buildPrimeSetsCatalog, computePrimePlanSummary, convertLegacyChatgptBackup, DOUBLE_PARTS } from '../js/lib/prime-planner.js';
 import { createEmptySnapshot, setEntryQuantity } from '../js/lib/inventory.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -180,5 +180,49 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.strictEqual(summary.targets[0].ownedCount, 1);
     assert.strictEqual(summary.missingParts.length, nikana.parts.length - 1);
     assert.ok(summary.recommendedRelics.length > 0, '缺件应自动推荐对应遗物');
+
+    // 验证战刃 Prime 49 项双部件规则：3 个蓝图 + 1 个圆盘 + 1 个刀刃 -> 3/4 缺 1 件（多余蓝图不抵消缺刀刃）
+    assert.strictEqual(DOUBLE_PARTS.size, 49, '应收录全部 49 项双部件配方');
+    let glaiveSnap = createEmptySnapshot();
+    glaiveSnap = setEntryQuantity(glaiveSnap, { kind: 'item', id: 'glaive_prime_blueprint', variant: '', qty: 3 });
+    glaiveSnap = setEntryQuantity(glaiveSnap, { kind: 'item', id: 'glaive_prime_disc', variant: '', qty: 1 });
+    glaiveSnap = setEntryQuantity(glaiveSnap, { kind: 'item', id: 'glaive_prime_blade', variant: '', qty: 1 });
+
+    const glaiveRes = computePrimePlanSummary({
+      targetSetIds: ['glaive_prime'],
+      setsCatalog: sets,
+      inventorySnapshot: glaiveSnap
+    });
+    assert.strictEqual(glaiveRes.targets[0].ownedCount, 3);
+    assert.strictEqual(glaiveRes.targets[0].totalCount, 4);
+    assert.strictEqual(glaiveRes.targets[0].missingPieces, 1);
+    assert.strictEqual(glaiveRes.targets[0].nearComplete, true);
+
+    // 验证标记“已制作”后不再计入缺件
+    const craftedRes = computePrimePlanSummary({
+      targetSetIds: ['glaive_prime'],
+      setsCatalog: sets,
+      inventorySnapshot: glaiveSnap,
+      craftedStates: { glaive_prime: 'crafted' }
+    });
+    assert.strictEqual(craftedRes.missingParts.length, 0);
+    assert.strictEqual(craftedRes.targets[0].completed, true);
+
+    // 验证旧版 chatgpt.site 备份 JSON（wf-relic-cn-inventory）无损导入转换
+    const legacyJson = {
+      format: 'wf-relic-cn-inventory',
+      version: 1,
+      inventory: {
+        targets: ['Glaive Prime', 'Nikana Prime'],
+        parts: ['glaive_prime_blade', 'glaive_prime_disc'],
+        relics: ['lith_a1'],
+        counts: { glaive_prime_blade: 1, glaive_prime_disc: 1, lith_a1: 4 }
+      }
+    };
+    const converted = convertLegacyChatgptBackup(legacyJson, createEmptySnapshot(), sets);
+    assert.ok(converted);
+    assert.deepStrictEqual(converted.targetIds, ['glaive_prime', 'nikana_prime']);
+    assert.strictEqual(converted.snapshot.entries['item:glaive_prime_blade'].qty, 1);
+    assert.strictEqual(converted.snapshot.entries['relic:lith_a1:intact'].qty, 4);
   });
 });

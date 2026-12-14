@@ -47,7 +47,8 @@ import {
 } from './lib/supabase-client.js';
 import {
   buildPrimeSetsCatalog,
-  computePrimePlanSummary
+  computePrimePlanSummary,
+  convertLegacyChatgptBackup
 } from './lib/prime-planner.js';
 import { mountLiveIntel } from './live.js';
 
@@ -124,6 +125,13 @@ const state = {
       return Array.isArray(raw) ? raw.filter(x => typeof x === 'string') : [];
     } catch { return []; }
   })(),
+  primeCraftedStates: (() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('wf_prime_crafted_v1') || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch { return {}; }
+  })(),
+  plannerShowOwnedAuto: true,
   plannerQuery: '',
   plannerOnlyOwnedRelics: false,
   plannerObtainableOnly: false,
@@ -272,6 +280,7 @@ const elements = {
   plannerSearchInput: document.getElementById('planner-search-input'),
   plannerSelect: document.getElementById('planner-select'),
   plannerAddBtn: document.getElementById('planner-add-btn'),
+  plannerAutoOwnedToggle: document.getElementById('planner-auto-owned-toggle'),
   plannerSummaryPill: document.getElementById('planner-summary-pill'),
   plannerTargetsGrid: document.getElementById('planner-targets-grid'),
   plannerOnlyOwnedRelics: document.getElementById('planner-only-owned-relics'),
@@ -3486,6 +3495,12 @@ function populatePlannerSelect() {
   if (elements.plannerAddBtn) elements.plannerAddBtn.disabled = false;
 }
 
+function savePrimeCraftedStates() {
+  try {
+    localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(state.primeCraftedStates));
+  } catch {}
+}
+
 function renderPrimePlanner() {
   if (!elements.plannerTargetsGrid) return;
   populatePlannerSelect();
@@ -3494,6 +3509,8 @@ function renderPrimePlanner() {
     targetSetIds: state.primePlanTargets,
     setsCatalog: state.primeSetsCatalog,
     inventorySnapshot: state.inventorySnapshot,
+    craftedStates: state.primeCraftedStates,
+    showOwnedAuto: state.plannerShowOwnedAuto,
     prices: state.prices,
     priceType: state.currentPriceType,
     onlyOwnedRelics: state.plannerOnlyOwnedRelics,
@@ -3501,20 +3518,27 @@ function renderPrimePlanner() {
   });
 
   if (elements.plannerSummaryPill) {
-    elements.plannerSummaryPill.textContent = summary.targets.length > 0
-      ? `追踪 ${summary.targets.length} 套 · 缺 ${summary.missingParts.length} 件`
-      : '尚未添加目标';
+    if (summary.targets.length > 0) {
+      const nearNote = summary.nearCount > 0 ? ` · ${summary.nearCount} 套仅差 1 件` : '';
+      elements.plannerSummaryPill.textContent = `${summary.targets.length} 套${nearNote} · 缺 ${summary.missingParts.length} 项`;
+    } else {
+      elements.plannerSummaryPill.textContent = '尚未添加目标';
+    }
   }
 
   if (summary.targets.length === 0) {
     elements.plannerTargetsGrid.innerHTML = `
       <div class="planner-empty">
-        上方搜索并添加你想刷的 Prime 战甲或武器，勾选部件会直接联动你的库存，并自动生成「推荐遗物」与「裂缝结算缺件小抄」。
+        可导入你的旧版 <code>Warframe库存-*.json</code>（点击下方「导入 JSON」即可自动识别），或在上方搜索添加 Prime 装备，系统将按缺件最少自动排序并支持 <code>已有/需求</code>（如 <code>1/2</code>）直接修改。
       </div>
     `;
   } else {
+    const craftedLabel = { '': '收集', crafted: '已制作', mastered: '已满级' };
     elements.plannerTargetsGrid.innerHTML = summary.targets.map(set => {
       const pct = set.totalCount > 0 ? Math.round((set.ownedCount / set.totalCount) * 100) : 0;
+      const statusText = set.craftedStatus === 'mastered'
+        ? '已满级'
+        : (set.craftedStatus === 'crafted' ? '已制作' : (set.completed ? '部件已齐' : `${set.ownedCount}/${set.totalCount} · 缺 ${set.missingPieces} 件`));
       return `
         <div class="planner-target-card ${set.completed ? 'is-complete' : (set.nearComplete ? 'is-near' : '')}">
           <div class="planner-target-head">
@@ -3523,20 +3547,24 @@ function renderPrimePlanner() {
               <span class="planner-target-en">${escapeHtml(set.nameEn)}</span>
             </div>
             <div class="planner-target-right">
+              <button type="button" class="planner-status-btn status-${set.craftedStatus || 'collecting'}" data-planner-craft="${escapeHtml(set.id)}" title="点击切换：收集 → 已制作 → 已满级（标记后不再计入缺件）">
+                ${craftedLabel[set.craftedStatus || ''] || '收集'}
+              </button>
               <span class="planner-progress-text ${set.completed ? 'done' : (set.nearComplete ? 'near' : '')}">
-                ${set.completed ? '已齐套' : `${set.ownedCount}/${set.totalCount}`}
+                ${statusText}
               </span>
-              <button type="button" class="planner-remove-btn" data-planner-remove="${escapeHtml(set.id)}" title="移出收集计划">×</button>
+              ${set.isExplicitTarget ? `<button type="button" class="planner-remove-btn" data-planner-remove="${escapeHtml(set.id)}" title="移出手动目标">×</button>` : ''}
             </div>
           </div>
           <div class="planner-progress-track"><div class="planner-progress-fill" style="width:${pct}%"></div></div>
           <div class="planner-parts-row">
             ${set.parts.map(p => `
-              <label class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} ☿` : ''}">
-                <input type="checkbox" data-planner-part="${escapeHtml(p.itemKey)}" ${p.owned ? 'checked' : ''}>
-                <span>${escapeHtml(p.partLabel)}</span>
+              <div class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} ☿` : ''}（点击数字可直接修改库存数量）">
+                <span class="planner-part-label">${escapeHtml(p.partLabel)}</span>
+                <input type="number" class="planner-qty-input" min="0" max="999" value="${p.qty}" data-planner-part-qty="${escapeHtml(p.itemKey)}" aria-label="${escapeHtml(p.zhName)} 拥有数量">
+                <span class="planner-req-sep">/${p.requiredCount}</span>
                 ${p.price !== null ? `<small>${p.price}☿</small>` : ''}
-              </label>
+              </div>
             `).join('')}
           </div>
         </div>
@@ -3547,7 +3575,7 @@ function renderPrimePlanner() {
   // 缺件对应遗物推荐
   if (elements.plannerRelicsList) {
     if (summary.missingParts.length === 0) {
-      elements.plannerRelicsList.innerHTML = `<p class="live-status">${summary.targets.length > 0 ? '所有追踪目标已集齐部件！' : '添加目标装备后将自动列出对应遗物。'}</p>`;
+      elements.plannerRelicsList.innerHTML = `<p class="live-status">${summary.targets.length > 0 ? '所有追踪目标已集齐或已制作！' : '导入库存或添加目标装备后将自动列出对应遗物。'}</p>`;
     } else if (summary.recommendedRelics.length === 0) {
       elements.plannerRelicsList.innerHTML = `<p class="live-status">当前筛选条件下暂无匹配遗物，可取消「只看我有」或「仅可获取」。</p>`;
     } else {
@@ -3561,7 +3589,7 @@ function renderPrimePlanner() {
             ${rel.ownedTotal > 0 ? `<span class="badge badge-gold">我有 ×${rel.ownedTotal}</span>` : ''}
           </div>
           <div class="planner-relic-drops">
-            ${rel.drops.map(d => `<span class="planner-drop-tag rarity-${d.rarity}">${escapeHtml(d.setNameZh)}·${escapeHtml(d.partLabel)}${d.radiant ? ` (${d.radiant}%)` : ''}</span>`).join('')}
+            ${rel.drops.map(d => `<span class="planner-drop-tag rarity-${d.rarity}">${escapeHtml(d.setNameZh)}·${escapeHtml(d.partLabel)}${d.missingQty > 1 ? ` 缺${d.missingQty}` : ''}${d.radiant ? ` (${d.radiant}%)` : ''}</span>`).join('')}
           </div>
         </div>
       `).join('');
@@ -3571,11 +3599,11 @@ function renderPrimePlanner() {
   // 裂缝结算缺件小抄
   if (elements.plannerCheatsheetList) {
     if (summary.missingParts.length === 0) {
-      elements.plannerCheatsheetList.innerHTML = `<li class="live-status">${summary.targets.length > 0 ? '无缺件，开核桃可自由选高价部件！' : '添加追踪目标后将按市场价排序生成缺件小抄。'}</li>`;
+      elements.plannerCheatsheetList.innerHTML = `<li class="live-status">${summary.targets.length > 0 ? '无缺件，开核桃可自由选高价部件！' : '导入库存或添加目标后将按市场价排序生成缺件小抄。'}</li>`;
     } else {
       elements.plannerCheatsheetList.innerHTML = summary.missingParts.map(m => `
         <li class="planner-cheat-item" data-planner-open-item="${escapeHtml(m.itemKey)}">
-          <span class="planner-cheat-name"><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)}</span>
+          <span class="planner-cheat-name"><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)} <small style="color:var(--gold-light)">(${m.qty}/${m.requiredCount})</small></span>
           <span class="planner-cheat-price">${m.price !== null ? `${m.price} ☿` : '—'}</span>
         </li>
       `).join('');
@@ -3592,10 +3620,22 @@ function renderPrimePlanner() {
     });
   });
 
-  elements.plannerTargetsGrid.querySelectorAll('[data-planner-part]').forEach(chk => {
-    chk.addEventListener('change', () => {
-      const itemKey = chk.getAttribute('data-planner-part');
-      const nextQty = chk.checked ? 1 : 0;
+  elements.plannerTargetsGrid.querySelectorAll('[data-planner-craft]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-planner-craft');
+      const cur = state.primeCraftedStates[id] || '';
+      const next = cur === '' ? 'crafted' : (cur === 'crafted' ? 'mastered' : '');
+      if (next) state.primeCraftedStates[id] = next;
+      else delete state.primeCraftedStates[id];
+      savePrimeCraftedStates();
+      renderPrimePlanner();
+    });
+  });
+
+  elements.plannerTargetsGrid.querySelectorAll('[data-planner-part-qty]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const itemKey = inp.getAttribute('data-planner-part-qty');
+      const nextQty = Math.max(0, Math.min(999, Math.floor(Number(inp.value) || 0)));
       mutateInventory((snap) => setEntryQuantity(snap, {
         kind: 'item',
         id: itemKey,
@@ -4140,6 +4180,12 @@ function setupEventListeners() {
       showToast('已加入 Prime 收集计划', 'success', 1600);
     });
   }
+  if (elements.plannerAutoOwnedToggle) {
+    elements.plannerAutoOwnedToggle.addEventListener('change', (e) => {
+      state.plannerShowOwnedAuto = e.target.checked;
+      renderPrimePlanner();
+    });
+  }
   if (elements.plannerOnlyOwnedRelics) {
     elements.plannerOnlyOwnedRelics.addEventListener('change', (e) => {
       state.plannerOnlyOwnedRelics = e.target.checked;
@@ -4386,13 +4432,30 @@ function setupEventListeners() {
       try {
         const text = await file.text();
         const raw = JSON.parse(text);
-        const importedSnap = normalizeSnapshot(raw);
-        const entries = Object.values(importedSnap.entries).filter(x => !x.deleted && x.qty > 0);
-        mutateInventory((snap) => applyBatchImport(snap, entries, {
-          mode: 'set',
-          deviceLabel: detectDeviceLabel()
-        }));
-        showToast(`已成功导入 ${entries.length} 种库存记录`, 'success');
+
+        // 优先兼容旧版 chatgpt.site 导出的 Warframe库存-*.json 备份格式
+        const legacy = convertLegacyChatgptBackup(raw, state.inventorySnapshot, state.primeSetsCatalog);
+        if (legacy) {
+          state.inventorySnapshot = localStore.saveSync(legacy.snapshot);
+          localStore.save(legacy.snapshot).catch(() => {});
+          if (legacy.targetIds.length > 0) {
+            const mergedTargets = [...new Set([...legacy.targetIds, ...state.primePlanTargets])];
+            state.primePlanTargets = mergedTargets;
+            savePrimePlanTargets();
+          }
+          if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
+          if (syncManager) syncManager.schedulePush();
+          refreshInventoryBadgesAndActiveUI();
+          showToast(`已兼容导入旧版备份：${legacy.stats.targets} 套目标、${legacy.stats.parts} 种部件、${legacy.stats.relics} 种遗物`, 'success', 4000);
+        } else {
+          const importedSnap = normalizeSnapshot(raw);
+          const entries = Object.values(importedSnap.entries).filter(x => !x.deleted && x.qty > 0);
+          mutateInventory((snap) => applyBatchImport(snap, entries, {
+            mode: 'set',
+            deviceLabel: detectDeviceLabel()
+          }));
+          showToast(`已成功导入 ${entries.length} 种库存记录`, 'success');
+        }
       } catch (err) {
         showToast(`JSON 文件解析失败: ${err.message}`, 'error');
       } finally {

@@ -347,12 +347,16 @@
               type="search"
               id="planner-search-input"
               class="input-control input-sm"
-              placeholder="搜索 Prime 战甲或武器（如 侍刃 / Wukong / 圣装）..."
+              placeholder="搜索 Prime 战甲或武器（如 战刃 / Wukong / 侍刃）..."
               autocomplete="off"
               spellcheck="false"
             >
             <select id="planner-select" class="select-control" aria-label="选择要追踪的 Prime 装备"></select>
-            <button type="button" id="planner-add-btn" class="btn btn-sm btn-gold">+ 加入收集目标</button>
+            <button type="button" id="planner-add-btn" class="btn btn-sm btn-gold">+ 加入目标</button>
+            <label class="planner-auto-toggle" title="自动把库存中已拥有任意部件的 Prime 装备纳入进度展示，并按缺件最少置顶">
+              <input type="checkbox" id="planner-auto-owned-toggle" checked>
+              <span>自动展示已有部件装备</span>
+            </label>
           </div>
 
           <div id="planner-targets-grid" class="planner-targets-grid"></div>
