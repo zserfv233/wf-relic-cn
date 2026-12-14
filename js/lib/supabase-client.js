@@ -49,13 +49,13 @@ function writeJsonStorage(key, value) {
   }
 }
 
-function mergePrimeTargets(remoteTargets = [], localTargets = []) {
+function mergePrimeTargets(remoteTargets = [], localTargets = [], removedSet = new Set()) {
   const out = [];
   const seen = new Set();
   for (const list of [localTargets, remoteTargets]) {
     if (!Array.isArray(list)) continue;
     for (const id of list) {
-      if (typeof id === 'string' && id && !seen.has(id)) {
+      if (typeof id === 'string' && id && !seen.has(id) && !removedSet.has(id)) {
         seen.add(id);
         out.push(id);
       }
@@ -84,6 +84,7 @@ export class SupabaseInventoryClient {
     getLocalSnapshot,
     getLocalPrimeTargets = () => [],
     getLocalCraftedStates = () => ({}),
+    getLocalRemovedTargets = () => [],
     applyMergedState,
     onStateChange = () => {}
   } = {}) {
@@ -94,6 +95,7 @@ export class SupabaseInventoryClient {
     this.getLocalSnapshot = getLocalSnapshot;
     this.getLocalPrimeTargets = getLocalPrimeTargets;
     this.getLocalCraftedStates = getLocalCraftedStates;
+    this.getLocalRemovedTargets = getLocalRemovedTargets;
     this.applyMergedState = applyMergedState;
     this.onStateChange = onStateChange;
 
@@ -442,21 +444,28 @@ export class SupabaseInventoryClient {
     const remoteRow = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
     const remoteSnap = remoteRow?.snapshot ? normalizeSnapshot(remoteRow.snapshot) : createEmptySnapshot();
     const { snapshot: mergedSnap } = mergeInventorySnapshots(localSnap, remoteSnap);
-    const mergedTargets = mergePrimeTargets(remoteRow?.prime_targets, localTargets);
+    const localRemoved = Array.isArray(this.getLocalRemovedTargets?.()) ? this.getLocalRemovedTargets() : [];
+    const remoteRemoved = Array.isArray(remoteRow?.snapshot?.removedTargets) ? remoteRow.snapshot.removedTargets : [];
+    const localTargetSet = new Set(Array.isArray(localTargets) ? localTargets : []);
+    // 本地若重新显式加入了目标，则清除其删除墓碑；否则合并两端删除墓碑防止死灰复燃
+    const mergedRemoved = [...new Set([...remoteRemoved, ...localRemoved])].filter(id => !localTargetSet.has(id) || localRemoved.includes(id));
+    const removedSet = new Set(mergedRemoved);
+    const mergedTargets = mergePrimeTargets(remoteRow?.prime_targets, localTargets, removedSet);
     const localCrafted = this.getLocalCraftedStates ? this.getLocalCraftedStates() : {};
     const remoteCrafted = remoteRow?.snapshot?.craftedStates && typeof remoteRow.snapshot.craftedStates === 'object'
       ? remoteRow.snapshot.craftedStates
       : {};
     const mergedCrafted = { ...remoteCrafted, ...localCrafted };
-    const snapWithCrafted = Object.keys(mergedCrafted).length > 0
-      ? { ...mergedSnap, craftedStates: mergedCrafted }
-      : mergedSnap;
+    const snapWithMeta = { ...mergedSnap };
+    if (Object.keys(mergedCrafted).length > 0) snapWithMeta.craftedStates = mergedCrafted;
+    if (mergedRemoved.length > 0) snapWithMeta.removedTargets = mergedRemoved;
 
     if (this.applyMergedState) {
       await this.applyMergedState({
         snapshot: mergedSnap,
         primeTargets: mergedTargets,
         craftedStates: mergedCrafted,
+        removedTargets: mergedRemoved,
         source: remoteRow ? 'cloud_pull' : 'cloud_init'
       });
     }
@@ -473,7 +482,7 @@ export class SupabaseInventoryClient {
           },
           body: JSON.stringify({
             user_id: userId,
-            snapshot: snapWithCrafted,
+            snapshot: snapWithMeta,
             prime_targets: mergedTargets,
             updated_at: new Date().toISOString()
           })
@@ -510,21 +519,27 @@ export class SupabaseInventoryClient {
 
     const remoteSnap = remote?.exists && remote.snapshot ? normalizeSnapshot(remote.snapshot) : createEmptySnapshot();
     const { snapshot: mergedSnap } = mergeInventorySnapshots(localSnap, remoteSnap);
-    const mergedTargets = mergePrimeTargets(remote?.primeTargets, localTargets);
+    const localRemoved = Array.isArray(this.getLocalRemovedTargets?.()) ? this.getLocalRemovedTargets() : [];
+    const remoteRemoved = Array.isArray(remote?.snapshot?.removedTargets) ? remote.snapshot.removedTargets : [];
+    const localTargetSet = new Set(Array.isArray(localTargets) ? localTargets : []);
+    const mergedRemoved = [...new Set([...remoteRemoved, ...localRemoved])].filter(id => !localTargetSet.has(id) || localRemoved.includes(id));
+    const removedSet = new Set(mergedRemoved);
+    const mergedTargets = mergePrimeTargets(remote?.primeTargets, localTargets, removedSet);
     const localCrafted = this.getLocalCraftedStates ? this.getLocalCraftedStates() : {};
     const remoteCrafted = remote?.snapshot?.craftedStates && typeof remote.snapshot.craftedStates === 'object'
       ? remote.snapshot.craftedStates
       : {};
     const mergedCrafted = { ...remoteCrafted, ...localCrafted };
-    const snapWithCrafted = Object.keys(mergedCrafted).length > 0
-      ? { ...mergedSnap, craftedStates: mergedCrafted }
-      : mergedSnap;
+    const snapWithMeta = { ...mergedSnap };
+    if (Object.keys(mergedCrafted).length > 0) snapWithMeta.craftedStates = mergedCrafted;
+    if (mergedRemoved.length > 0) snapWithMeta.removedTargets = mergedRemoved;
 
     if (this.applyMergedState) {
       await this.applyMergedState({
         snapshot: mergedSnap,
         primeTargets: mergedTargets,
         craftedStates: mergedCrafted,
+        removedTargets: mergedRemoved,
         source: remote?.exists ? 'cloud_pull' : 'cloud_init'
       });
     }
@@ -537,7 +552,7 @@ export class SupabaseInventoryClient {
         body: JSON.stringify({
           p_vault_id: creds.vaultId,
           p_auth_hash: authHash,
-          p_snapshot: snapWithCrafted,
+          p_snapshot: snapWithMeta,
           p_prime_targets: mergedTargets
         })
       });

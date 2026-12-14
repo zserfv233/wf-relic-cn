@@ -177,6 +177,33 @@ describe('Supabase 账号密码登录与同步码云库存 (Supabase Auth & Code
     assert.strictEqual(clientB.getMode(), 'code');
     assert.strictEqual(snapB.entries['arcane:arcane_energize:r5'].qty, 1);
     assert.deepStrictEqual(targetsB, ['wukong_prime']);
+
+    // 回归测试：移除 Prime 目标（removedTargets 墓碑）与改回“收集中”（craftedStates: ''）不会在同步后死灰复燃
+    let craftedB = { wukong_prime: 'crafted' };
+    let removedB = [];
+    const clientC = new SupabaseInventoryClient({
+      defaultUrl: 'https://demo.supabase.co',
+      defaultAnonKey: 'anon-demo-key',
+      fetchImpl: mockFetch,
+      getLocalSnapshot: () => snapB,
+      getLocalPrimeTargets: () => targetsB,
+      getLocalCraftedStates: () => craftedB,
+      getLocalRemovedTargets: () => removedB,
+      applyMergedState: async ({ snapshot, primeTargets, craftedStates, removedTargets }) => {
+        snapB = snapshot;
+        targetsB = primeTargets;
+        craftedB = craftedStates;
+        removedB = removedTargets;
+      }
+    });
+    await clientC.connectWithCode(recoveryCode);
+    // 先把 wukong_prime 设为 crafted 同步上云，再改回 '' 并移出目标
+    craftedB = { wukong_prime: '' };
+    targetsB = [];
+    removedB = ['wukong_prime'];
+    await clientC.syncNow({ pushIfNew: true });
+    assert.strictEqual(craftedB.wukong_prime, '', '改回“收集中”后不得被云端旧状态覆写');
+    assert.deepStrictEqual(targetsB, [], '移除 Prime 目标后不得被云端旧列表复活');
   });
 
   it('index.html 与 supabase/schema.sql 具备完整登录/输码弹窗及 RLS 安全策略', () => {

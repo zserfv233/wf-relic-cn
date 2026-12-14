@@ -123,59 +123,70 @@ export function getRequiredPartCount(itemKey = '', explicitRequired = null) {
 }
 
 /**
- * 从 relics.json 的 items 字典自动聚合全量 Prime 装备套装目录（含 49 项双部件与 4 种双持武器配方）
+ * 返回非遗物直接掉落的额外 Prime 装备与双持手枪成品条目（用于补齐库存清单中文名、弹窗反查与图鉴覆盖）
  */
-export function buildPrimeSetsCatalog(items = {}) {
-  const mergedItems = { ...(items || {}) };
-
-  // 补充非遗物掉落的额外 Prime 装备配方（加拉亚 Prime / 杀格 Prime）
+export function getExtraPrimeItems() {
+  const extra = {};
   const EXTRA_PRIME_RECIPES = [
     ['Galariak', '加拉亚', [['blade', 'Blade', '刀刃'], ['handle', 'Handle', '握柄']]],
     ['Sagek', '杀格', [['receiver', 'Receiver', '枪机'], ['barrel', 'Barrel', '枪管']]]
   ];
   for (const [base, zh, comps] of EXTRA_PRIME_RECIPES) {
     const bpKey = `${base.toLowerCase()}_prime_blueprint`;
-    if (!mergedItems[bpKey]) {
-      mergedItems[bpKey] = {
-        name: `${base} Prime Blueprint`,
-        zhName: `${zh} Prime 蓝图`,
-        marketSlug: bpKey,
-        relics: []
-      };
-    }
+    extra[bpKey] = {
+      name: `${base} Prime Blueprint`,
+      zhName: `${zh} Prime 蓝图`,
+      zhSource: '内置配方补齐',
+      marketSlug: bpKey,
+      relics: []
+    };
     for (const [ck, cEn, cZh] of comps) {
       const k = `${base.toLowerCase()}_prime_${ck}`;
-      if (!mergedItems[k]) {
-        mergedItems[k] = {
-          name: `${base} Prime ${cEn}`,
-          zhName: `${zh} Prime ${cZh}`,
-          marketSlug: k,
-          relics: []
-        };
-      }
+      extra[k] = {
+        name: `${base} Prime ${cEn}`,
+        zhName: `${zh} Prime ${cZh}`,
+        zhSource: '内置配方补齐',
+        marketSlug: k,
+        relics: []
+      };
+      const subBpKey = `${k}_blueprint`;
+      extra[subBpKey] = {
+        name: `${base} Prime ${cEn} Blueprint`,
+        zhName: `${zh} Prime ${cZh} 蓝图`,
+        zhSource: '内置配方补齐',
+        marketSlug: subBpKey,
+        optional: true,
+        relics: []
+      };
     }
   }
 
-  // 补充 4 种双持手枪所需的 2 把单枪成品条目
   for (const [base, zh] of DUAL_PISTOL_RECIPES) {
     const dualEn = `Ak${base.toLowerCase()} Prime`;
     const itemKey = `ak${base.toLowerCase()}_prime_pistol`;
-    if (!mergedItems[itemKey]) {
-      mergedItems[itemKey] = {
-        name: `${dualEn} ${base} Prime`,
-        zhName: `${dualEn} ${zh} Prime 成品`,
-        shortLabel: `${zh} Prime 成品`,
-        requiredCount: 2,
-        marketSlug: '',
-        relics: []
-      };
-    }
+    extra[itemKey] = {
+      name: `${dualEn} ${base} Prime`,
+      zhName: `${dualEn} ${zh} Prime 成品`,
+      zhSource: '双持配方补齐',
+      shortLabel: `${zh} Prime 成品`,
+      requiredCount: 2,
+      marketSlug: '',
+      relics: []
+    };
   }
+  return extra;
+}
+
+/**
+ * 从 relics.json 的 items 字典自动聚合全量 Prime 装备套装目录（含 49 项双部件与 4 种双持武器配方）
+ */
+export function buildPrimeSetsCatalog(items = {}) {
+  const mergedItems = { ...getExtraPrimeItems(), ...(items || {}) };
 
   const map = new Map();
 
   for (const [itemKey, item] of Object.entries(mergedItems)) {
-    if (!item || typeof item.name !== 'string') continue;
+    if (!item || typeof item.name !== 'string' || item.optional) continue;
     const match = item.name.match(/^(.+?\s+Prime)\s+(.+)$/i);
     if (!match) continue;
 

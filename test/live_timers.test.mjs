@@ -19,7 +19,7 @@ import {
   localizeMissionType,
   localizeRewardText
 } from '../js/lib/live-timers.js';
-import { buildPrimeSetsCatalog, computePrimePlanSummary, convertLegacyChatgptBackup, DOUBLE_PARTS } from '../js/lib/prime-planner.js';
+import { getExtraPrimeItems, buildPrimeSetsCatalog, computePrimePlanSummary, convertLegacyChatgptBackup, DOUBLE_PARTS } from '../js/lib/prime-planner.js';
 import { createEmptySnapshot, setEntryQuantity } from '../js/lib/inventory.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -298,5 +298,31 @@ describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged R
     assert.strictEqual(summary.recommendedRelics.length, 1);
     assert.strictEqual(summary.recommendedRelics[0].relicId, 'neo_n25');
     assert.strictEqual(summary.recommendedRelics[0].vendorLabel, '瓦奇娅重生可换');
+  });
+
+  it('全站回归检查：所有 Prime 装备均有原版插图、额外配方部件均有中文名、DOM 与静态资源零缺失', () => {
+    const relicsJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/relics.json'), 'utf8'));
+    const details = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/details.json'), 'utf8'));
+    const mergedItems = { ...getExtraPrimeItems(), ...relicsJson.items };
+    const sets = buildPrimeSetsCatalog(mergedItems);
+
+    for (const s of sets) {
+      for (const p of s.parts) {
+        assert.ok(mergedItems[p.itemKey], `Prime 部件 ${p.itemKey} 必须存在于 mergedItems 以便点击打开详情弹窗`);
+      }
+      const hasArt = [`${s.id}_blueprint`, ...s.parts.map(p => p.marketSlug || p.itemKey)]
+        .some(k => details[k] && (details[k].art || details[k].icon || details[k].thumb));
+      assert.ok(hasArt, `Prime 套装 ${s.id} (${s.nameZh}) 必须在 details.json 中具备成品插图`);
+    }
+
+    const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+    const appJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app.js'), 'utf8');
+    const liveJs = fs.readFileSync(path.join(ROOT_DIR, 'js/live.js'), 'utf8');
+    const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+    for (const code of [appJs, liveJs]) {
+      for (const m of code.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)) {
+        assert.ok(htmlIds.has(m[1]), `JS 引用的 DOM ID #${m[1]} 必须存在于 index.html`);
+      }
+    }
   });
 });

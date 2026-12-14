@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getExtraPrimeItems } from '../js/lib/prime-planner.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -233,8 +234,9 @@ export async function buildDetails({ rawDir, download = false } = {}) {
     upsert(r.id, { art, description });
   }
 
-  // 4. 补全 Prime 部件与成品插图/中文背景说明
-  for (const [slug, item] of Object.entries(relicsJson.items || {})) {
+  // 4. 补全 Prime 部件与成品插图/中文背景说明（含加拉亚/杀格等非遗物配方装备）
+  const allPrimeItems = { ...getExtraPrimeItems(), ...(relicsJson.items || {}) };
+  for (const [slug, item] of Object.entries(allPrimeItems)) {
     const key = item?.marketSlug || slug;
     const wfm = wfmBySlug.get(key) || {};
     const mPrime = String(item?.name || '').match(/^(.+?\s+Prime)\s+(.+)$/i);

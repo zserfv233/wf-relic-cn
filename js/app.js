@@ -46,6 +46,7 @@ import {
   SupabaseInventoryClient
 } from './lib/supabase-client.js';
 import {
+  getExtraPrimeItems,
   buildPrimeSetsCatalog,
   computePrimePlanSummary,
   convertLegacyChatgptBackup
@@ -138,6 +139,12 @@ const state = {
       const raw = JSON.parse(localStorage.getItem('wf_prime_crafted_v1') || '{}');
       return raw && typeof raw === 'object' ? raw : {};
     } catch { return {}; }
+  })(),
+  primeRemovedTargets: (() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('wf_prime_removed_v1') || '[]');
+      return Array.isArray(raw) ? raw.filter(x => typeof x === 'string') : [];
+    } catch { return []; }
   })(),
   plannerShowOwnedAuto: true,
   plannerQuery: '',
@@ -542,7 +549,7 @@ async function init() {
     state.meta = metaRes;
     state.prices = pricesRes.items || {};
     state.relics = relicsRes.relics || [];
-    state.items = relicsRes.items || {};
+    state.items = { ...getExtraPrimeItems(), ...(relicsRes.items || {}) };
     state.rivens = rivensRes;
     state.primeSetsCatalog = buildPrimeSetsCatalog(state.items);
     state.inventorySnapshot = persistedSnap;
@@ -574,7 +581,8 @@ async function init() {
       getLocalSnapshot: () => state.inventorySnapshot,
       getLocalPrimeTargets: () => state.primePlanTargets,
       getLocalCraftedStates: () => state.primeCraftedStates,
-      applyMergedState: async ({ snapshot, primeTargets, craftedStates, source }) => {
+      getLocalRemovedTargets: () => state.primeRemovedTargets,
+      applyMergedState: async ({ snapshot, primeTargets, craftedStates, removedTargets, source }) => {
         state.inventorySnapshot = await localStore.save(snapshot);
         if (Array.isArray(primeTargets)) {
           state.primePlanTargets = primeTargets;
@@ -583,6 +591,10 @@ async function init() {
         if (craftedStates && typeof craftedStates === 'object') {
           state.primeCraftedStates = craftedStates;
           try { localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(craftedStates)); } catch {}
+        }
+        if (Array.isArray(removedTargets)) {
+          state.primeRemovedTargets = removedTargets;
+          try { localStorage.setItem('wf_prime_removed_v1', JSON.stringify(removedTargets)); } catch {}
         }
         refreshInventoryBadgesAndActiveUI();
         if (source === 'cloud_pull') {
@@ -3885,6 +3897,7 @@ function handleHashRouting() {
 function savePrimePlanTargets() {
   try {
     localStorage.setItem('wf_prime_plan_v1', JSON.stringify(state.primePlanTargets));
+    localStorage.setItem('wf_prime_removed_v1', JSON.stringify(state.primeRemovedTargets));
   } catch {}
   if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
 }
@@ -4080,6 +4093,7 @@ function renderPrimePlanner() {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-planner-remove');
       state.primePlanTargets = state.primePlanTargets.filter(x => x !== id);
+      if (id && !state.primeRemovedTargets.includes(id)) state.primeRemovedTargets.push(id);
       savePrimePlanTargets();
       renderPrimePlanner();
     });
@@ -4134,7 +4148,7 @@ function renderPrimePlanner() {
   });
 }
 
-function openPlannerPopoutWindow() {
+function getActiveMissingPartsForExport() {
   const summary = computePrimePlanSummary({
     targetSetIds: state.primePlanTargets,
     setsCatalog: state.primeSetsCatalog,
@@ -4142,18 +4156,31 @@ function openPlannerPopoutWindow() {
     craftedStates: state.primeCraftedStates,
     showOwnedAuto: state.plannerShowOwnedAuto,
     prices: state.prices,
-    priceType: state.currentPriceType
+    priceType: state.currentPriceType,
+    vendorRelics: state.liveVendorRelics
   });
+  const q = state.plannerQuery.trim().toLowerCase();
+  if (!q) return summary.missingParts;
+  return summary.missingParts.filter(m =>
+    m.setNameZh.toLowerCase().includes(q) ||
+    m.setNameEn.toLowerCase().includes(q) ||
+    m.zhName.toLowerCase().includes(q) ||
+    m.partLabel.toLowerCase().includes(q)
+  );
+}
+
+function openPlannerPopoutWindow() {
+  const list = getActiveMissingPartsForExport();
   const win = window.open('', 'wf_fissure_cheatsheet', 'width=420,height=560,resizable=yes,scrollbars=yes');
   if (!win) {
     showToast('浏览器拦截了小窗，请允许本站弹出窗口或点击「复制清单」', 'warning');
     return;
   }
   const popoutPlatImg = `<img style="width:1.1em;height:1.1em;vertical-align:-0.18em;margin-left:3px" src="${escapeHtml(new URL('./css/Platinum.png', window.location.href).href)}" alt="白金">`;
-  const rows = summary.missingParts.length
-    ? summary.missingParts.map(m => `<li><span><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)}</span><span class="p">${m.price !== null ? `${m.price}${popoutPlatImg}` : '—'}</span></li>`).join('')
+  const rows = list.length
+    ? list.map(m => `<li><span><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)}</span><span class="p">${m.price !== null ? `${m.price}${popoutPlatImg}` : '—'}</span></li>`).join('')
     : '<li style="color:#9bb0bf">当前没有缺件。</li>';
-  win.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>裂缝结算缺件小抄</title><style>body{margin:0;padding:14px;background:#0b1117;color:#ecf2f6;font:14px/1.5 system-ui,sans-serif}h1{font-size:15px;margin:0 0 10px;color:#f4dc9c}ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}li{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:#15212d;border:1px solid #263847;border-radius:7px}.p{color:#56ccf2;font-weight:700;white-space:nowrap}</style></head><body><h1>裂缝结算缺件小抄（共 ${summary.missingParts.length} 件，按白金降序）</h1><ul>${rows}</ul></body></html>`);
+  win.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>裂缝结算缺件小抄</title><style>body{margin:0;padding:14px;background:#0b1117;color:#ecf2f6;font:14px/1.5 system-ui,sans-serif}h1{font-size:15px;margin:0 0 10px;color:#f4dc9c}ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}li{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:#15212d;border:1px solid #263847;border-radius:7px}.p{color:#56ccf2;font-weight:700;white-space:nowrap}</style></head><body><h1>裂缝结算缺件小抄（共 ${list.length} 件，按白金降序）</h1><ul>${rows}</ul></body></html>`);
   win.document.close();
 }
 
@@ -4652,6 +4679,7 @@ function setupEventListeners() {
       const id = elements.plannerSelect?.value;
       if (!id || state.primePlanTargets.includes(id)) return;
       state.primePlanTargets.unshift(id);
+      state.primeRemovedTargets = state.primeRemovedTargets.filter(x => x !== id);
       savePrimePlanTargets();
       renderPrimePlanner();
       showToast('已加入 Prime 收集计划', 'success', 1600);
@@ -4677,21 +4705,13 @@ function setupEventListeners() {
   }
   if (elements.plannerCopyBtn) {
     elements.plannerCopyBtn.addEventListener('click', () => {
-      const summary = computePrimePlanSummary({
-        targetSetIds: state.primePlanTargets,
-        setsCatalog: state.primeSetsCatalog,
-        inventorySnapshot: state.inventorySnapshot,
-        craftedStates: state.primeCraftedStates,
-        showOwnedAuto: state.plannerShowOwnedAuto,
-        prices: state.prices,
-        priceType: state.currentPriceType
-      });
-      if (!summary.missingParts.length) {
+      const list = getActiveMissingPartsForExport();
+      if (!list.length) {
         showToast('当前没有缺件可复制', 'info');
         return;
       }
-      const text = summary.missingParts.map(m => `${m.setNameZh} · ${m.partLabel}${m.price !== null ? ` (${m.price}p)` : ''}`).join('\n');
-      copyToClipboard(text, `已复制 ${summary.missingParts.length} 项缺件小抄`);
+      const text = list.map(m => `${m.setNameZh} · ${m.partLabel}${m.price !== null ? ` (${m.price}p)` : ''}`).join('\n');
+      copyToClipboard(text, `已复制 ${list.length} 项缺件小抄`);
     });
   }
   if (elements.plannerPopoutBtn) {
@@ -4918,7 +4938,12 @@ function setupEventListeners() {
 
   // JSON 本地导出 / 导入兜底
   const exportInventoryJsonFile = () => {
-    const dataStr = JSON.stringify(state.inventorySnapshot, null, 2);
+    const exportPayload = {
+      ...state.inventorySnapshot,
+      primeTargets: state.primePlanTargets,
+      craftedStates: state.primeCraftedStates
+    };
+    const dataStr = JSON.stringify(exportPayload, null, 2);
     const blob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -5008,6 +5033,14 @@ function setupEventListeners() {
         } else {
           const importedSnap = normalizeSnapshot(raw);
           const entries = Object.values(importedSnap.entries).filter(x => !x.deleted && x.qty > 0);
+          if (Array.isArray(raw?.primeTargets) && raw.primeTargets.length > 0) {
+            state.primePlanTargets = [...new Set([...raw.primeTargets.filter(x => typeof x === 'string'), ...state.primePlanTargets])];
+            savePrimePlanTargets();
+          }
+          if (raw?.craftedStates && typeof raw.craftedStates === 'object') {
+            state.primeCraftedStates = { ...state.primeCraftedStates, ...raw.craftedStates };
+            savePrimeCraftedStates();
+          }
           mutateInventory((snap) => applyBatchImport(snap, entries, {
             mode: 'set',
             deviceLabel: detectDeviceLabel()
