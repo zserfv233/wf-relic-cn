@@ -3843,14 +3843,15 @@ function populatePlannerSelect() {
   if (!elements.plannerSelect) return;
   const q = state.plannerQuery.trim().toLowerCase();
   const targetSet = new Set(state.primePlanTargets);
-  const candidates = state.primeSetsCatalog.filter(s => {
-    if (targetSet.has(s.id)) return false;
-    if (!q) return true;
-    return s.nameZh.toLowerCase().includes(q) || s.nameEn.toLowerCase().includes(q);
-  });
+  const matchesQuery = (s) => !q || s.nameZh.toLowerCase().includes(q) || s.nameEn.toLowerCase().includes(q);
+  const candidates = state.primeSetsCatalog.filter(s => !targetSet.has(s.id) && matchesQuery(s));
 
   if (candidates.length === 0) {
-    elements.plannerSelect.innerHTML = `<option value="">${q ? '未找到匹配的 Prime 装备' : '所有 Prime 装备已加入目标'}</option>`;
+    const alreadyInPlan = q && state.primeSetsCatalog.some(s => targetSet.has(s.id) && matchesQuery(s));
+    const emptyText = alreadyInPlan
+      ? '已在下方收集计划中（已自动为你筛选）'
+      : (q ? '未找到匹配的 Prime 装备' : '所有 Prime 装备已加入目标');
+    elements.plannerSelect.innerHTML = `<option value="">${emptyText}</option>`;
     if (elements.plannerAddBtn) elements.plannerAddBtn.disabled = true;
     return;
   }
@@ -3893,15 +3894,30 @@ function renderPrimePlanner() {
     }
   }
 
+  const plannerFilterQ = state.plannerQuery.trim().toLowerCase();
+  const visibleTargets = plannerFilterQ
+    ? summary.targets.filter(set =>
+        set.nameZh.toLowerCase().includes(plannerFilterQ) ||
+        set.nameEn.toLowerCase().includes(plannerFilterQ) ||
+        set.parts.some(p => p.zhName.toLowerCase().includes(plannerFilterQ) || p.partLabel.toLowerCase().includes(plannerFilterQ))
+      )
+    : summary.targets;
+
   if (summary.targets.length === 0) {
     elements.plannerTargetsGrid.innerHTML = `
       <div class="planner-empty">
         可导入你的旧版 <code>Warframe库存-*.json</code>（点击下方「导入 JSON」即可自动识别），或在上方搜索添加 Prime 装备，系统将按缺件最少自动排序并支持 <code>已有/需求</code>（如 <code>1/2</code>）直接修改。
       </div>
     `;
+  } else if (visibleTargets.length === 0) {
+    elements.plannerTargetsGrid.innerHTML = `
+      <div class="planner-empty">
+        下方当前追踪列表中暂无匹配「<strong>${escapeHtml(state.plannerQuery.trim())}</strong>」的装备；如上方下拉框已匹配到该装备，直接点右侧「+ 加入目标」即可追踪。
+      </div>
+    `;
   } else {
     const craftedLabel = { '': '收集', crafted: '已制作', mastered: '已满级', xp_done: '已获得段位' };
-    elements.plannerTargetsGrid.innerHTML = summary.targets.map(set => {
+    elements.plannerTargetsGrid.innerHTML = visibleTargets.map(set => {
       const pct = set.totalCount > 0 ? Math.round((set.ownedCount / set.totalCount) * 100) : 0;
       const statusText = set.craftedStatus === 'xp_done'
         ? '已获得段位经验'
@@ -4542,11 +4558,11 @@ function setupEventListeners() {
   // 搜索输入与键盘快捷键
   elements.searchInput.addEventListener('input', handleSearchInput);
 
-  // Prime 收集计划与缺件小抄交互
+  // Prime 收集计划与缺件小抄交互（同时实时筛选下方卡片与上方添加下拉框）
   if (elements.plannerSearchInput) {
     elements.plannerSearchInput.addEventListener('input', (e) => {
       state.plannerQuery = e.target.value || '';
-      populatePlannerSelect();
+      renderPrimePlanner();
     });
   }
   if (elements.plannerAddBtn) {
