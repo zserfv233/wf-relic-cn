@@ -467,7 +467,9 @@ function formatDateTime(isoOrTs) {
 /**
  * 格式化白金价格展示（无价格显示“暂无挂单”，倒挂隔离显示警告）
  */
-function formatPlat(price, suffix = ' ☿', priceEntry = null) {
+const PLAT_ICON_HTML = '<img class="coin coin-plat" src="./css/Platinum.png" alt="白金" title="白金">';
+
+function formatPlat(price, suffix = PLAT_ICON_HTML, priceEntry = null) {
   return formatPriceDisplay(price, priceEntry, suffix);
 }
 
@@ -1399,8 +1401,8 @@ function renderRelicsView() {
       const badgeHtml = buildRelicBadge(r);
       const radData = r._expValues.radiant;
       const intData = r._expValues.intact;
-      const expRadStr = radData?.unsupportedRefinement ? '不适用' : (radData?.expectedValue !== null ? `${radData.expectedValue} ☿` : '—');
-      const expIntStr = intData?.unsupportedRefinement ? '不适用' : (intData?.expectedValue !== null ? `${intData.expectedValue} ☿` : '—');
+      const expRadStr = radData?.unsupportedRefinement ? '不适用' : (radData?.expectedValue !== null ? `${radData.expectedValue}${PLAT_ICON_HTML}` : '—');
+      const expIntStr = intData?.unsupportedRefinement ? '不适用' : (intData?.expectedValue !== null ? `${intData.expectedValue}${PLAT_ICON_HTML}` : '—');
       const rareReward = r.rewards.find(x => x.rarity === 'Rare');
       const owned = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.id);
       const curQty = getEntryQuantity(state.inventorySnapshot, 'relic', r.id, 'intact');
@@ -1430,8 +1432,8 @@ function renderRelicsView() {
       const badgeHtml = buildRelicBadge(r);
       const radData = r._expValues.radiant;
       const intData = r._expValues.intact;
-      const expRadStr = radData?.unsupportedRefinement ? '不适用' : (radData?.expectedValue !== null ? `${radData.expectedValue} ☿` : '—');
-      const expIntStr = intData?.unsupportedRefinement ? '不适用' : (intData?.expectedValue !== null ? `${intData.expectedValue} ☿` : '—');
+      const expRadStr = radData?.unsupportedRefinement ? '不适用' : (radData?.expectedValue !== null ? `${radData.expectedValue}${PLAT_ICON_HTML}` : '—');
+      const expIntStr = intData?.unsupportedRefinement ? '不适用' : (intData?.expectedValue !== null ? `${intData.expectedValue}${PLAT_ICON_HTML}` : '—');
 
       const rareReward = r.rewards.find(x => x.rarity === 'Rare');
       const uncRewards = r.rewards.filter(x => x.rarity === 'Uncommon');
@@ -1583,9 +1585,9 @@ function renderArcanesView() {
             <span class="relic-zh-name">${escapeHtml(arc.zhName)} <span class="rank-chip">R${arc.maxRank}</span></span>
             <span class="relic-en-name">${escapeHtml(arc.name)}</span>
           </div>
-          <div class="col-num plat-strong">${formatPriceDisplay(price0, entry0)}</div>
-          <div class="col-num plat-gold">${formatPriceDisplay(priceMax, entryMax)}</div>
-          <div class="col-num plat-muted">${perR0Sell !== null ? `${perR0Sell}` : '—'} / ${perR0Buy !== null ? `${perR0Buy}` : '—'} ☿</div>
+          <div class="col-num plat-strong">${formatPriceDisplay(price0, entry0, PLAT_ICON_HTML)}</div>
+          <div class="col-num plat-gold">${formatPriceDisplay(priceMax, entryMax, PLAT_ICON_HTML)}</div>
+          <div class="col-num plat-muted">${perR0Sell !== null ? `${perR0Sell}` : '—'} / ${perR0Buy !== null ? `${perR0Buy}` : '—'}${PLAT_ICON_HTML}</div>
           <div class="col-num source-count-cell">${arc.dropSources.length} 处</div>
           <div class="col-right" data-stop-card="1">${stepperHtml}</div>
         </div>
@@ -1624,14 +1626,14 @@ function renderArcanesView() {
             <div class="card-expected-value card-price-stack">
               <div class="price-row-line">
                 <span class="plat-label">0 级参考价</span>
-                <span class="plat-badge">${formatPriceDisplay(price0, entry0)}</span>
+                <span class="plat-badge">${formatPriceDisplay(price0, entry0, PLAT_ICON_HTML)}</span>
               </div>
               <div class="price-row-line">
                 <span class="plat-label">满级 (R${arc.maxRank})</span>
-                <span class="plat-badge plat-gold">${formatPriceDisplay(priceMax, entryMax)}</span>
+                <span class="plat-badge plat-gold">${formatPriceDisplay(priceMax, entryMax, PLAT_ICON_HTML)}</span>
               </div>
               <div class="price-sub-note">
-                折合 0 级 ≈ ${perR0Sell !== null ? `${perR0Sell} ☿` : '—'} 卖 / ${perR0Buy !== null ? `${perR0Buy} ☿` : '—'} 买
+                折合 0 级 ≈ ${perR0Sell !== null ? `${perR0Sell}${PLAT_ICON_HTML}` : '—'} 卖 / ${perR0Buy !== null ? `${perR0Buy}${PLAT_ICON_HTML}` : '—'} 买
               </div>
             </div>
 
@@ -1722,7 +1724,7 @@ function renderRivenMergedStrip() {
       <div class="riven-mini-card ${owned.total > 0 ? 'is-owned' : ''}" data-riven-id="${riv.slug}" title="${escapeHtml(riv.zhName)}">
         <div class="riven-mini-top">
           <span class="riven-mini-name">${escapeHtml(shortName)}</span>
-          <span class="riven-mini-price">${formatPriceDisplay(price, rivenEntry)}</span>
+          <span class="riven-mini-price">${formatPriceDisplay(price, rivenEntry, PLAT_ICON_HTML)}</span>
         </div>
         <div class="riven-mini-bottom">
           <span class="riven-mini-meta">${riv.dropSources.length} 处来源${owned.total > 0 ? ` · 持有 ×${owned.total}` : ''}</span>
@@ -1781,7 +1783,7 @@ function renderRivensView() {
             <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
             <span class="relic-en-name">${escapeHtml(riv.name)}</span>
           </div>
-          <div class="col-num plat-strong">${formatPriceDisplay(price, rivenEntry)}</div>
+          <div class="col-num plat-strong">${formatPriceDisplay(price, rivenEntry, PLAT_ICON_HTML)}</div>
           <div class="market-cell-sub">${topSource ? `${escapeHtml(topSource.nameZh || topSource.nameEn)} (${topSource.chance}%)` : '—'}</div>
           <div class="col-num source-count-cell">${riv.dropSources.length} 处</div>
           <div class="col-right" data-stop-card="1">${stepperHtml}</div>
@@ -1814,7 +1816,7 @@ function renderRivensView() {
 
             <div class="card-expected-value">
               <span class="plat-label">市场交易价</span>
-              <span class="plat-badge">${formatPriceDisplay(price, rivenEntry)}</span>
+              <span class="plat-badge">${formatPriceDisplay(price, rivenEntry, PLAT_ICON_HTML)}</span>
             </div>
 
             <div class="rewards-preview">
@@ -1946,8 +1948,8 @@ function renderModsView() {
             <span class="relic-zh-name">${escapeHtml(m.zhName)} <span class="rank-chip">R${m.maxRank}</span></span>
             <span class="relic-en-name">${escapeHtml(m.name)}</span>
           </div>
-          <div class="col-num plat-strong">${formatPriceDisplay(p0, entry0)}</div>
-          <div class="col-num plat-gold">${formatPriceDisplay(pMax, entryMax)}</div>
+          <div class="col-num plat-strong">${formatPriceDisplay(p0, entry0, PLAT_ICON_HTML)}</div>
+          <div class="col-num plat-gold">${formatPriceDisplay(pMax, entryMax, PLAT_ICON_HTML)}</div>
           <div class="col-num source-count-cell">${m.dropSources.length} 处</div>
           <div class="col-right" data-stop-card="1">${stepperHtml}</div>
         </div>
@@ -1981,11 +1983,11 @@ function renderModsView() {
             <div class="card-expected-value card-price-stack">
               <div class="price-row-line">
                 <span class="plat-label">0 级参考价</span>
-                <span class="plat-badge">${formatPriceDisplay(p0, entry0)}</span>
+                <span class="plat-badge">${formatPriceDisplay(p0, entry0, PLAT_ICON_HTML)}</span>
               </div>
               <div class="price-row-line">
                 <span class="plat-label">满级 (R${m.maxRank})</span>
-                <span class="plat-badge plat-gold">${formatPriceDisplay(pMax, entryMax)}</span>
+                <span class="plat-badge plat-gold">${formatPriceDisplay(pMax, entryMax, PLAT_ICON_HTML)}</span>
               </div>
             </div>
 
@@ -2119,8 +2121,8 @@ function renderSourcesView() {
     const rowsHtml = displayList.map(src => {
       const typeLabel = formatSourceType(src.type, src.isPvp);
       const badgeClass = src.isPvp ? 'badge-pvp' : 'badge-obtainable';
-      const sellExpStr = src._expSell.expectedValue !== null ? `${src._expSell.expectedValue} ☿` : '—';
-      const buyExpStr = src._expBuy.expectedValue !== null ? `${src._expBuy.expectedValue} ☿` : '—';
+      const sellExpStr = src._expSell.expectedValue !== null ? `${src._expSell.expectedValue}${PLAT_ICON_HTML}` : '—';
+      const buyExpStr = src._expBuy.expectedValue !== null ? `${src._expBuy.expectedValue}${PLAT_ICON_HTML}` : '—';
       const topReward = src.rewards[0];
       return `
         <div class="market-row market-cols-source" data-source-id="${src.id}">
@@ -2145,12 +2147,12 @@ function renderSourcesView() {
       const badgeClass = src.isPvp ? 'badge-pvp' : 'badge-obtainable';
 
       const sellExpVal = src._expSell.expectedValue;
-      const sellExpStr = sellExpVal !== null ? `${sellExpVal} ☿` : '—';
+      const sellExpStr = sellExpVal !== null ? `${sellExpVal}${PLAT_ICON_HTML}` : '—';
       const sellConfVal = src._expSell.expectedValueConfident;
       const hasSellLowConf = src._expSell.lowConfidenceCount > 0;
 
       const buyExpVal = src._expBuy.expectedValue;
-      const buyExpStr = buyExpVal !== null ? `${buyExpVal} ☿` : '—';
+      const buyExpStr = buyExpVal !== null ? `${buyExpVal}${PLAT_ICON_HTML}` : '—';
 
       let subNote;
       if (isEnemy) {
@@ -2201,7 +2203,7 @@ function renderSourcesView() {
               <span class="plat-label">卖单参考收益</span>
               <span class="plat-badge">
                 ${sellExpStr}
-                ${hasSellLowConf && sellConfVal !== null ? `<span class="plat-divider" title="排除稀疏卖单后的高置信值">(高置信 ${sellConfVal} ☿)</span>` : ''}
+                ${hasSellLowConf && sellConfVal !== null ? `<span class="plat-divider" title="排除稀疏卖单后的高置信值">(高置信 ${sellConfVal}${PLAT_ICON_HTML})</span>` : ''}
               </span>
             </div>
             <div class="price-row-line">
@@ -2267,10 +2269,10 @@ function renderInventoryView() {
       : '共 0 种条目 · 可在任意卡片点「+ 入库」或使用截图导入';
   }
   if (elements.invKpiSell) {
-    elements.invKpiSell.innerHTML = `${valuation.totalSell.toFixed(2)} <small>☿</small>`;
+    elements.invKpiSell.innerHTML = `${valuation.totalSell.toFixed(2)}${PLAT_ICON_HTML}`;
   }
   if (elements.invKpiBuy) {
-    elements.invKpiBuy.innerHTML = `${valuation.totalBuy.toFixed(2)} <small>☿</small>`;
+    elements.invKpiBuy.innerHTML = `${valuation.totalBuy.toFixed(2)}${PLAT_ICON_HTML}`;
   }
   if (elements.invKpiUnpriced) {
     elements.invKpiUnpriced.textContent = valuation.unpricedEntries > 0
@@ -2334,9 +2336,9 @@ function renderInventoryView() {
     const unitVal = useBuy ? item.unitBuy : item.unitSell;
     const subVal = useBuy ? item.subtotalBuy : item.subtotalSell;
     const unitDisplay = item.isExpectedVal
-      ? (unitVal !== null ? `${unitVal} ☿ (单开期望)` : '—')
-      : formatPriceDisplay(unitVal, item.priceEntry);
-    const subDisplay = subVal !== null ? `${subVal.toFixed(2)} ☿` : '—';
+      ? (unitVal !== null ? `${unitVal}${PLAT_ICON_HTML} (单开期望)` : '—')
+      : formatPriceDisplay(unitVal, item.priceEntry, PLAT_ICON_HTML);
+    const subDisplay = subVal !== null ? `${subVal.toFixed(2)}${PLAT_ICON_HTML}` : '—';
 
     return `
       <div class="inv-item-card" data-entry-key="${escapeHtml(item.key)}">
@@ -2780,12 +2782,12 @@ export function openRelicModal(relicId) {
     const priceEntry = slug ? getPriceEntry(slug, null, state.prices) : null;
     let priceCellHtml;
     if (isUntrad) {
-      priceCellHtml = '<span style="color: var(--text-muted);">不可交易 (0 ☿)</span>';
+      priceCellHtml = `<span style="color: var(--text-muted);">不可交易 (0${PLAT_ICON_HTML})</span>`;
     } else if (priceEntry?.crossedMarket) {
-      priceCellHtml = formatPriceDisplay(null, priceEntry);
+      priceCellHtml = formatPriceDisplay(null, priceEntry, PLAT_ICON_HTML);
     } else {
-      const sellPrice = priceEntry?.sellMin !== null && priceEntry?.sellMin !== undefined ? `${priceEntry.sellMin} ☿` : '<span style="color: var(--text-muted); font-size: 0.85em;">暂无挂单</span>';
-      const buyPrice = priceEntry?.buyMax !== null && priceEntry?.buyMax !== undefined ? `${priceEntry.buyMax} ☿` : '<span style="color: var(--text-muted); font-size: 0.85em;">暂无挂单</span>';
+      const sellPrice = priceEntry?.sellMin !== null && priceEntry?.sellMin !== undefined ? `${priceEntry.sellMin}${PLAT_ICON_HTML}` : '<span style="color: var(--text-muted); font-size: 0.85em;">暂无挂单</span>';
+      const buyPrice = priceEntry?.buyMax !== null && priceEntry?.buyMax !== undefined ? `${priceEntry.buyMax}${PLAT_ICON_HTML}` : '<span style="color: var(--text-muted); font-size: 0.85em;">暂无挂单</span>';
       priceCellHtml = `${sellPrice} / <span style="font-size: 0.85rem; color: var(--text-muted);">${buyPrice}</span>`;
     }
 
@@ -2830,7 +2832,7 @@ export function openRelicModal(relicId) {
   const formatExp = (expObj) => {
     if (!expObj) return '—';
     if (expObj.unsupportedRefinement) return '不适用';
-    return expObj.expectedValue !== null ? `${expObj.expectedValue} ☿` : '—';
+    return expObj.expectedValue !== null ? `${expObj.expectedValue}${PLAT_ICON_HTML}` : '—';
   };
   const missingIntact = expValues.intact.missingCount;
   const missingWarning = expValues.intact.incomplete
@@ -2917,8 +2919,8 @@ export function openItemModal(itemKey) {
   state.activeModal = { type: 'item', id: itemKey };
 
   const priceEntry = item.marketSlug ? getPriceEntry(item.marketSlug, null, state.prices) : null;
-  const sellMin = formatPriceDisplay(priceEntry?.sellMin, priceEntry);
-  const buyMax = formatPriceDisplay(priceEntry?.buyMax, priceEntry);
+  const sellMin = formatPriceDisplay(priceEntry?.sellMin, priceEntry, PLAT_ICON_HTML);
+  const buyMax = formatPriceDisplay(priceEntry?.buyMax, priceEntry, PLAT_ICON_HTML);
   const ownedQty = getEntryQuantity(state.inventorySnapshot, 'item', itemKey, '');
 
   elements.modalHeaderContent.innerHTML = `
@@ -3088,15 +3090,15 @@ export function openArcaneModal(slug) {
     <div class="item-price-box">
       <div class="price-metric">
         <div class="metric-label">0 级参考价格</div>
-        <div class="metric-val">${formatPriceDisplay(p0, entry0)}</div>
+        <div class="metric-val">${formatPriceDisplay(p0, entry0, PLAT_ICON_HTML)}</div>
       </div>
       <div class="price-metric">
         <div class="metric-label">满级 (Rank ${arc.maxRank}) 价格</div>
-        <div class="metric-val" style="color: var(--gold-light);">${formatPriceDisplay(pMax, entryMax)}</div>
+        <div class="metric-val" style="color: var(--gold-light);">${formatPriceDisplay(pMax, entryMax, PLAT_ICON_HTML)}</div>
       </div>
     </div>
     <div style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 6px; padding: 0.6rem 0.8rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--cyan-primary);">
-      <strong>满级折合每个 0 级：</strong>≈ ${perR0Sell !== null ? `${perR0Sell} ☿` : '—'}（卖）/ ${perR0Buy !== null ? `${perR0Buy} ☿` : '—'}（买）
+      <strong>满级折合每个 0 级：</strong>≈ ${perR0Sell !== null ? `${perR0Sell}${PLAT_ICON_HTML}` : '—'}（卖）/ ${perR0Buy !== null ? `${perR0Buy}${PLAT_ICON_HTML}` : '—'}（买）
       <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">与直接卖 0 级是两种策略，未计凑齐成本与价差。</div>
     </div>
 
@@ -3166,7 +3168,7 @@ export function openRivenModal(slug) {
     <div class="item-price-box">
       <div class="price-metric">
         <div class="metric-label">当前参考市场价格</div>
-        <div class="metric-val" style="color: #c084fc;">${formatPriceDisplay(price, rivenEntry)}</div>
+        <div class="metric-val" style="color: #c084fc;">${formatPriceDisplay(price, rivenEntry, PLAT_ICON_HTML)}</div>
       </div>
     </div>
 
@@ -3256,11 +3258,11 @@ export function openModModal(slug) {
     <div class="item-price-box">
       <div class="price-metric">
         <div class="metric-label">0 级参考价格</div>
-        <div class="metric-val">${formatPriceDisplay(p0, entry0)}</div>
+        <div class="metric-val">${formatPriceDisplay(p0, entry0, PLAT_ICON_HTML)}</div>
       </div>
       <div class="price-metric">
         <div class="metric-label">满级 (Rank ${mod.maxRank}) 价格</div>
-        <div class="metric-val" style="color: var(--gold-light);">${formatPriceDisplay(pMax, entryMax)}</div>
+        <div class="metric-val" style="color: var(--gold-light);">${formatPriceDisplay(pMax, entryMax, PLAT_ICON_HTML)}</div>
       </div>
     </div>
 
@@ -3311,19 +3313,19 @@ export function openSourceModal(sourceId) {
     const isUnknownChance = r.chance === null || r.chance === undefined || !Number.isFinite(Number(r.chance));
     if (!isUnknownChance) {
       if (isUntrad) {
-        contrib = '0.0000 ☿';
+        contrib = `0.0000${PLAT_ICON_HTML}`;
       } else if (price !== null && typeof price === 'number') {
         if (isEnemy) {
-          contrib = `${(((src.enemyModDropChance / 100) * (r.chance / 100) * q * price)).toFixed(4)} ☿`;
+          contrib = `${(((src.enemyModDropChance / 100) * (r.chance / 100) * q * price)).toFixed(4)}${PLAT_ICON_HTML}`;
         } else {
-          contrib = `${(((r.chance / 100) * q * price)).toFixed(4)} ☿`;
+          contrib = `${(((r.chance / 100) * q * price)).toFixed(4)}${PLAT_ICON_HTML}`;
         }
       }
     }
 
     const priceDisplay = isUntrad
-      ? '<span style="color: var(--text-muted);">不可交易 (0 ☿)</span>'
-      : formatPlat(price, ' ☿', priceEntry);
+      ? `<span style="color: var(--text-muted);">不可交易 (0${PLAT_ICON_HTML})</span>`
+      : formatPlat(price, PLAT_ICON_HTML, priceEntry);
 
     return `
       <tr>
@@ -3421,10 +3423,10 @@ export function openSourceModal(sourceId) {
           </div>
         `;
       } else {
-        const sellAvgText = portionSell.knownContribution !== null ? `${portionSell.knownContribution.toFixed(2)} ☿` : '—';
-        const buyAvgText = portionBuy.knownContribution !== null ? `${portionBuy.knownContribution.toFixed(2)} ☿` : '—';
+        const sellAvgText = portionSell.knownContribution !== null ? `${portionSell.knownContribution.toFixed(2)}${PLAT_ICON_HTML}` : '—';
+        const buyAvgText = portionBuy.knownContribution !== null ? `${portionBuy.knownContribution.toFixed(2)}${PLAT_ICON_HTML}` : '—';
         const sellConfText = portionSell.knownConfidentContribution !== null && portionSell.knownConfidentContribution !== portionSell.knownContribution
-          ? `<span style="font-size: 0.8rem; color: var(--cyan-primary);">(高置信: ${portionSell.knownConfidentContribution.toFixed(2)} ☿)</span>`
+          ? `<span style="font-size: 0.8rem; color: var(--cyan-primary);">(高置信: ${portionSell.knownConfidentContribution.toFixed(2)}${PLAT_ICON_HTML})</span>`
           : '';
 
         arbitrationBanner = `
@@ -3478,7 +3480,7 @@ export function openSourceModal(sourceId) {
           </span>
         </div>
         <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-          说明：Endo、现金包、赤毒、倒挂隔离报价等无有效市价项目保持未估值状态，不代表无用途或价值为 0 ☿。
+          说明：Endo、现金包、赤毒、倒挂隔离报价等无有效市价项目保持未估值状态，不代表无用途或价值为 0${PLAT_ICON_HTML}。
         </div>
         <div style="max-height: 180px; overflow-y: auto;">
           <table style="width: 100%; font-size: 0.8rem; border-collapse: collapse;">
@@ -3522,8 +3524,8 @@ export function openSourceModal(sourceId) {
             ${expSell.incomplete ? '<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.7rem;">不完整估值</span>' : '<span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 0.7rem;">完整估值</span>'}
           </div>
           <div style="font-size: 1.25rem; font-weight: 700; color: var(--gold-light); margin-top: 0.2rem;">
-            ${expSell.expectedValue !== null ? `${expSell.expectedValue} ☿` : '—'}
-            ${expSell.lowConfidenceCount > 0 && expSell.expectedValueConfident !== null ? `<span style="font-size: 0.8rem; color: var(--cyan-primary); font-weight: normal; margin-left: 0.35rem;" title="排除稀疏卖单后的高置信估值">(高置信: ${expSell.expectedValueConfident} ☿)</span>` : ''}
+            ${expSell.expectedValue !== null ? `${expSell.expectedValue}${PLAT_ICON_HTML}` : '—'}
+            ${expSell.lowConfidenceCount > 0 && expSell.expectedValueConfident !== null ? `<span style="font-size: 0.8rem; color: var(--cyan-primary); font-weight: normal; margin-left: 0.35rem;" title="排除稀疏卖单后的高置信估值">(高置信: ${expSell.expectedValueConfident}${PLAT_ICON_HTML})</span>` : ''}
           </div>
           <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem;">
             ${expSell.incomplete
@@ -3537,7 +3539,7 @@ export function openSourceModal(sourceId) {
             ${expBuy.incomplete ? '<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.7rem;">不完整估值</span>' : '<span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-size: 0.7rem;">完整估值</span>'}
           </div>
           <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-top: 0.2rem;">
-            ${expBuy.expectedValue !== null ? `${expBuy.expectedValue} ☿` : '—'}
+            ${expBuy.expectedValue !== null ? `${expBuy.expectedValue}${PLAT_ICON_HTML}` : '—'}
           </div>
           <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem;">
             ${expBuy.incomplete
@@ -3553,7 +3555,7 @@ export function openSourceModal(sourceId) {
         ${boundaryFixNotice}
         ${probNotice}
         ${incompleteNotice}
-        ${expSell.lowConfidenceCount > 0 ? `<div style="margin-top: 0.25rem; color: #fbbf24;">⚠️ 卖单中包含 ${expSell.lowConfidenceCount} 项低置信挂单（有效去重卖家少于 3 人），高置信收益估算为 ${expSell.expectedValueConfident !== null ? `${expSell.expectedValueConfident} ☿` : '—'}。</div>` : ''}
+        ${expSell.lowConfidenceCount > 0 ? `<div style="margin-top: 0.25rem; color: #fbbf24;">⚠️ 卖单中包含 ${expSell.lowConfidenceCount} 项低置信挂单（有效去重卖家少于 3 人），高置信收益估算为 ${expSell.expectedValueConfident !== null ? `${expSell.expectedValueConfident}${PLAT_ICON_HTML}` : '—'}。</div>` : ''}
       </div>
     </div>
 
@@ -3904,11 +3906,11 @@ function renderPrimePlanner() {
               <div class="planner-progress-track"><div class="planner-progress-fill" style="width:${pct}%"></div></div>
               <div class="planner-parts-row">
                 ${set.parts.map(p => `
-                  <div class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} ☿` : ''}（点击数字可直接修改库存数量）">
+                  <div class="planner-part-chip ${p.owned ? 'is-have' : 'is-need'}" title="${escapeHtml(p.zhName)}${p.price !== null ? ` · 参考价 ${p.price} 白金` : ''}（点击数字可直接修改库存数量）">
                     <span class="planner-part-label">${escapeHtml(p.partLabel)}</span>
                     <input type="number" class="planner-qty-input" min="0" max="999" value="${p.qty}" data-planner-part-qty="${escapeHtml(p.itemKey)}" aria-label="${escapeHtml(p.zhName)} 拥有数量">
                     <span class="planner-req-sep">/${p.requiredCount}</span>
-                    ${p.price !== null ? `<small>${p.price}☿</small>` : ''}
+                    ${p.price !== null ? `<small>${p.price}${PLAT_ICON_HTML}</small>` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -3951,7 +3953,7 @@ function renderPrimePlanner() {
       elements.plannerCheatsheetList.innerHTML = summary.missingParts.map(m => `
         <li class="planner-cheat-item" data-planner-open-item="${escapeHtml(m.itemKey)}">
           <span class="planner-cheat-name"><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)} <small style="color:var(--gold-light)">(${m.qty}/${m.requiredCount})</small></span>
-          <span class="planner-cheat-price">${m.price !== null ? `${m.price} ☿` : '—'}</span>
+          <span class="planner-cheat-price">${m.price !== null ? `${m.price}${PLAT_ICON_HTML}` : '—'}</span>
         </li>
       `).join('');
     }
@@ -4023,8 +4025,9 @@ function openPlannerPopoutWindow() {
     showToast('浏览器拦截了小窗，请允许本站弹出窗口或点击「复制清单」', 'warning');
     return;
   }
+  const popoutPlatImg = `<img style="width:1.1em;height:1.1em;vertical-align:-0.18em;margin-left:3px" src="${escapeHtml(new URL('./css/Platinum.png', window.location.href).href)}" alt="白金">`;
   const rows = summary.missingParts.length
-    ? summary.missingParts.map(m => `<li><span><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)}</span><span class="p">${m.price !== null ? `${m.price} ☿` : '—'}</span></li>`).join('')
+    ? summary.missingParts.map(m => `<li><span><strong>${escapeHtml(m.setNameZh)}</strong> · ${escapeHtml(m.partLabel)}</span><span class="p">${m.price !== null ? `${m.price}${popoutPlatImg}` : '—'}</span></li>`).join('')
     : '<li style="color:#9bb0bf">当前没有缺件。</li>';
   win.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>裂缝结算缺件小抄</title><style>body{margin:0;padding:14px;background:#0b1117;color:#ecf2f6;font:14px/1.5 system-ui,sans-serif}h1{font-size:15px;margin:0 0 10px;color:#f4dc9c}ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}li{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:#15212d;border:1px solid #263847;border-radius:7px}.p{color:#56ccf2;font-weight:700;white-space:nowrap}</style></head><body><h1>裂缝结算缺件小抄（共 ${summary.missingParts.length} 件，按白金降序）</h1><ul>${rows}</ul></body></html>`);
   win.document.close();

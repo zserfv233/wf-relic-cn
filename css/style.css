@@ -3024,11 +3024,27 @@ code {
 }
 
 img.coin {
-  width: 1.25em;
-  height: 1.25em;
-  vertical-align: -0.25em;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.22em;
   object-fit: contain;
-  margin-inline-start: 0.15em;
+  margin-inline-start: 0.2em;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.inv-kpi-value img.coin.coin-plat {
+  width: 0.88em;
+  height: 0.88em;
+  vertical-align: -0.1em;
+  margin-inline-start: 0.25em;
+}
+
+.planner-part-chip small img.coin.coin-plat {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.18em;
+  margin-inline-start: 0.12em;
 }
 
 /* ==========================================================================
