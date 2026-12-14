@@ -1,0 +1,149 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  DAY_MS,
+  HOUR_MS,
+  MINUTE_MS,
+  resolveWorldCycleMeta,
+  parseRowDeadline,
+  computeDialState,
+  formatCountdown,
+  parseValenceRow,
+  parseFissureRow,
+  parseInvasionRow,
+  resolveBaroState
+} from '../js/lib/live-timers.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+
+describe('今日情报转盘进度条与 UI 融合验证 (Live Timers & Merged Rivens)', () => {
+  it('resolveWorldCycleMeta 准确返回六大开放区域周期时长与下一阶段', () => {
+    const cetusDay = resolveWorldCycleMeta('希图斯（平原）', '白昼');
+    assert.strictEqual(cetusDay.durationMs, 100 * MINUTE_MS);
+    assert.strictEqual(cetusDay.nextLabel, '夜晚');
+
+    const cetusNight = resolveWorldCycleMeta('希图斯（平原）', '夜晚');
+    assert.strictEqual(cetusNight.durationMs, 50 * MINUTE_MS);
+    assert.strictEqual(cetusNight.nextLabel, '白昼');
+
+    const vallisWarm = resolveWorldCycleMeta('奥布山谷', '温暖');
+    assert.strictEqual(vallisWarm.durationMs, 400_000);
+    assert.strictEqual(vallisWarm.nextLabel, '寒冷');
+
+    const duviriFear = resolveWorldCycleMeta('双衍王境', '恐惧');
+    assert.strictEqual(duviriFear.durationMs, 2 * HOUR_MS);
+    assert.strictEqual(duviriFear.nextLabel, '喜悦');
+
+    const zariman = resolveWorldCycleMeta('扎里曼', 'Grineer');
+    assert.strictEqual(zariman.durationMs, 150 * MINUTE_MS);
+    assert.strictEqual(zariman.nextLabel, 'Corpus');
+  });
+
+  it('computeDialState 正确计算“还有多久走(leave)”与“还有多久来(arrive)”进度占比', () => {
+    const now = Date.UTC(2026, 11, 14, 0, 0, 0);
+    // 还有多久走：2 小时周期剩 30 分钟 -> 25% 剩余
+    const leave = computeDialState({
+      targetMs: now + 30 * MINUTE_MS,
+      durationMs: 2 * HOUR_MS,
+      mode: 'leave',
+      nowMs: now
+    });
+    assert.strictEqual(leave.expired, false);
+    assert.strictEqual(leave.percent, 25);
+    assert.strictEqual(leave.urgent, false);
+
+    // 紧急预警：仅剩 3 分钟 -> urgent === true
+    const urgentLeave = computeDialState({
+      targetMs: now + 3 * MINUTE_MS,
+      durationMs: 2 * HOUR_MS,
+      mode: 'leave',
+      nowMs: now
+    });
+    assert.strictEqual(urgentLeave.urgent, true);
+
+    // 还有多久来：12 天航程还剩 3 天 -> 已推进 75%
+    const arrive = computeDialState({
+      targetMs: now + 3 * DAY_MS,
+      durationMs: 12 * DAY_MS,
+      mode: 'arrive',
+      nowMs: now
+    });
+    assert.strictEqual(arrive.expired, false);
+    assert.strictEqual(arrive.percent, 75);
+  });
+
+  it('resolveBaroState 准确区分虚空商人未到站（抵达转盘）与已到站（离站转盘）', () => {
+    const arriving = resolveBaroState({
+      title: '虚空商人 · Baro Ki’Teer',
+      rows: ['Kronia 中继站 · 抵达 12/25 22:00（北京时间）', '商人尚未到站，本次货单待公布'],
+      expires: '2026-12-25T14:00:00.000Z'
+    });
+    assert.strictEqual(arriving.isArriving, true);
+    assert.strictEqual(arriving.mode, 'arrive');
+    assert.strictEqual(arriving.durationMs, 12 * DAY_MS);
+    assert.strictEqual(arriving.relay, 'Kronia 中继站');
+
+    const here = resolveBaroState({
+      title: '虚空商人 · Baro Ki’Teer',
+      rows: ['Orcus 中继站 · 离开 12/27 22:00（北京时间）', '川流不息 Prime · 350 杜卡德金币 / 110,000 现金'],
+      expires: '2026-12-27T14:00:00.000Z'
+    });
+    assert.strictEqual(here.isArriving, false);
+    assert.strictEqual(here.mode, 'leave');
+    assert.strictEqual(here.durationMs, 48 * HOUR_MS);
+    assert.strictEqual(here.goods.length, 1);
+  });
+
+  it('parseRowDeadline 与 parseFissureRow 正确解析北京时间截止与裂缝模式', () => {
+    const nowMs = Date.UTC(2026, 11, 13, 23, 55, 0); // 2026-12-14 07:55 BJT
+    const dl = parseRowDeadline('前纪 · 钢铁之路 · 谷神星 · Casta · 防御 · 截止 12/14 07:58（北京时间）', nowMs);
+    assert.ok(dl);
+    assert.strictEqual(dl.timestampMs, Date.UTC(2026, 11, 13, 23, 58, 0));
+
+    const fiss = parseFissureRow('前纪 · 钢铁之路 · 谷神星 · Casta · 防御 · 截止 12/14 07:58（北京时间）', nowMs);
+    assert.strictEqual(fiss.era, '前纪');
+    assert.strictEqual(fiss.isSteelPath, true);
+    assert.strictEqual(fiss.isVoidStorm, false);
+    assert.strictEqual(fiss.location, '谷神星 · Casta');
+    assert.strictEqual(fiss.mission, '防御');
+  });
+
+  it('parseValenceRow 与 parseInvasionRow 正确解析效价与阵营对抗', () => {
+    const val = parseValenceRow('终幕·孢丝感染枪 · 毒素 55.6%');
+    assert.strictEqual(val.weapon, '终幕·孢丝感染枪');
+    assert.strictEqual(val.element, '毒素');
+    assert.strictEqual(val.elementKey, 'toxin');
+    assert.strictEqual(val.isHighRoll, true);
+
+    const inv = parseInvasionRow('冥王星 · Cerberus ｜ Grineer：斯特朗·亡魂 枪机 ｜ Corpus：狙击特昂·破坏者 枪管');
+    assert.strictEqual(inv.location, '冥王星 · Cerberus');
+    assert.strictEqual(inv.left.cls, 'faction-grineer');
+    assert.strictEqual(inv.right.cls, 'faction-corpus');
+  });
+
+  it('formatCountdown 正确输出天/时/分/秒格式', () => {
+    assert.strictEqual(formatCountdown(90_000), '01:30');
+    assert.strictEqual(formatCountdown(2 * HOUR_MS + 5 * MINUTE_MS + 9_000), '2:05:09');
+    assert.strictEqual(formatCountdown(3 * DAY_MS + 4 * HOUR_MS, { compact: true }), '3天4时');
+  });
+
+  it('index.html 已将未开紫卡融合到 Mod 视图，并将今日情报整合为同页主站视图', () => {
+    const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+    const liveHtml = fs.readFileSync(path.join(ROOT_DIR, 'live.html'), 'utf8');
+
+    assert.ok(!indexHtml.includes('data-view="rivens"'), '主导航不应再保留独立的未开紫卡整页标签');
+    assert.ok(indexHtml.includes('data-mrarity="riven"'), 'Mod 视图内必须包含未开紫卡子筛选标签');
+    assert.ok(indexHtml.includes('id="riven-merged-strip"'), 'Mod 视图必须包含融合紫卡实时行情区');
+    assert.ok(indexHtml.includes('data-view="live"'), 'index.html 顶部导航必须包含今日情报同页切换标签');
+    assert.ok(indexHtml.includes('id="live-panel"') && indexHtml.includes('id="world-cycles"') && indexHtml.includes('id="world-baro"'), 'index.html 必须内嵌今日情报实时转盘视图');
+    assert.ok(liveHtml.includes('./index.html#view=live'), '旧链接 live.html 必须自动跳转回统一主站 #view=live');
+    for (const key of ['query-toolbar', 'inv-kpi', 'inv-sync', 'inv-import', 'inv-list', 'live-cycles', 'live-baro', 'live-valence', 'live-fissures', 'live-alerts', 'live-invasions', 'site-footer']) {
+      assert.ok(indexHtml.includes(`data-collapse-key="${key}"`), `模块 ${key} 必须支持独立折叠`);
+    }
+  });
+});

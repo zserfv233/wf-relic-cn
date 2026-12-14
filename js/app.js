@@ -42,6 +42,7 @@ import {
 import {
   InventorySyncManager
 } from './lib/sync-client.js';
+import { mountLiveIntel } from './live.js';
 
 const PAGE_STEP_MODS = 100;
 const PAGE_STEP_SOURCES = 80;
@@ -88,6 +89,13 @@ const state = {
 
   // 价格基准模式
   currentPriceType: 'sellMin', // 'sellMin' | 'buyMax'
+
+  // 视图展示模式 (卡片网格 / Warframe.Market 风格紧凑列表) 与当前列表快筛
+  viewLayout: (() => {
+    try { return localStorage.getItem('wf_view_layout') === 'list' ? 'list' : 'grid'; } catch { return 'grid'; }
+  })(),
+  inlineQuery: '',
+  rivenStripCollapsed: false,
 
   // 搜索键盘高亮索引
   searchSelectedIdx: -1,
@@ -140,6 +148,9 @@ const elements = {
   tierFilters: document.getElementById('tier-filters'),
   sourceTypeFilters: document.getElementById('source-type-filters'),
   modRarityFilters: document.getElementById('mod-rarity-filters'),
+  rivenPillCount: document.getElementById('riven-pill-count'),
+  inlineFilterInput: document.getElementById('inline-filter-input'),
+  layoutToggle: document.getElementById('layout-toggle'),
   sortSelect: document.getElementById('sort-select'),
   priceModeToggle: document.getElementById('price-mode-toggle'),
   priceModeLabel: document.getElementById('price-mode-label'),
@@ -154,14 +165,23 @@ const elements = {
   sourceHistoricalCalloutText: document.getElementById('source-historical-callout-text'),
   historicalFilterBtn: document.getElementById('historical-filter-btn'),
 
+  // Merged Riven Strip inside Mod View
+  rivenMergedStrip: document.getElementById('riven-merged-strip'),
+  rivenStripGrid: document.getElementById('riven-strip-grid'),
+  rivenStripSub: document.getElementById('riven-strip-sub'),
+  rivenStripFocusBtn: document.getElementById('riven-strip-focus-btn'),
+  rivenStripToggleBtn: document.getElementById('riven-strip-toggle-btn'),
+
   // Content Grid & Load More
   contentContainer: document.getElementById('content-container'),
   gridView: document.getElementById('grid-view'),
   loadMoreContainer: document.getElementById('load-more-container'),
   loadMoreBtn: document.getElementById('load-more-btn'),
 
-  // Inventory Workspace
+  // Inventory & Live Intel Workspaces
   inventoryPanel: document.getElementById('inventory-panel'),
+  livePanel: document.getElementById('live-panel'),
+  telemetryLiveBtn: document.getElementById('telemetry-live-btn'),
   invKpiPieces: document.getElementById('inv-kpi-pieces'),
   invKpiBreakdown: document.getElementById('inv-kpi-breakdown'),
   invKpiSell: document.getElementById('inv-kpi-sell'),
@@ -568,12 +588,13 @@ function renderSyncStatusUI(syncState) {
 function updateStatsBar() {
   if (!state.meta) return;
   const s = state.meta.stats || {};
-  elements.statTotalRelics.textContent = s.totalRelics || state.relics.length;
-  elements.statTotalArcanes.textContent = s.totalArcanes || state.arcanes.length;
-  elements.statTotalRivens.textContent = s.totalRivens || state.rivens.length;
-  elements.statTotalMods.textContent = s.totalMods || state.mods.length;
-  elements.statTotalSources.textContent = s.totalSources || state.sources.length;
-  elements.statPriceCoverage.textContent = state.meta.prices?.coverage || '0.0%';
+  if (elements.statTotalRelics) elements.statTotalRelics.textContent = s.totalRelics || state.relics.length;
+  if (elements.statTotalArcanes) elements.statTotalArcanes.textContent = s.totalArcanes || state.arcanes.length;
+  if (elements.statTotalRivens) elements.statTotalRivens.textContent = s.totalRivens || state.rivens.length;
+  if (elements.statTotalMods) elements.statTotalMods.textContent = s.totalMods || state.mods.length;
+  if (elements.statTotalSources) elements.statTotalSources.textContent = s.totalSources || state.sources.length;
+  if (elements.statPriceCoverage) elements.statPriceCoverage.textContent = state.meta.prices?.coverage || '0.0%';
+  if (elements.rivenPillCount) elements.rivenPillCount.textContent = state.rivens.length;
 }
 
 /**
@@ -603,26 +624,69 @@ function updateFooterInfo() {
  * 切换主导航视图
  */
 function switchView(viewName) {
-  const validViews = new Set(['relics', 'arcanes', 'rivens', 'mods', 'sources', 'inventory']);
+  // 紫卡视图已融合到 Mod · 紫卡视图，旧链接 #view=rivens 自动定位到“未开紫卡”子筛选
+  if (viewName === 'rivens') {
+    viewName = 'mods';
+    state.currentModRarity = 'riven';
+    if (elements.modRarityFilters) {
+      elements.modRarityFilters.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-mrarity') === 'riven');
+      });
+    }
+  }
+
+  const validViews = new Set(['relics', 'arcanes', 'mods', 'sources', 'inventory', 'live']);
   if (!validViews.has(viewName)) viewName = 'relics';
   state.activeView = viewName;
 
-  // 更新导航按钮激活状态
-  elements.mainNav.querySelectorAll('.nav-tab-btn').forEach(btn => {
+  // 切换主视图时清空当前列表快筛，避免用户切页看到空表
+  state.inlineQuery = '';
+  if (elements.inlineFilterInput) {
+    elements.inlineFilterInput.value = '';
+    const placeholders = {
+      relics: '筛选当前遗物或奖励部件...',
+      arcanes: '筛选当前赋能名称...',
+      mods: '筛选当前 Mod 或未开紫卡...',
+      sources: '筛选当前星球、节点或掉落物...'
+    };
+    elements.inlineFilterInput.placeholder = placeholders[viewName] || '当前列表快速筛选...';
+  }
+
+  // 更新导航按钮激活状态（仅匹配带 data-view 的站内视图按钮）
+  elements.mainNav.querySelectorAll('.nav-tab-btn[data-view]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
   });
+
+  if (elements.telemetryLiveBtn) {
+    if (viewName === 'live') {
+      elements.telemetryLiveBtn.innerHTML = '← 返回遗物与市场图鉴';
+    } else {
+      elements.telemetryLiveBtn.innerHTML = '<span class="live-pulse-dot" aria-hidden="true"></span>查看世界周期 / 虚空商人 / 裂缝倒计时转盘 →';
+    }
+  }
 
   if (viewName === 'inventory') {
     if (elements.toolbarContainer) elements.toolbarContainer.style.display = 'none';
     if (elements.contentContainer) elements.contentContainer.style.display = 'none';
+    if (elements.livePanel) elements.livePanel.style.display = 'none';
     if (elements.inventoryPanel) elements.inventoryPanel.style.display = 'flex';
     renderInventoryView();
     return;
   }
 
-  if (elements.toolbarContainer) elements.toolbarContainer.style.display = 'flex';
+  if (viewName === 'live') {
+    if (elements.toolbarContainer) elements.toolbarContainer.style.display = 'none';
+    if (elements.contentContainer) elements.contentContainer.style.display = 'none';
+    if (elements.inventoryPanel) elements.inventoryPanel.style.display = 'none';
+    if (elements.livePanel) elements.livePanel.style.display = 'block';
+    mountLiveIntel();
+    return;
+  }
+
+  if (elements.toolbarContainer) elements.toolbarContainer.style.display = 'block';
   if (elements.contentContainer) elements.contentContainer.style.display = 'block';
   if (elements.inventoryPanel) elements.inventoryPanel.style.display = 'none';
+  if (elements.livePanel) elements.livePanel.style.display = 'none';
 
   // 控制各视图专属过滤工具栏的显隐
   document.querySelectorAll('.view-control').forEach(el => {
@@ -635,6 +699,31 @@ function switchView(viewName) {
 
   updateSortDropdownOptions();
   renderCurrentView();
+}
+
+/**
+ * 同步网格 / 列表切换按钮状态
+ */
+function syncLayoutToggleUI() {
+  if (!elements.layoutToggle) return;
+  elements.layoutToggle.querySelectorAll('.layout-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-layout') === state.viewLayout);
+  });
+  if (elements.gridView) {
+    elements.gridView.classList.toggle('market-list', state.viewLayout === 'list');
+    elements.gridView.classList.toggle('relic-grid', state.viewLayout !== 'list');
+  }
+}
+
+/**
+ * 当前视图内快速文本筛选匹配
+ */
+function matchesInlineFilter(fields) {
+  const q = state.inlineQuery.trim().toLowerCase();
+  if (!q) return true;
+  const terms = q.split(/\s+/).filter(Boolean);
+  const haystack = fields.filter(Boolean).join(' ').toLowerCase();
+  return terms.every(t => haystack.includes(t));
 }
 
 /**
@@ -651,28 +740,29 @@ function updateSortDropdownOptions() {
       <option value="owned_desc">库存数量: 多到少</option>
       <option value="name_asc">名称: A-Z 顺序</option>
     `;
+    elements.sortSelect.innerHTML = optionsHtml;
     elements.sortSelect.value = state.currentRelicSort;
+    return;
   } else if (state.activeView === 'arcanes' || state.activeView === 'mods') {
     optionsHtml = `
-      <option value="max_desc">满级价格: 高到低</option>
+      <option value="max_desc">满级/市场价: 高到低</option>
       <option value="r0_desc">0级价格: 高到低</option>
       <option value="owned_desc">库存数量: 多到少</option>
       <option value="name_asc">名称: A-Z 顺序</option>
       <option value="sources_desc">掉落来源数: 多到少</option>
     `;
+    elements.sortSelect.innerHTML = optionsHtml;
     elements.sortSelect.value = state.activeView === 'arcanes' ? state.currentArcaneSort : state.currentModSort;
-  } else if (state.activeView === 'rivens') {
-    optionsHtml = `
-      <option value="price_desc">市场价格: 高到低</option>
-      <option value="name_asc">名称: A-Z 顺序</option>
-    `;
+    return;
   } else if (state.activeView === 'sources') {
     optionsHtml = `
       <option value="exp_desc">每次/每击杀期望白金: 高到低</option>
       <option value="items_desc">掉落物品数: 多到少</option>
       <option value="name_asc">名称: A-Z 顺序</option>
     `;
+    elements.sortSelect.innerHTML = optionsHtml;
     elements.sortSelect.value = state.currentSourceSort;
+    return;
   }
   elements.sortSelect.innerHTML = optionsHtml;
 }
@@ -682,15 +772,14 @@ function updateSortDropdownOptions() {
  */
 function renderCurrentView() {
   if (elements.loadMoreContainer) elements.loadMoreContainer.style.display = 'none';
+  if (elements.rivenMergedStrip) elements.rivenMergedStrip.style.display = 'none';
+  syncLayoutToggleUI();
   switch (state.activeView) {
     case 'relics':
       renderRelicsView();
       break;
     case 'arcanes':
       renderArcanesView();
-      break;
-    case 'rivens':
-      renderRivensView();
       break;
     case 'mods':
       renderModsView();
@@ -700,6 +789,9 @@ function renderCurrentView() {
       break;
     case 'inventory':
       renderInventoryView();
+      break;
+    case 'live':
+      mountLiveIntel();
       break;
   }
 }
@@ -792,6 +884,16 @@ function renderRelicsView() {
     list = list.filter(r => getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.id).total > 0);
   }
 
+  // 2c. 当前视图内快速筛选
+  if (state.inlineQuery.trim()) {
+    list = list.filter(r => matchesInlineFilter([
+      r.zhName,
+      r.name,
+      r.tier,
+      ...r.rewards.flatMap(rw => [rw.zhName, rw.name])
+    ]));
+  }
+
   // 3. 计算期望白金
   list.forEach(r => {
     r._expValues = calculateAllRefinementValues(r.rewards, state.prices, { priceType });
@@ -822,85 +924,128 @@ function renderRelicsView() {
     elements.gridView.innerHTML = `
       <div class="empty-state">
         <h3>未找到符合条件的遗物</h3>
-        <p>${state.ownedOnly ? '你的库存中暂未收录符合当前筛选条件的遗物，可关闭「只看已拥有」或前往库存页导入。' : '尝试切换纪元或选择“全部遗物”。'}</p>
+        <p>${state.ownedOnly ? '你的库存中暂未收录符合当前筛选条件的遗物，可关闭「只看已有」或前往库存页导入。' : '尝试清空筛选词、切换纪元或选择“全部（含已入库）”。'}</p>
       </div>
     `;
     return;
   }
 
-  const cardsHtml = list.map(r => {
-    let badgeHtml = '';
+  const buildRelicBadge = (r) => {
     if (r.dataConflict) {
-      badgeHtml = `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);" title="${escapeHtml(r.dataConflictNote || '')}">⚠️ 资料冲突</span>`;
+      return `<span class="badge badge-danger" title="${escapeHtml(r.dataConflictNote || '')}">资料冲突</span>`;
     } else if (r.unlisted) {
-      badgeHtml = `<span class="badge badge-unlisted" title="${escapeHtml(r.statusReason || '')}">特殊来源</span>`;
+      return `<span class="badge badge-unlisted" title="${escapeHtml(r.statusReason || '')}">特殊来源</span>`;
     } else if (r.conflict) {
-      badgeHtml = `<span class="badge badge-conflict" title="${escapeHtml(r.conflictNote || '')}">⚠️ 存疑</span>`;
+      return `<span class="badge badge-conflict" title="${escapeHtml(r.conflictNote || '')}">存疑</span>`;
     } else if (!r.vaulted) {
-      badgeHtml = `<span class="badge badge-obtainable">可获取</span>`;
-    } else {
-      badgeHtml = `<span class="badge badge-vaulted">已入库</span>`;
+      return `<span class="badge badge-obtainable">可获取</span>`;
     }
+    return `<span class="badge badge-vaulted">已入库</span>`;
+  };
 
-    const radData = r._expValues.radiant;
-    const intData = r._expValues.intact;
-    const expRadStr = radData?.unsupportedRefinement ? '不适用' : (radData?.expectedValue !== null ? `${radData.expectedValue} ☿` : '—');
-    const expIntStr = intData?.unsupportedRefinement ? '不适用' : (intData?.expectedValue !== null ? `${intData.expectedValue} ☿` : '—');
-
-    const rareReward = r.rewards.find(x => x.rarity === 'Rare');
-    const uncRewards = r.rewards.filter(x => x.rarity === 'Uncommon');
-
-    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.id);
-    let ownedText = '未拥有';
-    if (owned.total > 0) {
-      const parts = RELIC_REFINEMENTS
-        .filter(ref => owned.variants[ref] > 0)
-        .map(ref => `${REFINEMENT_LABELS_ZH[ref][0]}${owned.variants[ref]}`);
-      ownedText = `🎒 已拥有 ×${owned.total}${parts.length > 0 ? ` (${parts.join('·')})` : ''}`;
-    }
-
-    return `
-      <div class="relic-card tier-${escapeHtml(r.tier)} ${owned.total > 0 ? 'is-owned' : ''}" data-relic-id="${r.id}">
-        <div>
-          <div class="card-header">
-            <div class="relic-title-area">
-              <span class="relic-zh-name">${escapeHtml(r.zhName)}</span>
-              <span class="relic-en-name">${escapeHtml(r.name)}</span>
-            </div>
-            <div>${badgeHtml}</div>
-          </div>
-
-          <div class="card-expected-value">
-            <span class="plat-label">单开期望 (光辉 / 完整)</span>
-            <span class="plat-badge">
-              ${expRadStr} <span style="color: var(--text-muted); font-weight: 400; font-size: 0.85rem;">/ ${expIntStr}</span>
-            </span>
-          </div>
-
-          <div class="rewards-preview">
-            ${rareReward ? `
-              <div class="reward-preview-item reward-preview-rare">
-                <span class="reward-name" title="${escapeHtml(rareReward.zhName)}">★ ${rareReward.quantity > 1 ? `<span class="quantity-tag">×${rareReward.quantity}</span>` : ''}${escapeHtml(rareReward.zhName)}</span>
-                <span>${rareReward.chances.radiant !== null ? `${rareReward.chances.radiant}%` : `${rareReward.chances.intact}%`}</span>
-              </div>
-            ` : ''}
-            ${uncRewards.slice(0, 2).map(u => `
-              <div class="reward-preview-item reward-preview-uncommon">
-                <span class="reward-name" title="${escapeHtml(u.zhName)}">◆ ${u.quantity > 1 ? `<span class="quantity-tag">×${u.quantity}</span>` : ''}${escapeHtml(u.zhName)}</span>
-                <span>${u.chances.radiant !== null ? `${u.chances.radiant}%` : `${u.chances.intact}%`}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        ${renderCardQuickStepperHtml({ kind: 'relic', id: r.id, defaultVariant: 'intact', summaryText: ownedText })}
+  if (state.viewLayout === 'list') {
+    const headerRow = `
+      <div class="market-row market-row-head market-cols-relic">
+        <div>遗物</div>
+        <div>状态</div>
+        <div class="col-num">光辉期望</div>
+        <div class="col-num">完整期望</div>
+        <div>稀有奖励 (金)</div>
+        <div class="col-right">库存</div>
       </div>
     `;
-  }).join('');
+    const rowsHtml = list.map(r => {
+      const badgeHtml = buildRelicBadge(r);
+      const radData = r._expValues.radiant;
+      const intData = r._expValues.intact;
+      const expRadStr = radData?.unsupportedRefinement ? '不适用' : (radData?.expectedValue !== null ? `${radData.expectedValue} ☿` : '—');
+      const expIntStr = intData?.unsupportedRefinement ? '不适用' : (intData?.expectedValue !== null ? `${intData.expectedValue} ☿` : '—');
+      const rareReward = r.rewards.find(x => x.rarity === 'Rare');
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.id);
+      const curQty = getEntryQuantity(state.inventorySnapshot, 'relic', r.id, 'intact');
+      const stepperHtml = curQty > 0
+        ? `<div class="qty-stepper" data-stop-card="1"><button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="relic" data-inv-id="${escapeHtml(r.id)}" data-inv-variant="intact">−</button><span class="qty-step-val">${owned.total}</span><button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="relic" data-inv-id="${escapeHtml(r.id)}" data-inv-variant="intact">+</button></div>`
+        : `<button type="button" class="qty-add-quick-btn" data-stop-card="1" data-inv-delta="1" data-inv-kind="relic" data-inv-id="${escapeHtml(r.id)}" data-inv-variant="intact">${owned.total > 0 ? `×${owned.total} +` : '+ 入库'}</button>`;
 
-  elements.gridView.innerHTML = cardsHtml;
+      return `
+        <div class="market-row market-cols-relic tier-${escapeHtml(r.tier)} ${owned.total > 0 ? 'is-owned' : ''}" data-relic-id="${r.id}">
+          <div class="market-cell-title">
+            <span class="relic-zh-name">${escapeHtml(r.zhName)}</span>
+            <span class="relic-en-name">${escapeHtml(r.name)}</span>
+          </div>
+          <div>${badgeHtml}</div>
+          <div class="col-num plat-strong">${expRadStr}</div>
+          <div class="col-num plat-muted">${expIntStr}</div>
+          <div class="market-cell-sub reward-preview-rare" title="${rareReward ? escapeHtml(rareReward.zhName) : ''}">
+            ${rareReward ? `★ ${rareReward.quantity > 1 ? `×${rareReward.quantity} ` : ''}${escapeHtml(rareReward.zhName)}` : '—'}
+          </div>
+          <div class="col-right" data-stop-card="1">${stepperHtml}</div>
+        </div>
+      `;
+    }).join('');
+    elements.gridView.innerHTML = headerRow + rowsHtml;
+  } else {
+    const cardsHtml = list.map(r => {
+      const badgeHtml = buildRelicBadge(r);
+      const radData = r._expValues.radiant;
+      const intData = r._expValues.intact;
+      const expRadStr = radData?.unsupportedRefinement ? '不适用' : (radData?.expectedValue !== null ? `${radData.expectedValue} ☿` : '—');
+      const expIntStr = intData?.unsupportedRefinement ? '不适用' : (intData?.expectedValue !== null ? `${intData.expectedValue} ☿` : '—');
 
-  elements.gridView.querySelectorAll('.relic-card[data-relic-id]').forEach(card => {
+      const rareReward = r.rewards.find(x => x.rarity === 'Rare');
+      const uncRewards = r.rewards.filter(x => x.rarity === 'Uncommon');
+
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'relic', r.id);
+      let ownedText = '未拥有';
+      if (owned.total > 0) {
+        const parts = RELIC_REFINEMENTS
+          .filter(ref => owned.variants[ref] > 0)
+          .map(ref => `${REFINEMENT_LABELS_ZH[ref][0]}${owned.variants[ref]}`);
+        ownedText = `已拥有 ×${owned.total}${parts.length > 0 ? ` (${parts.join('·')})` : ''}`;
+      }
+
+      return `
+        <div class="relic-card tier-${escapeHtml(r.tier)} ${owned.total > 0 ? 'is-owned' : ''}" data-relic-id="${r.id}">
+          <div>
+            <div class="card-header">
+              <div class="relic-title-area">
+                <span class="relic-zh-name">${escapeHtml(r.zhName)}</span>
+                <span class="relic-en-name">${escapeHtml(r.name)}</span>
+              </div>
+              <div>${badgeHtml}</div>
+            </div>
+
+            <div class="card-expected-value">
+              <span class="plat-label">单开期望 (光辉 / 完整)</span>
+              <span class="plat-badge">
+                ${expRadStr} <span class="plat-divider">/ ${expIntStr}</span>
+              </span>
+            </div>
+
+            <div class="rewards-preview">
+              ${rareReward ? `
+                <div class="reward-preview-item reward-preview-rare">
+                  <span class="reward-name" title="${escapeHtml(rareReward.zhName)}">★ ${rareReward.quantity > 1 ? `<span class="quantity-tag">×${rareReward.quantity}</span>` : ''}${escapeHtml(rareReward.zhName)}</span>
+                  <span class="chance-val">${rareReward.chances.radiant !== null ? `${rareReward.chances.radiant}%` : `${rareReward.chances.intact}%`}</span>
+                </div>
+              ` : ''}
+              ${uncRewards.slice(0, 2).map(u => `
+                <div class="reward-preview-item reward-preview-uncommon">
+                  <span class="reward-name" title="${escapeHtml(u.zhName)}">◆ ${u.quantity > 1 ? `<span class="quantity-tag">×${u.quantity}</span>` : ''}${escapeHtml(u.zhName)}</span>
+                  <span class="chance-val">${u.chances.radiant !== null ? `${u.chances.radiant}%` : `${u.chances.intact}%`}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${renderCardQuickStepperHtml({ kind: 'relic', id: r.id, defaultVariant: 'intact', summaryText: ownedText })}
+        </div>
+      `;
+    }).join('');
+    elements.gridView.innerHTML = cardsHtml;
+  }
+
+  elements.gridView.querySelectorAll('[data-relic-id]').forEach(card => {
     card.addEventListener('click', () => {
       openRelicModal(card.getAttribute('data-relic-id'));
     });
@@ -917,6 +1062,10 @@ function renderArcanesView() {
 
   if (state.ownedOnly) {
     list = list.filter(a => getEntityOwnedSummary(state.inventorySnapshot, 'arcane', a.slug).total > 0);
+  }
+
+  if (state.inlineQuery.trim()) {
+    list = list.filter(a => matchesInlineFilter([a.zhName, a.name, a.slug]));
   }
 
   // 排序
@@ -942,61 +1091,105 @@ function renderArcanesView() {
   if (list.length === 0) {
     elements.gridView.innerHTML = `
       <div class="empty-state">
-        <h3>暂无已入库的赋能</h3>
-        <p>关闭「只看已拥有」即可浏览全部 170 个赋能并点击「+ 入库」。</p>
+        <h3>未找到符合条件的赋能</h3>
+        <p>${state.ownedOnly ? '关闭「只看已有」即可浏览全部赋能并点击「+ 入库」。' : '尝试清空当前筛选关键词。'}</p>
       </div>
     `;
     return;
   }
 
-  elements.gridView.innerHTML = list.map(arc => {
-    const entry0 = getPriceEntry(arc.slug, 0, state.prices);
-    const entryMax = getPriceEntry(arc.slug, arc.maxRank, state.prices);
-    const price0 = getItemPrice(arc.slug, 0, state.prices, priceType);
-    const priceMax = getItemPrice(arc.slug, arc.maxRank, state.prices, priceType);
-    const N = arcaneCopiesForRank(arc.maxRank);
-    const pMaxSell = getItemPrice(arc.slug, arc.maxRank, state.prices, 'sellMin');
-    const pMaxBuy = getItemPrice(arc.slug, arc.maxRank, state.prices, 'buyMax');
-    const perR0Sell = (N !== null && pMaxSell !== null) ? Number((pMaxSell / N).toFixed(2)) : null;
-    const perR0Buy = (N !== null && pMaxBuy !== null) ? Number((pMaxBuy / N).toFixed(2)) : null;
-    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'arcane', arc.slug);
-
-    return `
-      <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-arcane-id="${arc.slug}">
-        <div>
-          <div class="card-header">
-            <div class="relic-title-area">
-              <span class="relic-zh-name">${escapeHtml(arc.zhName)}</span>
-              <span class="relic-en-name">${escapeHtml(arc.name)}</span>
-            </div>
-            <span class="badge" style="background: rgba(234, 179, 8, 0.15); color: #fbbf24; border: 1px solid rgba(234, 179, 8, 0.3);">
-              最高 Rank ${arc.maxRank}
-            </span>
-          </div>
-
-          <div class="card-expected-value" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
-            <div style="display: flex; justify-content: space-between; width: 100%;">
-              <span class="plat-label">0 级参考价格:</span>
-              <span class="plat-badge" style="font-size: 0.95rem;">${formatPriceDisplay(price0, entry0)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; width: 100%;">
-              <span class="plat-label">满级 (Rank ${arc.maxRank}) 价格:</span>
-              <span class="plat-badge" style="font-size: 0.95rem; color: var(--gold-light);">${formatPriceDisplay(priceMax, entryMax)}</span>
-            </div>
-            <div style="font-size: 0.75rem; color: var(--cyan-primary); margin-top: 0.15rem; width: 100%;">
-              满级折合每个 0 级 ≈ ${perR0Sell !== null ? `${perR0Sell} ☿` : '—'}（卖）/ ${perR0Buy !== null ? `${perR0Buy} ☿` : '—'}（买）
-            </div>
-          </div>
-
-          <div style="font-size: 0.78rem; color: var(--text-muted);">
-            📍 包含 <strong>${arc.dropSources.length}</strong> 处直接掉落来源
-          </div>
-        </div>
-
-        ${renderCardQuickStepperHtml({ kind: 'arcane', id: arc.slug, defaultVariant: 'r0' })}
+  if (state.viewLayout === 'list') {
+    const headerRow = `
+      <div class="market-row market-row-head market-cols-arcane">
+        <div>赋能</div>
+        <div class="col-num">0 级参考价</div>
+        <div class="col-num">满级价</div>
+        <div class="col-num">折合 0 级 (卖/买)</div>
+        <div class="col-num">来源</div>
+        <div class="col-right">库存</div>
       </div>
     `;
-  }).join('');
+    const rowsHtml = list.map(arc => {
+      const entry0 = getPriceEntry(arc.slug, 0, state.prices);
+      const entryMax = getPriceEntry(arc.slug, arc.maxRank, state.prices);
+      const price0 = getItemPrice(arc.slug, 0, state.prices, priceType);
+      const priceMax = getItemPrice(arc.slug, arc.maxRank, state.prices, priceType);
+      const N = arcaneCopiesForRank(arc.maxRank);
+      const pMaxSell = getItemPrice(arc.slug, arc.maxRank, state.prices, 'sellMin');
+      const pMaxBuy = getItemPrice(arc.slug, arc.maxRank, state.prices, 'buyMax');
+      const perR0Sell = (N !== null && pMaxSell !== null) ? Number((pMaxSell / N).toFixed(2)) : null;
+      const perR0Buy = (N !== null && pMaxBuy !== null) ? Number((pMaxBuy / N).toFixed(2)) : null;
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'arcane', arc.slug);
+      const curQty = getEntryQuantity(state.inventorySnapshot, 'arcane', arc.slug, 'r0');
+      const stepperHtml = curQty > 0
+        ? `<div class="qty-stepper" data-stop-card="1"><button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="arcane" data-inv-id="${escapeHtml(arc.slug)}" data-inv-variant="r0">−</button><span class="qty-step-val">${owned.total}</span><button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="arcane" data-inv-id="${escapeHtml(arc.slug)}" data-inv-variant="r0">+</button></div>`
+        : `<button type="button" class="qty-add-quick-btn" data-stop-card="1" data-inv-delta="1" data-inv-kind="arcane" data-inv-id="${escapeHtml(arc.slug)}" data-inv-variant="r0">${owned.total > 0 ? `×${owned.total} +` : '+ 入库'}</button>`;
+
+      return `
+        <div class="market-row market-cols-arcane ${owned.total > 0 ? 'is-owned' : ''}" data-arcane-id="${arc.slug}">
+          <div class="market-cell-title">
+            <span class="relic-zh-name">${escapeHtml(arc.zhName)} <span class="rank-chip">R${arc.maxRank}</span></span>
+            <span class="relic-en-name">${escapeHtml(arc.name)}</span>
+          </div>
+          <div class="col-num plat-strong">${formatPriceDisplay(price0, entry0)}</div>
+          <div class="col-num plat-gold">${formatPriceDisplay(priceMax, entryMax)}</div>
+          <div class="col-num plat-muted">${perR0Sell !== null ? `${perR0Sell}` : '—'} / ${perR0Buy !== null ? `${perR0Buy}` : '—'} ☿</div>
+          <div class="col-num source-count-cell">${arc.dropSources.length} 处</div>
+          <div class="col-right" data-stop-card="1">${stepperHtml}</div>
+        </div>
+      `;
+    }).join('');
+    elements.gridView.innerHTML = headerRow + rowsHtml;
+  } else {
+    elements.gridView.innerHTML = list.map(arc => {
+      const entry0 = getPriceEntry(arc.slug, 0, state.prices);
+      const entryMax = getPriceEntry(arc.slug, arc.maxRank, state.prices);
+      const price0 = getItemPrice(arc.slug, 0, state.prices, priceType);
+      const priceMax = getItemPrice(arc.slug, arc.maxRank, state.prices, priceType);
+      const N = arcaneCopiesForRank(arc.maxRank);
+      const pMaxSell = getItemPrice(arc.slug, arc.maxRank, state.prices, 'sellMin');
+      const pMaxBuy = getItemPrice(arc.slug, arc.maxRank, state.prices, 'buyMax');
+      const perR0Sell = (N !== null && pMaxSell !== null) ? Number((pMaxSell / N).toFixed(2)) : null;
+      const perR0Buy = (N !== null && pMaxBuy !== null) ? Number((pMaxBuy / N).toFixed(2)) : null;
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'arcane', arc.slug);
+
+      return `
+        <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-arcane-id="${arc.slug}">
+          <div>
+            <div class="card-header">
+              <div class="relic-title-area">
+                <span class="relic-zh-name">${escapeHtml(arc.zhName)}</span>
+                <span class="relic-en-name">${escapeHtml(arc.name)}</span>
+              </div>
+              <span class="badge badge-gold">
+                最高 R${arc.maxRank}
+              </span>
+            </div>
+
+            <div class="card-expected-value card-price-stack">
+              <div class="price-row-line">
+                <span class="plat-label">0 级参考价</span>
+                <span class="plat-badge">${formatPriceDisplay(price0, entry0)}</span>
+              </div>
+              <div class="price-row-line">
+                <span class="plat-label">满级 (R${arc.maxRank})</span>
+                <span class="plat-badge plat-gold">${formatPriceDisplay(priceMax, entryMax)}</span>
+              </div>
+              <div class="price-sub-note">
+                折合 0 级 ≈ ${perR0Sell !== null ? `${perR0Sell} ☿` : '—'} 卖 / ${perR0Buy !== null ? `${perR0Buy} ☿` : '—'} 买
+              </div>
+            </div>
+
+            <div class="card-meta-line">
+              包含 <strong>${arc.dropSources.length}</strong> 处直接掉落来源
+            </div>
+          </div>
+
+          ${renderCardQuickStepperHtml({ kind: 'arcane', id: arc.slug, defaultVariant: 'r0' })}
+        </div>
+      `;
+    }).join('');
+  }
 
   elements.gridView.querySelectorAll('[data-arcane-id]').forEach(card => {
     card.addEventListener('click', () => {
@@ -1007,72 +1200,180 @@ function renderArcanesView() {
 }
 
 /* ==========================================================================
-   3. 未开紫卡视图 (Rivens View)
+   3. 未开紫卡辅助渲染（已融合进 Mod · 紫卡视图）
    ========================================================================== */
-function renderRivensView() {
+function getShortRivenLabel(zhName = '') {
+  return zhName
+    .replace(/\s*[（(]尚未揭开[)）]\s*/g, '')
+    .replace(/裂罅\s*Mod/i, '')
+    .trim() || zhName;
+}
+
+function getFilteredSortedRivens() {
   const priceType = state.currentPriceType;
   let list = [...state.rivens];
 
   if (state.ownedOnly) {
     list = list.filter(r => getEntityOwnedSummary(state.inventorySnapshot, 'riven', r.slug).total > 0);
   }
+  if (state.inlineQuery.trim()) {
+    list = list.filter(r => matchesInlineFilter([r.zhName, r.name, r.slug, '紫卡', '裂罅', 'riven']));
+  }
 
   list.sort((a, b) => {
+    if (state.currentModSort === 'owned_desc') {
+      const ownA = getEntityOwnedSummary(state.inventorySnapshot, 'riven', a.slug).total;
+      const ownB = getEntityOwnedSummary(state.inventorySnapshot, 'riven', b.slug).total;
+      if (ownB !== ownA) return ownB - ownA;
+    }
+    if (state.currentModSort === 'sources_desc') {
+      return b.dropSources.length - a.dropSources.length;
+    }
+    if (state.currentModSort === 'name_asc') {
+      return a.name.localeCompare(b.name);
+    }
     const pA = getItemPrice(a.slug, null, state.prices, priceType) ?? -1;
     const pB = getItemPrice(b.slug, null, state.prices, priceType) ?? -1;
     return pB - pA;
   });
+  return list;
+}
 
-  elements.filterResultCount.textContent = `共 ${list.length} 种未开紫卡类型`;
+function renderRivenMergedStrip() {
+  if (!elements.rivenMergedStrip || !elements.rivenStripGrid) return;
+  const list = getFilteredSortedRivens();
+
+  if (list.length === 0) {
+    elements.rivenMergedStrip.style.display = 'none';
+    return;
+  }
+
+  elements.rivenMergedStrip.style.display = 'block';
+  elements.rivenMergedStrip.classList.toggle('is-collapsed', state.rivenStripCollapsed);
+  if (elements.rivenStripToggleBtn) {
+    elements.rivenStripToggleBtn.textContent = state.rivenStripCollapsed ? '展开' : '收起';
+  }
+  if (elements.rivenStripSub) {
+    elements.rivenStripSub.textContent = `${list.length} 种未开裂罅 · 点击查看掉落来源`;
+  }
+
+  const priceType = state.currentPriceType;
+  elements.rivenStripGrid.innerHTML = list.map(riv => {
+    const rivenEntry = getPriceEntry(riv.slug, null, state.prices);
+    const price = rivenEntry ? rivenEntry[priceType] : null;
+    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'riven', riv.slug);
+    const shortName = getShortRivenLabel(riv.zhName);
+    return `
+      <div class="riven-mini-card ${owned.total > 0 ? 'is-owned' : ''}" data-riven-id="${riv.slug}" title="${escapeHtml(riv.zhName)}">
+        <div class="riven-mini-top">
+          <span class="riven-mini-name">${escapeHtml(shortName)}</span>
+          <span class="riven-mini-price">${formatPriceDisplay(price, rivenEntry)}</span>
+        </div>
+        <div class="riven-mini-bottom">
+          <span class="riven-mini-meta">${riv.dropSources.length} 处来源${owned.total > 0 ? ` · 持有 ×${owned.total}` : ''}</span>
+          <button type="button" class="riven-mini-add" data-stop-card="1" data-inv-delta="1" data-inv-kind="riven" data-inv-id="${escapeHtml(riv.slug)}" data-inv-variant="" title="库存 +1">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  elements.rivenStripGrid.querySelectorAll('[data-riven-id]').forEach(card => {
+    card.addEventListener('click', () => {
+      openRivenModal(card.getAttribute('data-riven-id'));
+    });
+  });
+  bindQuickStepperEvents(elements.rivenStripGrid);
+}
+
+function renderRivensView() {
+  const priceType = state.currentPriceType;
+  const list = getFilteredSortedRivens();
+
+  elements.filterResultCount.textContent = `共 ${list.length} 种未开紫卡`;
 
   if (list.length === 0) {
     elements.gridView.innerHTML = `
       <div class="empty-state">
-        <h3>暂无已入库的未开紫卡</h3>
-        <p>关闭「只看已拥有」即可查看全部未开紫卡类型。</p>
+        <h3>未找到符合条件的未开紫卡</h3>
+        <p>${state.ownedOnly ? '关闭「只看已有」即可查看全部未开紫卡类型。' : '尝试清空当前筛选关键词。'}</p>
       </div>
     `;
     return;
   }
 
-  elements.gridView.innerHTML = list.map(riv => {
-    const rivenEntry = getPriceEntry(riv.slug, null, state.prices);
-    const price = rivenEntry ? rivenEntry[priceType] : null;
-    const topSources = riv.dropSources.slice(0, 3);
-    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'riven', riv.slug);
-
-    return `
-      <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-riven-id="${riv.slug}">
-        <div>
-          <div class="card-header">
-            <div class="relic-title-area">
-              <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
-              <span class="relic-en-name">${escapeHtml(riv.name)}</span>
-            </div>
-            <span class="badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">
-              未开紫卡
-            </span>
-          </div>
-
-          <div class="card-expected-value">
-            <span class="plat-label">市场交易价:</span>
-            <span class="plat-badge">${formatPriceDisplay(price, rivenEntry)}</span>
-          </div>
-
-          <div class="rewards-preview">
-            ${topSources.map(s => `
-              <div class="reward-preview-item" style="color: var(--text-secondary);">
-                <span class="reward-name" title="${escapeHtml(s.nameZh || s.nameEn)}">📍 ${escapeHtml(s.nameZh || s.nameEn)}</span>
-                <span style="color: var(--cyan-primary);">${s.chance}%</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        ${renderCardQuickStepperHtml({ kind: 'riven', id: riv.slug, defaultVariant: '' })}
+  if (state.viewLayout === 'list') {
+    const headerRow = `
+      <div class="market-row market-row-head market-cols-riven">
+        <div>未开紫卡</div>
+        <div class="col-num">市场参考价</div>
+        <div>主要掉落来源</div>
+        <div class="col-num">来源数</div>
+        <div class="col-right">库存</div>
       </div>
     `;
-  }).join('');
+    const rowsHtml = list.map(riv => {
+      const rivenEntry = getPriceEntry(riv.slug, null, state.prices);
+      const price = rivenEntry ? rivenEntry[priceType] : null;
+      const topSource = riv.dropSources[0];
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'riven', riv.slug);
+      const curQty = getEntryQuantity(state.inventorySnapshot, 'riven', riv.slug, '');
+      const stepperHtml = curQty > 0
+        ? `<div class="qty-stepper" data-stop-card="1"><button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="riven" data-inv-id="${escapeHtml(riv.slug)}" data-inv-variant="">−</button><span class="qty-step-val">${curQty}</span><button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="riven" data-inv-id="${escapeHtml(riv.slug)}" data-inv-variant="">+</button></div>`
+        : `<button type="button" class="qty-add-quick-btn" data-stop-card="1" data-inv-delta="1" data-inv-kind="riven" data-inv-id="${escapeHtml(riv.slug)}" data-inv-variant="">+ 入库</button>`;
+      return `
+        <div class="market-row market-cols-riven tier-riven ${owned.total > 0 ? 'is-owned' : ''}" data-riven-id="${riv.slug}">
+          <div class="market-cell-title">
+            <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
+            <span class="relic-en-name">${escapeHtml(riv.name)}</span>
+          </div>
+          <div class="col-num plat-strong">${formatPriceDisplay(price, rivenEntry)}</div>
+          <div class="market-cell-sub">${topSource ? `${escapeHtml(topSource.nameZh || topSource.nameEn)} (${topSource.chance}%)` : '—'}</div>
+          <div class="col-num source-count-cell">${riv.dropSources.length} 处</div>
+          <div class="col-right" data-stop-card="1">${stepperHtml}</div>
+        </div>
+      `;
+    }).join('');
+    elements.gridView.innerHTML = headerRow + rowsHtml;
+  } else {
+    elements.gridView.innerHTML = list.map(riv => {
+      const rivenEntry = getPriceEntry(riv.slug, null, state.prices);
+      const price = rivenEntry ? rivenEntry[priceType] : null;
+      const topSources = riv.dropSources.slice(0, 3);
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'riven', riv.slug);
+
+      return `
+        <div class="relic-card tier-riven ${owned.total > 0 ? 'is-owned' : ''}" data-riven-id="${riv.slug}">
+          <div>
+            <div class="card-header">
+              <div class="relic-title-area">
+                <span class="relic-zh-name">${escapeHtml(riv.zhName)}</span>
+                <span class="relic-en-name">${escapeHtml(riv.name)}</span>
+              </div>
+              <span class="badge badge-unlisted">
+                未开紫卡
+              </span>
+            </div>
+
+            <div class="card-expected-value">
+              <span class="plat-label">市场交易价</span>
+              <span class="plat-badge">${formatPriceDisplay(price, rivenEntry)}</span>
+            </div>
+
+            <div class="rewards-preview">
+              ${topSources.map(s => `
+                <div class="reward-preview-item">
+                  <span class="reward-name" title="${escapeHtml(s.nameZh || s.nameEn)}">${escapeHtml(s.nameZh || s.nameEn)}</span>
+                  <span class="chance-val">${s.chance}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${renderCardQuickStepperHtml({ kind: 'riven', id: riv.slug, defaultVariant: '' })}
+        </div>
+      `;
+    }).join('');
+  }
 
   elements.gridView.querySelectorAll('[data-riven-id]').forEach(card => {
     card.addEventListener('click', () => {
@@ -1083,9 +1384,23 @@ function renderRivensView() {
 }
 
 /* ==========================================================================
-   4. Mod 视图 (Mods View)
+   4. Mod 与未开紫卡融合视图 (Mods + Merged Rivens View)
    ========================================================================== */
 function renderModsView() {
+  // 若选择了「未开紫卡」子标签，直接展示全部未开紫卡明细
+  if (state.currentModRarity === 'riven') {
+    if (elements.rivenMergedStrip) elements.rivenMergedStrip.style.display = 'none';
+    renderRivensView();
+    return;
+  }
+
+  // 当选择「全部 (含紫卡)」时，在顶部融合展示紧凑的未开紫卡行情条
+  if (state.currentModRarity === 'all') {
+    renderRivenMergedStrip();
+  } else if (elements.rivenMergedStrip) {
+    elements.rivenMergedStrip.style.display = 'none';
+  }
+
   const priceType = state.currentPriceType;
   let list = [...state.mods];
 
@@ -1097,6 +1412,10 @@ function renderModsView() {
 
   if (state.ownedOnly) {
     list = list.filter(m => getEntityOwnedSummary(state.inventorySnapshot, 'mod', m.slug).total > 0);
+  }
+
+  if (state.inlineQuery.trim()) {
+    list = list.filter(m => matchesInlineFilter([m.zhName, m.name, m.slug]));
   }
 
   // 排序
@@ -1117,13 +1436,16 @@ function renderModsView() {
     return a.name.localeCompare(b.name);
   });
 
-  elements.filterResultCount.textContent = `共 ${list.length} 个具备掉落来源的 Mod`;
+  const rivenMatchedCount = state.currentModRarity === 'all' ? getFilteredSortedRivens().length : 0;
+  elements.filterResultCount.textContent = rivenMatchedCount > 0
+    ? `共 ${list.length} 个 Mod + ${rivenMatchedCount} 种紫卡`
+    : `共 ${list.length} 个掉落 Mod`;
 
   if (list.length === 0) {
     elements.gridView.innerHTML = `
       <div class="empty-state">
         <h3>未找到符合条件的 Mod</h3>
-        <p>${state.ownedOnly ? '关闭「只看已拥有」即可浏览全部掉落 Mod。' : '尝试切换稀有度筛选条件。'}</p>
+        <p>${state.ownedOnly ? '关闭「只看已有」即可浏览全部掉落 Mod。' : '尝试清空筛选词或切换稀有度标签。'}</p>
       </div>
     `;
     return;
@@ -1131,46 +1453,82 @@ function renderModsView() {
 
   const displayList = list.slice(0, state.modsDisplayLimit);
 
-  elements.gridView.innerHTML = displayList.map(m => {
-    const entry0 = getPriceEntry(m.slug, 0, state.prices);
-    const entryMax = getPriceEntry(m.slug, m.maxRank, state.prices);
-    const p0 = getItemPrice(m.slug, 0, state.prices, priceType);
-    const pMax = getItemPrice(m.slug, m.maxRank, state.prices, priceType);
-    const owned = getEntityOwnedSummary(state.inventorySnapshot, 'mod', m.slug);
-
-    return `
-      <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-mod-id="${m.slug}">
-        <div>
-          <div class="card-header">
-            <div class="relic-title-area">
-              <span class="relic-zh-name">${escapeHtml(m.zhName)}</span>
-              <span class="relic-en-name">${escapeHtml(m.name)}</span>
-            </div>
-            <span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">
-              Rank ${m.maxRank}
-            </span>
-          </div>
-
-          <div class="card-expected-value" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
-            <div style="display: flex; justify-content: space-between; width: 100%;">
-              <span class="plat-label">0 级参考价格:</span>
-              <span class="plat-badge" style="font-size: 0.95rem;">${formatPriceDisplay(p0, entry0)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; width: 100%;">
-              <span class="plat-label">满级 (Rank ${m.maxRank}) 价格:</span>
-              <span class="plat-badge" style="font-size: 0.95rem; color: var(--gold-light);">${formatPriceDisplay(pMax, entryMax)}</span>
-            </div>
-          </div>
-
-          <div style="font-size: 0.78rem; color: var(--text-muted);">
-            📍 包含 <strong>${m.dropSources.length}</strong> 处掉落来源（敌人/任务）
-          </div>
-        </div>
-
-        ${renderCardQuickStepperHtml({ kind: 'mod', id: m.slug, defaultVariant: 'r0' })}
+  if (state.viewLayout === 'list') {
+    const headerRow = `
+      <div class="market-row market-row-head market-cols-mod">
+        <div>Mod</div>
+        <div class="col-num">0 级参考价</div>
+        <div class="col-num">满级价</div>
+        <div class="col-num">掉落来源</div>
+        <div class="col-right">库存</div>
       </div>
     `;
-  }).join('');
+    const rowsHtml = displayList.map(m => {
+      const entry0 = getPriceEntry(m.slug, 0, state.prices);
+      const entryMax = getPriceEntry(m.slug, m.maxRank, state.prices);
+      const p0 = getItemPrice(m.slug, 0, state.prices, priceType);
+      const pMax = getItemPrice(m.slug, m.maxRank, state.prices, priceType);
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'mod', m.slug);
+      const curQty = getEntryQuantity(state.inventorySnapshot, 'mod', m.slug, 'r0');
+      const stepperHtml = curQty > 0
+        ? `<div class="qty-stepper" data-stop-card="1"><button type="button" class="qty-step-btn" data-inv-delta="-1" data-inv-kind="mod" data-inv-id="${escapeHtml(m.slug)}" data-inv-variant="r0">−</button><span class="qty-step-val">${owned.total}</span><button type="button" class="qty-step-btn" data-inv-delta="1" data-inv-kind="mod" data-inv-id="${escapeHtml(m.slug)}" data-inv-variant="r0">+</button></div>`
+        : `<button type="button" class="qty-add-quick-btn" data-stop-card="1" data-inv-delta="1" data-inv-kind="mod" data-inv-id="${escapeHtml(m.slug)}" data-inv-variant="r0">${owned.total > 0 ? `×${owned.total} +` : '+ 入库'}</button>`;
+      return `
+        <div class="market-row market-cols-mod ${owned.total > 0 ? 'is-owned' : ''}" data-mod-id="${m.slug}">
+          <div class="market-cell-title">
+            <span class="relic-zh-name">${escapeHtml(m.zhName)} <span class="rank-chip">R${m.maxRank}</span></span>
+            <span class="relic-en-name">${escapeHtml(m.name)}</span>
+          </div>
+          <div class="col-num plat-strong">${formatPriceDisplay(p0, entry0)}</div>
+          <div class="col-num plat-gold">${formatPriceDisplay(pMax, entryMax)}</div>
+          <div class="col-num source-count-cell">${m.dropSources.length} 处</div>
+          <div class="col-right" data-stop-card="1">${stepperHtml}</div>
+        </div>
+      `;
+    }).join('');
+    elements.gridView.innerHTML = headerRow + rowsHtml;
+  } else {
+    elements.gridView.innerHTML = displayList.map(m => {
+      const entry0 = getPriceEntry(m.slug, 0, state.prices);
+      const entryMax = getPriceEntry(m.slug, m.maxRank, state.prices);
+      const p0 = getItemPrice(m.slug, 0, state.prices, priceType);
+      const pMax = getItemPrice(m.slug, m.maxRank, state.prices, priceType);
+      const owned = getEntityOwnedSummary(state.inventorySnapshot, 'mod', m.slug);
+
+      return `
+        <div class="relic-card ${owned.total > 0 ? 'is-owned' : ''}" data-mod-id="${m.slug}">
+          <div>
+            <div class="card-header">
+              <div class="relic-title-area">
+                <span class="relic-zh-name">${escapeHtml(m.zhName)}</span>
+                <span class="relic-en-name">${escapeHtml(m.name)}</span>
+              </div>
+              <span class="badge badge-info">
+                R${m.maxRank}
+              </span>
+            </div>
+
+            <div class="card-expected-value card-price-stack">
+              <div class="price-row-line">
+                <span class="plat-label">0 级参考价</span>
+                <span class="plat-badge">${formatPriceDisplay(p0, entry0)}</span>
+              </div>
+              <div class="price-row-line">
+                <span class="plat-label">满级 (R${m.maxRank})</span>
+                <span class="plat-badge plat-gold">${formatPriceDisplay(pMax, entryMax)}</span>
+              </div>
+            </div>
+
+            <div class="card-meta-line">
+              包含 <strong>${m.dropSources.length}</strong> 处掉落来源（敌人/任务）
+            </div>
+          </div>
+
+          ${renderCardQuickStepperHtml({ kind: 'mod', id: m.slug, defaultVariant: 'r0' })}
+        </div>
+      `;
+    }).join('');
+  }
 
   if (elements.loadMoreContainer && elements.loadMoreBtn && list.length > displayList.length) {
     elements.loadMoreContainer.style.display = 'flex';
@@ -1195,6 +1553,15 @@ function renderSourcesView() {
     pvpOnly: state.sourcePvpOnly,
     historicalOnly: state.sourceHistoricalOnly
   });
+
+  if (state.inlineQuery.trim()) {
+    list = list.filter(src => matchesInlineFilter([
+      src.nameZh,
+      src.nameEn,
+      src.type,
+      ...src.rewards.slice(0, 12).flatMap(r => [r.itemZh, r.itemName])
+    ]));
+  }
 
   // 更新 PvP 提示横幅
   if (elements.sourcePvpCallout && elements.sourcePvpCalloutText) {
@@ -1251,90 +1618,133 @@ function renderSourcesView() {
 
   const displayList = list.slice(0, state.sourcesDisplayLimit);
 
-  elements.gridView.innerHTML = displayList.map(src => {
-    const isEnemy = src.type === 'enemy';
-    const typeLabel = formatSourceType(src.type, src.isPvp);
-    const badgeClass = src.isPvp ? 'badge-pvp' : '';
-    const badgeStyle = src.isPvp ? '' : 'background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);';
+  if (displayList.length === 0) {
+    elements.gridView.innerHTML = `
+      <div class="empty-state">
+        <h3>未找到符合条件的刷取来源</h3>
+        <p>尝试清空快速筛选词或切换分类 / 来源类型。</p>
+      </div>
+    `;
+    return;
+  }
 
-    const sellExpVal = src._expSell.expectedValue;
-    const sellExpStr = sellExpVal !== null ? `${sellExpVal} ☿` : '—';
-    const sellConfVal = src._expSell.expectedValueConfident;
-    const hasSellLowConf = src._expSell.lowConfidenceCount > 0;
-
-    const buyExpVal = src._expBuy.expectedValue;
-    const buyExpStr = buyExpVal !== null ? `${buyExpVal} ☿` : '—';
-
-    let subNote;
-    if (isEnemy) {
-      subNote = `Mod 掉率: ${src.enemyModDropChance}% · 每击杀期望`;
-    } else if (src.type === 'bounty') {
-      subNote = '单阶段单次发奖期望';
-    } else if (src.rotation) {
-      subNote = `单轮次单次发奖期望（抽一次 ${src.rotation} 轮奖励表）`;
-    } else {
-      subNote = '单次发奖期望';
-    }
-
-    let probBadge = '';
-    if (src.contaminated) {
-      probBadge = `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 0.72rem;">⚠️ 数据污染（已退出收益排序）</span>`;
-    } else if (src.roundingCompatible) {
-      probBadge = `<span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); font-size: 0.72rem;" title="${escapeHtml(src.roundingNote || '')}">概率和 ${src.probabilitySum}%（舍入兼容）</span>`;
-    } else if (src.probabilityCheck === 'over' || src.probabilityCheck === 'under') {
-      probBadge = `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 0.72rem;">概率和 ${src.probabilitySum}%（待核对）</span>`;
-    }
-
-    let incompleteBadge = '';
-    const curExp = state.currentPriceType === 'buyMax' ? src._expBuy : src._expSell;
-    if (curExp?.incomplete) {
-      incompleteBadge = `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.72rem;" title="存在缺价或低置信报价">「不完整估值」已计价概率 ${curExp.pricedProbability}%</span>`;
-    }
-
-    let lowConfBadge = '';
-    if (hasSellLowConf) {
-      lowConfBadge = `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.72rem;" title="包含有效去重卖家不足 3 人的低置信挂单">「低置信」含 ${src._expSell.lowConfidenceCount} 项</span>`;
-    }
-
-    return `
-      <div class="relic-card" data-source-id="${src.id}">
-        <div class="card-header">
-          <div class="relic-title-area">
+  if (state.viewLayout === 'list') {
+    const headerRow = `
+      <div class="market-row market-row-head market-cols-source">
+        <div>刷取来源</div>
+        <div>类型</div>
+        <div class="col-num">卖单期望</div>
+        <div class="col-num">买单变现</div>
+        <div>主要掉落</div>
+      </div>
+    `;
+    const rowsHtml = displayList.map(src => {
+      const typeLabel = formatSourceType(src.type, src.isPvp);
+      const badgeClass = src.isPvp ? 'badge-pvp' : 'badge-obtainable';
+      const sellExpStr = src._expSell.expectedValue !== null ? `${src._expSell.expectedValue} ☿` : '—';
+      const buyExpStr = src._expBuy.expectedValue !== null ? `${src._expBuy.expectedValue} ☿` : '—';
+      const topReward = src.rewards[0];
+      return `
+        <div class="market-row market-cols-source" data-source-id="${src.id}">
+          <div class="market-cell-title">
             <span class="relic-zh-name">${escapeHtml(src.nameZh || src.nameEn)}</span>
             <span class="relic-en-name">${escapeHtml(src.nameEn)}</span>
           </div>
-          <span class="badge ${badgeClass}" style="${badgeStyle}">
-            ${typeLabel}
-          </span>
+          <div><span class="badge ${badgeClass}">${typeLabel}</span></div>
+          <div class="col-num plat-strong">${sellExpStr}</div>
+          <div class="col-num plat-muted">${buyExpStr}</div>
+          <div class="market-cell-sub" title="${topReward ? escapeHtml(topReward.itemZh || topReward.itemName) : ''}">
+            ${topReward ? `${escapeHtml(topReward.itemZh || topReward.itemName)} (${topReward.chance ?? '-'}%)` : '—'}
+          </div>
         </div>
+      `;
+    }).join('');
+    elements.gridView.innerHTML = headerRow + rowsHtml;
+  } else {
+    elements.gridView.innerHTML = displayList.map(src => {
+      const isEnemy = src.type === 'enemy';
+      const typeLabel = formatSourceType(src.type, src.isPvp);
+      const badgeClass = src.isPvp ? 'badge-pvp' : 'badge-obtainable';
 
-        <div class="card-expected-value" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
-          <div style="font-size: 0.75rem; color: var(--text-muted);">${subNote}</div>
-          <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
-            <span class="plat-label">卖单参考收益:</span>
-            <span class="plat-badge" style="font-size: 0.95rem;">
-              ${sellExpStr}
-              ${hasSellLowConf && sellConfVal !== null ? `<span style="font-size: 0.75rem; color: var(--cyan-primary); margin-left: 0.3rem;" title="排除稀疏卖单后的高置信值">(高置信: ${sellConfVal} ☿)</span>` : ''}
+      const sellExpVal = src._expSell.expectedValue;
+      const sellExpStr = sellExpVal !== null ? `${sellExpVal} ☿` : '—';
+      const sellConfVal = src._expSell.expectedValueConfident;
+      const hasSellLowConf = src._expSell.lowConfidenceCount > 0;
+
+      const buyExpVal = src._expBuy.expectedValue;
+      const buyExpStr = buyExpVal !== null ? `${buyExpVal} ☿` : '—';
+
+      let subNote;
+      if (isEnemy) {
+        subNote = `Mod 掉率: ${src.enemyModDropChance}% · 每击杀期望`;
+      } else if (src.type === 'bounty') {
+        subNote = '单阶段单次发奖期望';
+      } else if (src.rotation) {
+        subNote = `单轮次单次发奖期望（抽一次 ${src.rotation} 轮奖励表）`;
+      } else {
+        subNote = '单次发奖期望';
+      }
+
+      let probBadge = '';
+      if (src.contaminated) {
+        probBadge = `<span class="badge badge-danger" style="font-size: 0.72rem;">数据污染（已退出收益排序）</span>`;
+      } else if (src.roundingCompatible) {
+        probBadge = `<span class="badge badge-info" style="font-size: 0.72rem;" title="${escapeHtml(src.roundingNote || '')}">概率和 ${src.probabilitySum}%（舍入兼容）</span>`;
+      } else if (src.probabilityCheck === 'over' || src.probabilityCheck === 'under') {
+        probBadge = `<span class="badge badge-danger" style="font-size: 0.72rem;">概率和 ${src.probabilitySum}%（待核对）</span>`;
+      }
+
+      let incompleteBadge = '';
+      const curExp = state.currentPriceType === 'buyMax' ? src._expBuy : src._expSell;
+      if (curExp?.incomplete) {
+        incompleteBadge = `<span class="badge badge-conflict" style="font-size: 0.72rem;" title="存在缺价或低置信报价">不完整估值 · 已计价 ${curExp.pricedProbability}%</span>`;
+      }
+
+      let lowConfBadge = '';
+      if (hasSellLowConf) {
+        lowConfBadge = `<span class="badge badge-conflict" style="font-size: 0.72rem;" title="包含有效去重卖家不足 3 人的低置信挂单">低置信 · 含 ${src._expSell.lowConfidenceCount} 项</span>`;
+      }
+
+      return `
+        <div class="relic-card" data-source-id="${src.id}">
+          <div class="card-header">
+            <div class="relic-title-area">
+              <span class="relic-zh-name">${escapeHtml(src.nameZh || src.nameEn)}</span>
+              <span class="relic-en-name">${escapeHtml(src.nameEn)}</span>
+            </div>
+            <span class="badge ${badgeClass}">
+              ${typeLabel}
             </span>
           </div>
-          <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
-            <span class="plat-label">买单即时变现:</span>
-            <span class="plat-badge" style="font-size: 0.9rem; color: var(--text-secondary);">${buyExpStr}</span>
+
+          <div class="card-expected-value card-price-stack">
+            <div class="price-sub-note" style="margin-top: 0; color: var(--text-muted);">${subNote}</div>
+            <div class="price-row-line">
+              <span class="plat-label">卖单参考收益</span>
+              <span class="plat-badge">
+                ${sellExpStr}
+                ${hasSellLowConf && sellConfVal !== null ? `<span class="plat-divider" title="排除稀疏卖单后的高置信值">(高置信 ${sellConfVal} ☿)</span>` : ''}
+              </span>
+            </div>
+            <div class="price-row-line">
+              <span class="plat-label">买单即时变现</span>
+              <span class="plat-badge plat-muted">${buyExpStr}</span>
+            </div>
+          </div>
+          ${probBadge || incompleteBadge || lowConfBadge ? `<div class="card-badge-row">${probBadge}${incompleteBadge}${lowConfBadge}</div>` : ''}
+
+          <div class="rewards-preview">
+            ${src.rewards.slice(0, 3).map(r => `
+              <div class="reward-preview-item">
+                <span class="reward-name" title="${escapeHtml(r.itemZh || r.itemName)}">• ${escapeHtml(r.itemZh || r.itemName)}</span>
+                <span class="chance-val">${r.chance !== null && r.chance !== undefined ? `${r.chance}%` : '-'}</span>
+              </div>
+            `).join('')}
           </div>
         </div>
-        ${probBadge || incompleteBadge || lowConfBadge ? `<div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.4rem;">${probBadge}${incompleteBadge}${lowConfBadge}</div>` : ''}
-
-        <div class="rewards-preview">
-          ${src.rewards.slice(0, 3).map(r => `
-            <div class="reward-preview-item">
-              <span class="reward-name" title="${escapeHtml(r.itemZh || r.itemName)}">• ${escapeHtml(r.itemZh || r.itemName)}</span>
-              <span style="color: var(--cyan-primary);">${r.chance !== null && r.chance !== undefined ? `${r.chance}%` : '-'}</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
+  }
 
   if (elements.loadMoreContainer && elements.loadMoreBtn && list.length > displayList.length) {
     elements.loadMoreContainer.style.display = 'flex';
@@ -2688,6 +3098,50 @@ function handleHashRouting() {
 }
 
 /**
+ * 统一管理全站所有独立可折叠模块（记忆折叠状态 + 全部展开/折叠按钮）
+ */
+function setupCollapsibleModules() {
+  const STORAGE_KEY = 'wf_collapsed_modules_v1';
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+  } catch {
+    saved = {};
+  }
+
+  const persist = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+  };
+
+  document.querySelectorAll('details.collapsible-module[data-collapse-key]').forEach(det => {
+    const key = det.getAttribute('data-collapse-key');
+    if (key && typeof saved[key] === 'boolean') {
+      det.open = !saved[key];
+    }
+    det.addEventListener('toggle', () => {
+      if (!key) return;
+      saved[key] = !det.open;
+      persist();
+    });
+  });
+
+  document.querySelectorAll('.btn-collapse-all[data-collapse-scope]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const scopeId = btn.getAttribute('data-collapse-scope');
+      const shouldOpen = btn.getAttribute('data-collapse-action') === 'expand';
+      const scopeEl = document.getElementById(scopeId);
+      if (!scopeEl) return;
+      scopeEl.querySelectorAll('details.collapsible-module[data-collapse-key]').forEach(det => {
+        det.open = shouldOpen;
+        const key = det.getAttribute('data-collapse-key');
+        if (key) saved[key] = !shouldOpen;
+      });
+      persist();
+    });
+  });
+}
+
+/**
  * 复制文本到剪贴板
  */
 async function copyToClipboard(text, successMsg = '已复制到剪贴板') {
@@ -2709,10 +3163,13 @@ async function copyToClipboard(text, successMsg = '已复制到剪贴板') {
  * 设置各类事件监听
  */
 function setupEventListeners() {
-  // 品牌标题与顶部云同步按钮
+  // 品牌标题与顶部云同步按钮 / 今日情报快捷按钮
   if (elements.siteBrandHome) {
     elements.siteBrandHome.addEventListener('click', () => {
       switchView('relics');
+      if (window.location.hash.startsWith('#view=')) {
+        history.replaceState(null, '', window.location.pathname);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -2722,19 +3179,106 @@ function setupEventListeners() {
       window.location.hash = 'view=inventory';
     });
   }
+  if (elements.telemetryLiveBtn) {
+    elements.telemetryLiveBtn.addEventListener('click', () => {
+      if (state.activeView === 'live') {
+        switchView('relics');
+        if (window.location.hash.startsWith('#view=')) {
+          history.replaceState(null, '', window.location.pathname);
+        }
+      } else {
+        switchView('live');
+        history.replaceState(null, '', '#view=live');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
-  // 顶部分类导航切换
-  elements.mainNav.querySelectorAll('.nav-tab-btn').forEach(btn => {
+  // 顶部分类导航切换（全站同页切换，保持顶部栏、全局搜索与弹窗一致）
+  elements.mainNav.querySelectorAll('.nav-tab-btn[data-view]').forEach(btn => {
     btn.addEventListener('click', () => {
       const v = btn.getAttribute('data-view');
       switchView(v);
-      if (v === 'inventory') {
-        history.replaceState(null, '', '#view=inventory');
+      if (v === 'inventory' || v === 'live') {
+        history.replaceState(null, '', `#view=${v}`);
       } else if (window.location.hash.startsWith('#view=')) {
         history.replaceState(null, '', window.location.pathname);
       }
     });
   });
+
+  // 支持浏览器前进/后退切换视图
+  window.addEventListener('hashchange', handleHashRouting);
+
+  // 当前列表快速筛选
+  if (elements.inlineFilterInput) {
+    elements.inlineFilterInput.addEventListener('input', (e) => {
+      state.inlineQuery = e.target.value || '';
+      state.modsDisplayLimit = PAGE_STEP_MODS;
+      state.sourcesDisplayLimit = PAGE_STEP_SOURCES;
+      renderCurrentView();
+    });
+  }
+
+  // 卡片 / 紧凑列表布局切换
+  if (elements.layoutToggle) {
+    elements.layoutToggle.querySelectorAll('.layout-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextLayout = btn.getAttribute('data-layout') === 'list' ? 'list' : 'grid';
+        state.viewLayout = nextLayout;
+        try { localStorage.setItem('wf_view_layout', nextLayout); } catch {}
+        renderCurrentView();
+      });
+    });
+  }
+
+  // 融合紫卡行情条：仅看紫卡 / 收起展开（点击整条标题栏也可折叠，状态持久化）
+  try {
+    const savedMap = JSON.parse(localStorage.getItem('wf_collapsed_modules_v1') || '{}');
+    if (savedMap['mod-riven-strip'] === true) state.rivenStripCollapsed = true;
+  } catch {}
+
+  const toggleRivenStrip = () => {
+    state.rivenStripCollapsed = !state.rivenStripCollapsed;
+    if (elements.rivenMergedStrip) {
+      elements.rivenMergedStrip.classList.toggle('is-collapsed', state.rivenStripCollapsed);
+    }
+    if (elements.rivenStripToggleBtn) {
+      elements.rivenStripToggleBtn.textContent = state.rivenStripCollapsed ? '展开' : '收起';
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem('wf_collapsed_modules_v1') || '{}');
+      saved['mod-riven-strip'] = state.rivenStripCollapsed;
+      localStorage.setItem('wf_collapsed_modules_v1', JSON.stringify(saved));
+    } catch {}
+  };
+
+  if (elements.rivenStripFocusBtn) {
+    elements.rivenStripFocusBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.currentModRarity = 'riven';
+      if (elements.modRarityFilters) {
+        elements.modRarityFilters.querySelectorAll('.tier-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-mrarity') === 'riven');
+        });
+      }
+      renderCurrentView();
+    });
+  }
+  if (elements.rivenStripToggleBtn) {
+    elements.rivenStripToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleRivenStrip();
+    });
+  }
+  const rivenStripHeader = elements.rivenMergedStrip?.querySelector('.riven-strip-header');
+  if (rivenStripHeader) {
+    rivenStripHeader.style.cursor = 'pointer';
+    rivenStripHeader.addEventListener('click', toggleRivenStrip);
+  }
+
+  // 全站独立模块折叠状态持久化 + 一键全部展开/折叠
+  setupCollapsibleModules();
 
   // 遗物模式切换
   elements.modeTabs.querySelectorAll('.tab-btn').forEach(btn => {
@@ -2860,7 +3404,7 @@ function setupEventListeners() {
   // 价格基准切换 (最低卖价 / 最高收购价)
   elements.priceModeToggle.addEventListener('change', (e) => {
     state.currentPriceType = e.target.checked ? 'buyMax' : 'sellMin';
-    elements.priceModeLabel.textContent = e.target.checked ? '价格基准: 最高收购价' : '价格基准: 最低卖价';
+    elements.priceModeLabel.textContent = e.target.checked ? '最高买价' : '最低卖价';
     renderCurrentView();
     if (state.activeModal) reopenActiveModal();
   });

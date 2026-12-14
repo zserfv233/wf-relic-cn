@@ -95,6 +95,19 @@ export function createLocalAppServer({ rootDir = ROOT_DIR, kv = createMemoryKv()
         return;
       }
 
+      // 1b. 本地预览时将 /api/valence 与 /api/world 代理至线上今日情报接口
+      if (reqUrl.pathname === '/api/valence' || reqUrl.pathname === '/api/world') {
+        const upstream = `https://wf-relic-cn-live.zserfv233.chatgpt.site${reqUrl.pathname}`;
+        const upRes = await fetch(upstream, { headers: { Accept: 'application/json' } });
+        const bodyText = await upRes.text();
+        res.writeHead(upRes.status, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store'
+        });
+        res.end(bodyText);
+        return;
+      }
+
       // 2. 本地预览模式下动态将 /config/sync-config.json 指向同源 Worker API，开箱即测
       if (injectLocalEndpoint && reqUrl.pathname === '/config/sync-config.json') {
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });

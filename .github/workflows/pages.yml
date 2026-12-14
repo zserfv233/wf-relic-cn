@@ -30,7 +30,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir _site
-          cp -r index.html css js data config _site/
+          cp -r index.html live.html css js data config _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
