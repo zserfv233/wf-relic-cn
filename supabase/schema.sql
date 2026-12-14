@@ -8,8 +8,11 @@ create table if not exists public.user_inventories (
   user_id uuid primary key references auth.users (id) on delete cascade,
   snapshot jsonb not null default '{"schemaVersion":1,"updatedAt":0,"entries":{}}'::jsonb,
   prime_targets jsonb not null default '[]'::jsonb,
+  revision bigint not null default 1,
   updated_at timestamptz not null default now()
 );
+
+alter table public.user_inventories add column if not exists revision bigint not null default 1;
 
 alter table public.user_inventories enable row level security;
 
@@ -38,8 +41,11 @@ create table if not exists public.code_inventories (
   auth_hash text not null,
   snapshot jsonb not null default '{"schemaVersion":1,"updatedAt":0,"entries":{}}'::jsonb,
   prime_targets jsonb not null default '[]'::jsonb,
+  revision bigint not null default 1,
   updated_at timestamptz not null default now()
 );
+
+alter table public.code_inventories add column if not exists revision bigint not null default 1;
 
 alter table public.code_inventories enable row level security;
 -- 刻意不为 anon/authenticated 创建 SELECT/INSERT/UPDATE policy，防止遍历或窃取他人库
@@ -63,7 +69,7 @@ begin
 
   select * into rec from public.code_inventories where vault_id = p_vault_id;
   if not found then
-    return jsonb_build_object('exists', false);
+    return jsonb_build_object('exists', false, 'revision', 0);
   end if;
 
   if rec.auth_hash <> p_auth_hash then
@@ -72,6 +78,7 @@ begin
 
   return jsonb_build_object(
     'exists', true,
+    'revision', coalesce(rec.revision, 1),
     'snapshot', rec.snapshot,
     'primeTargets', rec.prime_targets,
     'updatedAt', extract(epoch from rec.updated_at) * 1000
@@ -79,12 +86,15 @@ begin
 end;
 $$;
 
--- 4. 同步码写入函数：首次自动建库，之后严格校验 auth_hash
+-- 4. 同步码写入函数：行级锁 + 原子修订号 CAS（p_expected_revision 为 NULL 时向下兼容旧客户端）
+drop function if exists public.upsert_code_inventory(text, text, jsonb, jsonb);
+
 create or replace function public.upsert_code_inventory(
   p_vault_id text,
   p_auth_hash text,
   p_snapshot jsonb,
-  p_prime_targets jsonb default '[]'::jsonb
+  p_prime_targets jsonb default '[]'::jsonb,
+  p_expected_revision bigint default null
 )
 returns jsonb
 language plpgsql
@@ -92,7 +102,8 @@ security definer
 set search_path = public
 as $$
 declare
-  existing_hash text;
+  rec public.code_inventories%rowtype;
+  next_rev bigint;
 begin
   if p_vault_id is null or length(p_vault_id) <> 32 or p_auth_hash is null or length(p_auth_hash) <> 64 then
     raise exception 'invalid_credentials';
@@ -102,24 +113,63 @@ begin
     raise exception 'payload_too_large';
   end if;
 
-  select auth_hash into existing_hash from public.code_inventories where vault_id = p_vault_id;
+  select * into rec from public.code_inventories where vault_id = p_vault_id for update;
 
   if not found then
-    insert into public.code_inventories (vault_id, auth_hash, snapshot, prime_targets, updated_at)
-    values (p_vault_id, p_auth_hash, coalesce(p_snapshot, '{}'::jsonb), coalesce(p_prime_targets, '[]'::jsonb), now());
+    if p_expected_revision is not null and p_expected_revision <> 0 then
+      return jsonb_build_object(
+        'ok', false,
+        'conflict', true,
+        'revision', 0,
+        'snapshot', null,
+        'primeTargets', '[]'::jsonb
+      );
+    end if;
+
+    next_rev := 1;
+    begin
+      insert into public.code_inventories (vault_id, auth_hash, snapshot, prime_targets, revision, updated_at)
+      values (p_vault_id, p_auth_hash, coalesce(p_snapshot, '{}'::jsonb), coalesce(p_prime_targets, '[]'::jsonb), next_rev, now());
+    exception when unique_violation then
+      select * into rec from public.code_inventories where vault_id = p_vault_id;
+      if rec.auth_hash <> p_auth_hash then
+        raise exception 'unauthorized';
+      end if;
+      return jsonb_build_object(
+        'ok', false,
+        'conflict', true,
+        'revision', coalesce(rec.revision, 1),
+        'snapshot', rec.snapshot,
+        'primeTargets', rec.prime_targets
+      );
+    end;
   else
-    if existing_hash <> p_auth_hash then
+    if rec.auth_hash <> p_auth_hash then
       raise exception 'unauthorized';
     end if;
+
+    if p_expected_revision is not null and coalesce(rec.revision, 1) <> p_expected_revision then
+      return jsonb_build_object(
+        'ok', false,
+        'conflict', true,
+        'revision', coalesce(rec.revision, 1),
+        'snapshot', rec.snapshot,
+        'primeTargets', rec.prime_targets
+      );
+    end if;
+
+    next_rev := coalesce(rec.revision, 1) + 1;
     update public.code_inventories
     set snapshot = coalesce(p_snapshot, snapshot),
         prime_targets = coalesce(p_prime_targets, prime_targets),
+        revision = next_rev,
         updated_at = now()
     where vault_id = p_vault_id;
   end if;
 
   return jsonb_build_object(
     'ok', true,
+    'revision', next_rev,
     'updatedAt', extract(epoch from now()) * 1000
   );
 end;
@@ -127,6 +177,6 @@ $$;
 
 -- 仅授予前端 anon 与 authenticated 调用上述两个 RPC 的权限
 revoke all on function public.get_code_inventory(text, text) from public;
-revoke all on function public.upsert_code_inventory(text, text, jsonb, jsonb) from public;
+revoke all on function public.upsert_code_inventory(text, text, jsonb, jsonb, bigint) from public;
 grant execute on function public.get_code_inventory(text, text) to anon, authenticated;
-grant execute on function public.upsert_code_inventory(text, text, jsonb, jsonb) to anon, authenticated;
+grant execute on function public.upsert_code_inventory(text, text, jsonb, jsonb, bigint) to anon, authenticated;

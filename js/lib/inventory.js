@@ -11,7 +11,10 @@ import {
 } from './calculations.js';
 
 export const INVENTORY_SCHEMA_VERSION = 1;
+export const BACKUP_FORMAT_ID = 'wf-relic-cn-backup';
+export const BACKUP_VERSION = 2;
 export const VALID_KINDS = new Set(['relic', 'item', 'arcane', 'riven', 'mod']);
+export const VALID_CRAFTED_STATES = new Set(['', 'crafted', 'mastered', 'xp_done']);
 export const RELIC_REFINEMENTS = ['intact', 'exceptional', 'flawless', 'radiant'];
 export const REFINEMENT_LABELS_ZH = {
   intact: '完整',
@@ -20,8 +23,28 @@ export const REFINEMENT_LABELS_ZH = {
   radiant: '光辉'
 };
 
-const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000; // 90 天墓碑自动清理
+export const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000; // 仅用于显式带水位线的墓碑压缩，默认不自动静默丢弃墓碑
 const MAX_QTY = 999999;
+
+/**
+ * 确定性比较两个带时间戳、逻辑版本和设备标识的记录，返回值 > 0 表示 a 胜出，< 0 表示 b 胜出，0 表示完全一致
+ * 严格满足交换律与幂等性，不依赖数量大小判断新旧
+ */
+function compareMetaOrder(a, b) {
+  const aTs = Number(a?.updatedAt) || 0;
+  const bTs = Number(b?.updatedAt) || 0;
+  if (aTs !== bTs) return aTs - bTs;
+
+  const aRev = Number(a?.rev) || 0;
+  const bRev = Number(b?.rev) || 0;
+  if (aRev !== bRev) return aRev - bRev;
+
+  const aDev = String(a?.deviceId || '');
+  const bDev = String(b?.deviceId || '');
+  if (aDev !== bDev) return aDev > bDev ? 1 : -1;
+
+  return 0;
+}
 
 /**
  * 规范化条目变体标识（遗物精炼档位 / 赋能与Mod等级）
@@ -83,24 +106,31 @@ export function generateDeviceId() {
 /**
  * 创建空库存快照
  */
-export function createEmptySnapshot({ deviceId = '', deviceLabel = '', now = Date.now() } = {}) {
+export function createEmptySnapshot({ deviceId = '', deviceLabel = '', now = Date.now(), compactedBefore = 0 } = {}) {
   return {
     schemaVersion: INVENTORY_SCHEMA_VERSION,
     updatedAt: now,
     deviceId: deviceId || generateDeviceId(),
     deviceLabel: deviceLabel || '',
+    compactedBefore: Number.isFinite(Number(compactedBefore)) && Number(compactedBefore) > 0 ? Math.floor(Number(compactedBefore)) : 0,
     entries: {}
   };
 }
 
 /**
  * 校验并规范化任意快照数据（防御脏数据与旧格式）
+ * 注意：默认完整保留删除墓碑（不按 90 天静默丢弃），避免长期离线设备复活已清零物品；
+ * 如需显式压缩墓碑，请使用 compactTombstones() 推进 compactedBefore 水位线。
  */
 export function normalizeSnapshot(raw, { now = Date.now() } = {}) {
   if (!raw || typeof raw !== 'object') {
     return createEmptySnapshot({ now });
   }
 
+  const snapDeviceId = typeof raw.deviceId === 'string' && raw.deviceId ? raw.deviceId : generateDeviceId();
+  const compactedBefore = Number.isFinite(Number(raw.compactedBefore)) && Number(raw.compactedBefore) > 0
+    ? Math.floor(Number(raw.compactedBefore))
+    : 0;
   const entries = {};
   const rawEntries = raw.entries && typeof raw.entries === 'object' ? raw.entries : {};
 
@@ -121,23 +151,26 @@ export function normalizeSnapshot(raw, { now = Date.now() } = {}) {
     const updatedAt = Number.isFinite(Number(entry.updatedAt)) && Number(entry.updatedAt) > 0
       ? Math.floor(Number(entry.updatedAt))
       : now;
+    const rev = Number.isFinite(Number(entry.rev)) && Number(entry.rev) >= 0
+      ? Math.floor(Number(entry.rev))
+      : 1;
+    const entryDeviceId = typeof entry.deviceId === 'string' ? entry.deviceId : snapDeviceId;
 
-    // 清理超过 90 天的真实时间戳删除墓碑（忽略单元测试合成的小整数时间戳）
-    if (deleted && updatedAt > TOMBSTONE_TTL_MS && now - updatedAt > TOMBSTONE_TTL_MS) {
-      continue;
-    }
+    const candidate = {
+      key,
+      kind,
+      id,
+      variant,
+      qty: deleted ? 0 : qty,
+      deleted,
+      updatedAt,
+      rev,
+      deviceId: entryDeviceId
+    };
 
     const existing = entries[key];
-    if (!existing || updatedAt > existing.updatedAt) {
-      entries[key] = {
-        key,
-        kind,
-        id,
-        variant,
-        qty: deleted ? 0 : qty,
-        deleted,
-        updatedAt
-      };
+    if (!existing || compareMetaOrder(candidate, existing) > 0) {
+      entries[key] = candidate;
     }
   }
 
@@ -148,14 +181,40 @@ export function normalizeSnapshot(raw, { now = Date.now() } = {}) {
   return {
     schemaVersion: INVENTORY_SCHEMA_VERSION,
     updatedAt: snapUpdatedAt,
-    deviceId: typeof raw.deviceId === 'string' && raw.deviceId ? raw.deviceId : generateDeviceId(),
+    deviceId: snapDeviceId,
     deviceLabel: typeof raw.deviceLabel === 'string' ? raw.deviceLabel.slice(0, 64) : '',
+    compactedBefore,
     entries
   };
 }
 
 /**
- * 设置单个库存条目的数量（不可变更新，自动单调递增时间戳确保新编辑胜出）
+ * 显式按确认水位线清理过旧墓碑，同时推进 compactedBefore，防止过旧离线设备在合并时复活旧条目
+ */
+export function compactTombstones(snapshot, { now = Date.now(), maxAgeMs = TOMBSTONE_TTL_MS } = {}) {
+  const base = normalizeSnapshot(snapshot, { now });
+  const cutoff = Math.max(0, Math.floor(now) - Math.max(0, Math.floor(maxAgeMs)));
+  if (cutoff <= 0) return base;
+
+  const nextEntries = {};
+  let removedAny = false;
+  for (const [key, entry] of Object.entries(base.entries)) {
+    if (entry.deleted && entry.updatedAt <= cutoff) {
+      removedAny = true;
+      continue;
+    }
+    nextEntries[key] = { ...entry };
+  }
+
+  return {
+    ...base,
+    compactedBefore: removedAny ? Math.max(base.compactedBefore || 0, cutoff) : (base.compactedBefore || 0),
+    entries: nextEntries
+  };
+}
+
+/**
+ * 设置单个库存条目的数量（不可变更新，自动单调递增时间戳与逻辑版本确保新编辑胜出）
  */
 export function setEntryQuantity(snapshot, { kind, id, variant = '', qty, now = Date.now(), deviceId, deviceLabel } = {}) {
   const base = normalizeSnapshot(snapshot, { now });
@@ -176,6 +235,8 @@ export function setEntryQuantity(snapshot, { kind, id, variant = '', qty, now = 
   }
 
   const nextTs = Math.max(Math.floor(now), (prev?.updatedAt || 0) + 1);
+  const nextRev = Math.max(1, (Number(prev?.rev) || 0) + 1);
+  const effDeviceId = deviceId || base.deviceId;
   const nextEntries = {
     ...base.entries,
     [key]: {
@@ -185,14 +246,16 @@ export function setEntryQuantity(snapshot, { kind, id, variant = '', qty, now = 
       variant: normVar,
       qty: cleanQty,
       deleted: cleanQty === 0,
-      updatedAt: nextTs
+      updatedAt: nextTs,
+      rev: nextRev,
+      deviceId: effDeviceId
     }
   };
 
   return {
     ...base,
     updatedAt: Math.max(base.updatedAt, nextTs),
-    deviceId: deviceId || base.deviceId,
+    deviceId: effDeviceId,
     deviceLabel: deviceLabel !== undefined ? deviceLabel : base.deviceLabel,
     entries: nextEntries
   };
@@ -285,6 +348,7 @@ export function applyBatchImport(snapshot, items = [], { mode = 'add', now = Dat
 export function mergeInventorySnapshots(localRaw, remoteRaw, { now = Date.now() } = {}) {
   const local = normalizeSnapshot(localRaw, { now });
   const remote = normalizeSnapshot(remoteRaw, { now });
+  const mergedCompactedBefore = Math.max(local.compactedBefore || 0, remote.compactedBefore || 0);
 
   const allKeys = new Set([
     ...Object.keys(local.entries),
@@ -292,13 +356,17 @@ export function mergeInventorySnapshots(localRaw, remoteRaw, { now = Date.now() 
   ]);
 
   const mergedEntries = {};
-  let changedLocal = false;   // 合并结果相比 local 是否有变化
-  let changedRemote = false;  // 合并结果相比 remote 是否有变化
+  let changedLocal = (local.compactedBefore || 0) !== mergedCompactedBefore;
+  let changedRemote = (remote.compactedBefore || 0) !== mergedCompactedBefore;
   let conflictsResolved = 0;
 
   const entryEquals = (a, b) => {
     if (!a || !b) return false;
-    return a.qty === b.qty && a.deleted === b.deleted && a.updatedAt === b.updatedAt;
+    return a.qty === b.qty
+      && a.deleted === b.deleted
+      && a.updatedAt === b.updatedAt
+      && (Number(a.rev) || 0) === (Number(b.rev) || 0)
+      && String(a.deviceId || '') === String(b.deviceId || '');
   };
 
   for (const key of allKeys) {
@@ -307,23 +375,49 @@ export function mergeInventorySnapshots(localRaw, remoteRaw, { now = Date.now() 
     let winner;
 
     if (l && !r) {
-      winner = l;
+      if (!l.deleted && (remote.compactedBefore || 0) > 0 && l.updatedAt <= remote.compactedBefore) {
+        // 远端已在水位线前完成墓碑压缩，旧设备早于水位线的旧库存不得复活
+        winner = {
+          ...l,
+          qty: 0,
+          deleted: true,
+          updatedAt: remote.compactedBefore,
+          rev: Math.max(1, (Number(l.rev) || 0) + 1),
+          deviceId: remote.deviceId || l.deviceId || ''
+        };
+        conflictsResolved++;
+      } else {
+        winner = l;
+      }
     } else if (!l && r) {
-      winner = r;
+      if (!r.deleted && (local.compactedBefore || 0) > 0 && r.updatedAt <= local.compactedBefore) {
+        winner = {
+          ...r,
+          qty: 0,
+          deleted: true,
+          updatedAt: local.compactedBefore,
+          rev: Math.max(1, (Number(r.rev) || 0) + 1),
+          deviceId: local.deviceId || r.deviceId || ''
+        };
+        conflictsResolved++;
+      } else {
+        winner = r;
+      }
     } else {
       if (l.qty !== r.qty || l.deleted !== r.deleted) {
         conflictsResolved++;
       }
-      if (l.updatedAt > r.updatedAt) {
+      const cmp = compareMetaOrder(l, r);
+      if (cmp > 0) {
         winner = l;
-      } else if (r.updatedAt > l.updatedAt) {
+      } else if (cmp < 0) {
         winner = r;
       } else {
-        // 极端同毫秒冲突确定性决胜：非删除优先，再取较大数量
+        // updatedAt、rev、deviceId 完全相同时确定性决胜（严格交换律，不盲目偏向较大数量）
         if (l.deleted !== r.deleted) {
-          winner = l.deleted ? r : l;
+          winner = l.deleted ? l : r;
         } else {
-          winner = l.qty >= r.qty ? l : r;
+          winner = l.qty <= r.qty ? l : r;
         }
       }
     }
@@ -341,11 +435,502 @@ export function mergeInventorySnapshots(localRaw, remoteRaw, { now = Date.now() 
       updatedAt: mergedUpdatedAt || now,
       deviceId: local.deviceId || remote.deviceId,
       deviceLabel: local.deviceLabel || remote.deviceLabel,
+      compactedBefore: mergedCompactedBefore,
       entries: mergedEntries
     },
     changedLocal,
     changedRemote,
     conflictsResolved
+  };
+}
+
+/* ==========================================================================
+   Prime 收集目标与制作状态的逐条目 LWW 元数据合并 (P1-02 / P1-03)
+   ========================================================================== */
+
+export function normalizeTargetMeta(rawMeta = {}, {
+  fallbackTargets = [],
+  fallbackRemoved = [],
+  fallbackUpdatedAt = 0,
+  fallbackDeviceId = ''
+} = {}) {
+  const out = {};
+  if (rawMeta && typeof rawMeta === 'object' && !Array.isArray(rawMeta)) {
+    for (const [id, rec] of Object.entries(rawMeta)) {
+      if (typeof id !== 'string' || !id || !rec || typeof rec !== 'object') continue;
+      out[id] = {
+        active: Boolean(rec.active),
+        updatedAt: Number.isFinite(Number(rec.updatedAt)) && Number(rec.updatedAt) >= 0 ? Math.floor(Number(rec.updatedAt)) : 0,
+        rev: Number.isFinite(Number(rec.rev)) && Number(rec.rev) >= 0 ? Math.floor(Number(rec.rev)) : 1,
+        deviceId: typeof rec.deviceId === 'string' ? rec.deviceId : fallbackDeviceId
+      };
+    }
+  }
+  const removedSet = new Set(Array.isArray(fallbackRemoved) ? fallbackRemoved.filter(x => typeof x === 'string' && x) : []);
+  for (const id of removedSet) {
+    if (!out[id]) {
+      out[id] = { active: false, updatedAt: fallbackUpdatedAt, rev: 1, deviceId: fallbackDeviceId };
+    }
+  }
+  if (Array.isArray(fallbackTargets)) {
+    for (const id of fallbackTargets) {
+      if (typeof id !== 'string' || !id) continue;
+      if (!out[id]) {
+        out[id] = { active: !removedSet.has(id), updatedAt: fallbackUpdatedAt, rev: 1, deviceId: fallbackDeviceId };
+      }
+    }
+  }
+  return out;
+}
+
+export function setTargetMetaState(targetMeta = {}, id, active, { now = Date.now(), deviceId = '' } = {}) {
+  if (typeof id !== 'string' || !id) return { ...targetMeta };
+  const prev = targetMeta[id];
+  const nextTs = Math.max(Math.floor(now), (Number(prev?.updatedAt) || 0) + 1);
+  const nextRev = Math.max(1, (Number(prev?.rev) || 0) + 1);
+  return {
+    ...targetMeta,
+    [id]: {
+      active: Boolean(active),
+      updatedAt: nextTs,
+      rev: nextRev,
+      deviceId: deviceId || prev?.deviceId || ''
+    }
+  };
+}
+
+export function targetMetaToLists(targetMeta = {}, preferredOrder = []) {
+  const activeSet = new Set();
+  const removed = [];
+  for (const [id, rec] of Object.entries(targetMeta || {})) {
+    if (rec?.active) activeSet.add(id);
+    else removed.push(id);
+  }
+  const targets = [];
+  const seen = new Set();
+  for (const id of preferredOrder) {
+    if (activeSet.has(id) && !seen.has(id)) {
+      seen.add(id);
+      targets.push(id);
+    }
+  }
+  const remaining = [...activeSet].filter(id => !seen.has(id)).sort();
+  targets.push(...remaining);
+  removed.sort();
+  return { primeTargets: targets, removedTargets: removed };
+}
+
+export function mergeTargetMeta(localMetaRaw = {}, remoteMetaRaw = {}, {
+  localTargets = [],
+  remoteTargets = [],
+  localRemoved = [],
+  remoteRemoved = [],
+  localFallbackUpdatedAt = 0,
+  remoteFallbackUpdatedAt = 0,
+  localDeviceId = '',
+  remoteDeviceId = ''
+} = {}) {
+  const localMeta = normalizeTargetMeta(localMetaRaw, {
+    fallbackTargets: localTargets,
+    fallbackRemoved: localRemoved,
+    fallbackUpdatedAt: localFallbackUpdatedAt,
+    fallbackDeviceId: localDeviceId
+  });
+  const remoteMeta = normalizeTargetMeta(remoteMetaRaw, {
+    fallbackTargets: remoteTargets,
+    fallbackRemoved: remoteRemoved,
+    fallbackUpdatedAt: remoteFallbackUpdatedAt,
+    fallbackDeviceId: remoteDeviceId
+  });
+
+  const allIds = new Set([...Object.keys(localMeta), ...Object.keys(remoteMeta)]);
+  const mergedMeta = {};
+  let changedLocal = false;
+  let changedRemote = false;
+
+  const recEq = (a, b) => Boolean(a && b
+    && a.active === b.active
+    && a.updatedAt === b.updatedAt
+    && a.rev === b.rev
+    && a.deviceId === b.deviceId);
+
+  for (const id of allIds) {
+    const l = localMeta[id];
+    const r = remoteMeta[id];
+    let winner;
+    if (l && !r) {
+      winner = l;
+    } else if (!l && r) {
+      winner = r;
+    } else {
+      const cmp = compareMetaOrder(l, r);
+      if (cmp > 0) winner = l;
+      else if (cmp < 0) winner = r;
+      else winner = l.active === r.active ? l : (l.active ? r : l); // 完全相同时以移除为准（满足交换律）
+    }
+    mergedMeta[id] = { ...winner };
+    if (!recEq(winner, l)) changedLocal = true;
+    if (!recEq(winner, r)) changedRemote = true;
+  }
+
+  const preferredOrder = [...(Array.isArray(localTargets) ? localTargets : []), ...(Array.isArray(remoteTargets) ? remoteTargets : [])];
+  const { primeTargets, removedTargets } = targetMetaToLists(mergedMeta, preferredOrder);
+  return { targetMeta: mergedMeta, primeTargets, removedTargets, changedLocal, changedRemote };
+}
+
+export function normalizeCraftedMeta(rawMeta = {}, {
+  fallbackStates = {},
+  fallbackUpdatedAt = 0,
+  fallbackDeviceId = ''
+} = {}) {
+  const out = {};
+  const cleanStatus = (v) => (VALID_CRAFTED_STATES.has(String(v ?? '')) ? String(v ?? '') : '');
+  if (rawMeta && typeof rawMeta === 'object' && !Array.isArray(rawMeta)) {
+    for (const [id, rec] of Object.entries(rawMeta)) {
+      if (typeof id !== 'string' || !id || !rec || typeof rec !== 'object') continue;
+      out[id] = {
+        status: cleanStatus(rec.status),
+        updatedAt: Number.isFinite(Number(rec.updatedAt)) && Number(rec.updatedAt) >= 0 ? Math.floor(Number(rec.updatedAt)) : 0,
+        rev: Number.isFinite(Number(rec.rev)) && Number(rec.rev) >= 0 ? Math.floor(Number(rec.rev)) : 1,
+        deviceId: typeof rec.deviceId === 'string' ? rec.deviceId : fallbackDeviceId
+      };
+    }
+  }
+  if (fallbackStates && typeof fallbackStates === 'object') {
+    for (const [id, val] of Object.entries(fallbackStates)) {
+      if (typeof id !== 'string' || !id) continue;
+      if (!out[id]) {
+        out[id] = {
+          status: cleanStatus(val),
+          updatedAt: fallbackUpdatedAt,
+          rev: 1,
+          deviceId: fallbackDeviceId
+        };
+      }
+    }
+  }
+  return out;
+}
+
+export function setCraftedMetaState(craftedMeta = {}, id, status, { now = Date.now(), deviceId = '' } = {}) {
+  if (typeof id !== 'string' || !id) return { ...craftedMeta };
+  const clean = VALID_CRAFTED_STATES.has(String(status ?? '')) ? String(status ?? '') : '';
+  const prev = craftedMeta[id];
+  const nextTs = Math.max(Math.floor(now), (Number(prev?.updatedAt) || 0) + 1);
+  const nextRev = Math.max(1, (Number(prev?.rev) || 0) + 1);
+  return {
+    ...craftedMeta,
+    [id]: {
+      status: clean,
+      updatedAt: nextTs,
+      rev: nextRev,
+      deviceId: deviceId || prev?.deviceId || ''
+    }
+  };
+}
+
+export function craftedMetaToStates(craftedMeta = {}) {
+  const states = {};
+  for (const [id, rec] of Object.entries(craftedMeta || {})) {
+    if (typeof id !== 'string' || !id || !rec) continue;
+    states[id] = VALID_CRAFTED_STATES.has(String(rec.status ?? '')) ? String(rec.status ?? '') : '';
+  }
+  return states;
+}
+
+export function mergeCraftedMeta(localMetaRaw = {}, remoteMetaRaw = {}, {
+  localStates = {},
+  remoteStates = {},
+  localFallbackUpdatedAt = 0,
+  remoteFallbackUpdatedAt = 0,
+  localDeviceId = '',
+  remoteDeviceId = ''
+} = {}) {
+  const localMeta = normalizeCraftedMeta(localMetaRaw, {
+    fallbackStates: localStates,
+    fallbackUpdatedAt: localFallbackUpdatedAt,
+    fallbackDeviceId: localDeviceId
+  });
+  const remoteMeta = normalizeCraftedMeta(remoteMetaRaw, {
+    fallbackStates: remoteStates,
+    fallbackUpdatedAt: remoteFallbackUpdatedAt,
+    fallbackDeviceId: remoteDeviceId
+  });
+
+  const allIds = new Set([...Object.keys(localMeta), ...Object.keys(remoteMeta)]);
+  const mergedMeta = {};
+  let changedLocal = false;
+  let changedRemote = false;
+
+  const recEq = (a, b) => Boolean(a && b
+    && a.status === b.status
+    && a.updatedAt === b.updatedAt
+    && a.rev === b.rev
+    && a.deviceId === b.deviceId);
+
+  for (const id of allIds) {
+    const l = localMeta[id];
+    const r = remoteMeta[id];
+    let winner;
+    if (l && !r) {
+      winner = l;
+    } else if (!l && r) {
+      winner = r;
+    } else {
+      const cmp = compareMetaOrder(l, r);
+      if (cmp > 0) winner = l;
+      else if (cmp < 0) winner = r;
+      else winner = l.status <= r.status ? l : r; // 字典序最小确定性决胜（'' 最优先，满足交换律）
+    }
+    mergedMeta[id] = { ...winner };
+    if (!recEq(winner, l)) changedLocal = true;
+    if (!recEq(winner, r)) changedRemote = true;
+  }
+
+  return {
+    craftedMeta: mergedMeta,
+    craftedStates: craftedMetaToStates(mergedMeta),
+    changedLocal,
+    changedRemote
+  };
+}
+
+/* ==========================================================================
+   完整 JSON 备份导出、校验、完整恢复与合并导入 (P2-01)
+   ========================================================================== */
+
+export function createBackupPayload({
+  snapshot,
+  primeTargets = [],
+  targetMeta = {},
+  craftedStates = {},
+  craftedMeta = {},
+  now = Date.now()
+} = {}) {
+  const normSnap = normalizeSnapshot(snapshot, { now });
+  const normTargetMeta = normalizeTargetMeta(targetMeta, {
+    fallbackTargets: primeTargets,
+    fallbackUpdatedAt: normSnap.updatedAt,
+    fallbackDeviceId: normSnap.deviceId
+  });
+  const normCraftedMeta = normalizeCraftedMeta(craftedMeta, {
+    fallbackStates: craftedStates,
+    fallbackUpdatedAt: normSnap.updatedAt,
+    fallbackDeviceId: normSnap.deviceId
+  });
+  const { primeTargets: activeTargets, removedTargets } = targetMetaToLists(normTargetMeta, primeTargets);
+  const flatCrafted = craftedMetaToStates(normCraftedMeta);
+
+  return {
+    format: BACKUP_FORMAT_ID,
+    version: BACKUP_VERSION,
+    exportedAt: Math.floor(now),
+    schemaVersion: normSnap.schemaVersion,
+    updatedAt: normSnap.updatedAt,
+    deviceId: normSnap.deviceId,
+    deviceLabel: normSnap.deviceLabel,
+    compactedBefore: normSnap.compactedBefore || 0,
+    entries: normSnap.entries,
+    primeTargets: activeTargets,
+    removedTargets,
+    targetMeta: normTargetMeta,
+    craftedStates: flatCrafted,
+    craftedMeta: normCraftedMeta
+  };
+}
+
+export function validateBackupPayload(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('备份文件不是有效的 JSON 对象');
+  }
+  const hasEntries = raw.entries && typeof raw.entries === 'object' && !Array.isArray(raw.entries);
+  const hasBackupHeader = raw.format === BACKUP_FORMAT_ID;
+  if (!hasEntries) {
+    throw new Error('备份文件缺少有效的 entries 库存字段，已中止导入以避免部分写入');
+  }
+  if (hasBackupHeader && (!Number.isFinite(Number(raw.version)) || Number(raw.version) < 1)) {
+    throw new Error('备份文件版本号无效');
+  }
+  for (const [k, v] of Object.entries(raw.entries)) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) {
+      throw new Error(`备份文件条目损坏: ${k}`);
+    }
+    const parsed = parseEntryKey(v.key || k);
+    const kind = VALID_KINDS.has(v.kind) ? v.kind : parsed?.kind;
+    if (!kind) {
+      throw new Error(`备份文件包含未知物品分类: ${k}`);
+    }
+    if (v.qty !== undefined && !Number.isFinite(Number(v.qty))) {
+      throw new Error(`备份文件条目数量无效: ${k}`);
+    }
+  }
+  if (raw.primeTargets !== undefined && !Array.isArray(raw.primeTargets)) {
+    throw new Error('备份文件 primeTargets 格式无效');
+  }
+  if (raw.craftedStates !== undefined && (typeof raw.craftedStates !== 'object' || raw.craftedStates === null || Array.isArray(raw.craftedStates))) {
+    throw new Error('备份文件 craftedStates 格式无效');
+  }
+  return true;
+}
+
+export function summarizeBackupPayload(raw) {
+  validateBackupPayload(raw);
+  const normSnap = normalizeSnapshot(raw);
+  const activeEntries = getActiveEntries(normSnap);
+  const tombstoneCount = Object.values(normSnap.entries).filter(e => e.deleted).length;
+  const targetMeta = normalizeTargetMeta(raw.targetMeta, {
+    fallbackTargets: raw.primeTargets || [],
+    fallbackRemoved: raw.removedTargets || [],
+    fallbackUpdatedAt: normSnap.updatedAt,
+    fallbackDeviceId: normSnap.deviceId
+  });
+  const { primeTargets } = targetMetaToLists(targetMeta, raw.primeTargets || []);
+  const craftedStates = raw.craftedMeta
+    ? craftedMetaToStates(normalizeCraftedMeta(raw.craftedMeta, { fallbackStates: raw.craftedStates || {} }))
+    : (raw.craftedStates || {});
+  const craftedCount = Object.values(craftedStates).filter(v => v && v !== '').length;
+  return {
+    version: raw.version || 1,
+    activeEntryCount: activeEntries.length,
+    totalPieces: activeEntries.reduce((s, e) => s + e.qty, 0),
+    tombstoneCount,
+    targetCount: primeTargets.length,
+    craftedCount
+  };
+}
+
+export function applyBackupPayload(raw, currentState = {}, {
+  mode = 'restore',
+  now = Date.now(),
+  deviceId = '',
+  deviceLabel = ''
+} = {}) {
+  validateBackupPayload(raw);
+
+  const curSnap = normalizeSnapshot(currentState.snapshot, { now });
+  const effDeviceId = deviceId || curSnap.deviceId;
+  const effLabel = deviceLabel || curSnap.deviceLabel;
+  const backupSnap = normalizeSnapshot(raw, { now });
+
+  const curTargetMeta = normalizeTargetMeta(currentState.targetMeta, {
+    fallbackTargets: currentState.primeTargets || [],
+    fallbackRemoved: currentState.removedTargets || [],
+    fallbackUpdatedAt: curSnap.updatedAt,
+    fallbackDeviceId: curSnap.deviceId
+  });
+  const backupTargetMeta = normalizeTargetMeta(raw.targetMeta, {
+    fallbackTargets: raw.primeTargets || [],
+    fallbackRemoved: raw.removedTargets || [],
+    fallbackUpdatedAt: backupSnap.updatedAt,
+    fallbackDeviceId: backupSnap.deviceId
+  });
+
+  const curCraftedMeta = normalizeCraftedMeta(currentState.craftedMeta, {
+    fallbackStates: currentState.craftedStates || {},
+    fallbackUpdatedAt: curSnap.updatedAt,
+    fallbackDeviceId: curSnap.deviceId
+  });
+  const backupCraftedMeta = normalizeCraftedMeta(raw.craftedMeta, {
+    fallbackStates: raw.craftedStates || {},
+    fallbackUpdatedAt: backupSnap.updatedAt,
+    fallbackDeviceId: backupSnap.deviceId
+  });
+
+  if (mode === 'merge') {
+    const { snapshot: mergedSnap } = mergeInventorySnapshots(curSnap, backupSnap, { now });
+    const mergedT = mergeTargetMeta(curTargetMeta, backupTargetMeta, {
+      localTargets: currentState.primeTargets || [],
+      remoteTargets: raw.primeTargets || []
+    });
+    const mergedC = mergeCraftedMeta(curCraftedMeta, backupCraftedMeta);
+    return {
+      mode: 'merge',
+      snapshot: mergedSnap,
+      primeTargets: mergedT.primeTargets,
+      removedTargets: mergedT.removedTargets,
+      targetMeta: mergedT.targetMeta,
+      craftedStates: mergedC.craftedStates,
+      craftedMeta: mergedC.craftedMeta
+    };
+  }
+
+  // 完整恢复模式 (restore)：严格以备份为准，并为缺失/已清零条目写入高于当前与备份的墓碑时间戳，确保后续云同步不复活旧数据
+  let nextEntries = {};
+  const allEntryKeys = new Set([...Object.keys(curSnap.entries), ...Object.keys(backupSnap.entries)]);
+  let step = 0;
+  for (const key of allEntryKeys) {
+    const curE = curSnap.entries[key];
+    const bakE = backupSnap.entries[key];
+    const baseTs = Math.max(Math.floor(now) + (step++), (curE?.updatedAt || 0) + 1, (bakE?.updatedAt || 0) + 1);
+    const baseRev = Math.max((curE?.rev || 0), (bakE?.rev || 0)) + 1;
+
+    if (bakE && !bakE.deleted && bakE.qty > 0) {
+      nextEntries[key] = {
+        ...bakE,
+        qty: bakE.qty,
+        deleted: false,
+        updatedAt: baseTs,
+        rev: baseRev,
+        deviceId: effDeviceId
+      };
+    } else {
+      const ref = bakE || curE;
+      nextEntries[key] = {
+        key,
+        kind: ref.kind,
+        id: ref.id,
+        variant: ref.variant,
+        qty: 0,
+        deleted: true,
+        updatedAt: baseTs,
+        rev: baseRev,
+        deviceId: effDeviceId
+      };
+    }
+  }
+
+  const nextSnap = {
+    schemaVersion: INVENTORY_SCHEMA_VERSION,
+    updatedAt: Math.max(Math.floor(now) + step, curSnap.updatedAt + 1, backupSnap.updatedAt + 1),
+    deviceId: effDeviceId,
+    deviceLabel: effLabel,
+    compactedBefore: Math.max(curSnap.compactedBefore || 0, backupSnap.compactedBefore || 0),
+    entries: nextEntries
+  };
+
+  // 目标列表完整恢复（备份 primeTargets 为 [] 时必须将所有旧目标标记 active: false）
+  const nextTargetMeta = {};
+  const allTargetIds = new Set([...Object.keys(curTargetMeta), ...Object.keys(backupTargetMeta)]);
+  for (const id of allTargetIds) {
+    const curT = curTargetMeta[id];
+    const bakT = backupTargetMeta[id];
+    const active = Boolean(bakT?.active);
+    const baseTs = Math.max(Math.floor(now) + (step++), (curT?.updatedAt || 0) + 1, (bakT?.updatedAt || 0) + 1);
+    const baseRev = Math.max((curT?.rev || 0), (bakT?.rev || 0)) + 1;
+    nextTargetMeta[id] = { active, updatedAt: baseTs, rev: baseRev, deviceId: effDeviceId };
+  }
+  const { primeTargets, removedTargets } = targetMetaToLists(nextTargetMeta, raw.primeTargets || []);
+
+  // 制作状态完整恢复
+  const nextCraftedMeta = {};
+  const allCraftIds = new Set([...Object.keys(curCraftedMeta), ...Object.keys(backupCraftedMeta)]);
+  for (const id of allCraftIds) {
+    const curC = curCraftedMeta[id];
+    const bakC = backupCraftedMeta[id];
+    const status = bakC ? bakC.status : '';
+    const baseTs = Math.max(Math.floor(now) + (step++), (curC?.updatedAt || 0) + 1, (bakC?.updatedAt || 0) + 1);
+    const baseRev = Math.max((curC?.rev || 0), (bakC?.rev || 0)) + 1;
+    nextCraftedMeta[id] = { status, updatedAt: baseTs, rev: baseRev, deviceId: effDeviceId };
+  }
+
+  return {
+    mode: 'restore',
+    snapshot: nextSnap,
+    primeTargets,
+    removedTargets,
+    targetMeta: nextTargetMeta,
+    craftedStates: craftedMetaToStates(nextCraftedMeta),
+    craftedMeta: nextCraftedMeta
   };
 }
 
