@@ -1186,6 +1186,50 @@ async function idbSet(key, val) {
 export class InventoryLocalStore {
   constructor({ storageKey = LS_INVENTORY_KEY } = {}) {
     this.storageKey = storageKey;
+    this.epochKey = `${storageKey}:epoch`;
+    // P2-02：记录本标签页认识的「本机存储代」，整体替换（如改用云端覆盖本机）时推进代号，其他标签页据此放弃旧内存而非合并复活
+    this.knownEpoch = this.readEpoch();
+  }
+
+  readEpoch() {
+    try {
+      if (typeof localStorage === 'undefined') return '';
+      return localStorage.getItem(this.epochKey) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  /**
+   * 把本标签页内存中的快照与磁盘上（可能被其他标签页更新过）的快照对齐（P2-02）
+   * - 同一存储代：逐条目 LWW 合并，两个标签页的修改都保留
+   * - 存储代已变（另一标签页执行了整体替换）：直接采用磁盘内容，丢弃本页旧内存
+   * @returns {{ snapshot: Object, changed: boolean }}
+   */
+  reconcileSync(memorySnapshot) {
+    const diskEpoch = this.readEpoch();
+    const disk = this.loadSync();
+    if (diskEpoch !== this.knownEpoch) {
+      this.knownEpoch = diskEpoch;
+      return { snapshot: disk, changed: true };
+    }
+    if (!memorySnapshot) return { snapshot: disk, changed: true };
+    const { snapshot, changedLocal } = mergeInventorySnapshots(memorySnapshot, disk);
+    return { snapshot, changed: changedLocal };
+  }
+
+  /**
+   * 整体替换本机库存（不产生墓碑、不向云端传播删除），并推进存储代使其他标签页放弃旧内存
+   */
+  async replaceAll(snapshot) {
+    const nextEpoch = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.setItem(this.epochKey, nextEpoch);
+    } catch {
+      // ignore
+    }
+    this.knownEpoch = nextEpoch;
+    return this.save(snapshot);
   }
 
   loadSync() {

@@ -14,6 +14,17 @@ create table if not exists public.user_inventories (
 
 alter table public.user_inventories add column if not exists revision bigint not null default 1;
 
+-- P2-05：账号库存大小上限（NOT VALID：不回溯校验存量行，但对之后每次写入强制生效）
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'user_inventories_payload_size') then
+    alter table public.user_inventories
+      add constraint user_inventories_payload_size
+      check (pg_column_size(snapshot) <= 524288 and pg_column_size(prime_targets) <= 65536) not valid;
+  end if;
+end;
+$$;
+
 alter table public.user_inventories enable row level security;
 
 drop policy if exists "users_select_own_inventory" on public.user_inventories;
@@ -49,6 +60,15 @@ alter table public.code_inventories add column if not exists revision bigint not
 
 alter table public.code_inventories enable row level security;
 -- 刻意不为 anon/authenticated 创建 SELECT/INSERT/UPDATE policy，防止遍历或窃取他人库
+
+-- P2-05：新建同步码库的全局速率记录（仅供 security definer RPC 内部使用，不开放任何 policy）
+create table if not exists public.code_vault_creation_log (
+  id bigserial primary key,
+  created_at timestamptz not null default now()
+);
+create index if not exists code_vault_creation_log_created_at_idx on public.code_vault_creation_log (created_at);
+alter table public.code_vault_creation_log enable row level security;
+revoke all on table public.code_vault_creation_log from anon, authenticated;
 
 -- 3. 同步码读取函数：需同时匹配客户端派生的 vault_id 与 auth_hash（原始恢复码永不上传）
 create or replace function public.get_code_inventory(
@@ -104,12 +124,13 @@ as $$
 declare
   rec public.code_inventories%rowtype;
   next_rev bigint;
+  recent_creations bigint;
 begin
   if p_vault_id is null or length(p_vault_id) <> 32 or p_auth_hash is null or length(p_auth_hash) <> 64 then
     raise exception 'invalid_credentials';
   end if;
 
-  if pg_column_size(p_snapshot) > 524288 then
+  if pg_column_size(p_snapshot) > 524288 or pg_column_size(p_prime_targets) > 65536 then
     raise exception 'payload_too_large';
   end if;
 
@@ -126,8 +147,20 @@ begin
       );
     end if;
 
+    -- P2-05：限制每小时新建同步码库的总量，阻止匿名脚本无限灌库（已有库的读写不受影响）
+    -- 注：边缘代理后所有中国大陆用户共享同一出口 IP，故不按 IP 限流，只做全局上限
+    perform pg_advisory_xact_lock(hashtext('wf-relic-cn:code-vault-create'));
+    delete from public.code_vault_creation_log where created_at < now() - interval '1 day';
+    select count(*) into recent_creations
+      from public.code_vault_creation_log
+      where created_at > now() - interval '1 hour';
+    if recent_creations >= 300 then
+      raise exception 'rate_limited';
+    end if;
+
     next_rev := 1;
     begin
+      insert into public.code_vault_creation_log default values;
       insert into public.code_inventories (vault_id, auth_hash, snapshot, prime_targets, revision, updated_at)
       values (p_vault_id, p_auth_hash, coalesce(p_snapshot, '{}'::jsonb), coalesce(p_prime_targets, '[]'::jsonb), next_rev, now());
     exception when unique_violation then

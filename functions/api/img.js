@@ -1,44 +1,95 @@
 /**
  * functions/api/img.js
  * EdgeOne Pages / Cloudflare Pages 游戏原版插图与 MOD 卡面边缘代理（仅放行 WFM / WarframeStat 图床 + 7天缓存）
+ *
+ * 安全约束（P2-01）：
+ * - 先用 URL 解析并规范化，再校验 origin 与 pathname 前缀，阻止 `../`、`%2e%2e` 路径穿越到站点其它接口
+ * - 拒绝编码斜杠 / 反斜杠、凭据、查询串，避免上游二次解码绕过与缓存污染
+ * - 不跟随重定向，防止借上游开放重定向变成 SSRF / 开放代理
+ * - 只透传 image/* 响应，并加 nosniff + sandbox CSP，杜绝以本站同源提供 HTML/JSON
  */
 
-const ALLOWED_IMAGE_PREFIXES = [
-  'https://warframe.market/static/assets/',
-  'https://cdn.warframestat.us/img/'
+const ALLOWED_IMAGE_SOURCES = [
+  { origin: 'https://warframe.market', pathPrefix: '/static/assets/' },
+  { origin: 'https://cdn.warframestat.us', pathPrefix: '/img/' }
 ];
+
+const MAX_TARGET_LENGTH = 2048;
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Content-Security-Policy': "default-src 'none'; sandbox",
+  'X-Proxy-By': 'wf-relic-cn-edge'
+};
+
+/**
+ * 返回规范化后允许代理的图片地址；不合规时返回 null
+ */
+export function resolveAllowedImageUrl(rawTarget) {
+  if (typeof rawTarget !== 'string' || !rawTarget || rawTarget.length > MAX_TARGET_LENGTH) return null;
+  // 编码后的斜杠 / 反斜杠可能被上游再次解码，直接拒绝
+  if (/%2f|%5c|\\/i.test(rawTarget)) return null;
+
+  let url;
+  try {
+    url = new URL(rawTarget);
+  } catch {
+    return null;
+  }
+
+  if (url.username || url.password || url.search || url.hash) return null;
+  const rule = ALLOWED_IMAGE_SOURCES.find(r => url.origin === r.origin);
+  if (!rule) return null;
+  // url.pathname 已经过 WHATWG 规范化（`..`、`%2e%2e` 均已折叠），此处校验的是最终请求路径
+  if (!url.pathname.startsWith(rule.pathPrefix) || url.pathname.length <= rule.pathPrefix.length) return null;
+  return url.href;
+}
+
+function textResponse(body, status, extra = {}) {
+  return new Response(body, {
+    status,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS, ...extra }
+  });
+}
 
 export async function onRequest(context) {
   const { request } = context;
   if (request.method !== 'GET' && request.method !== 'HEAD') {
-    return new Response('Method Not Allowed', { status: 405 });
+    return textResponse('Method Not Allowed', 405);
   }
 
   const incomingUrl = new URL(request.url);
-  const rawTarget = incomingUrl.searchParams.get('u') || '';
-  const allowed = ALLOWED_IMAGE_PREFIXES.some(prefix => rawTarget.startsWith(prefix));
-  if (!allowed) {
-    return new Response('Forbidden image origin', { status: 403 });
+  const target = resolveAllowedImageUrl(incomingUrl.searchParams.get('u') || '');
+  if (!target) {
+    return textResponse('Forbidden image origin', 403);
   }
 
   try {
-    const upstreamRes = await fetch(rawTarget, {
-      headers: { 'User-Agent': 'wf-relic-cn-edge/1.0' }
+    const upstreamRes = await fetch(target, {
+      method: 'GET',
+      redirect: 'manual',
+      headers: { 'User-Agent': 'wf-relic-cn-edge/1.0', Accept: 'image/*' }
     });
-    if (!upstreamRes.ok) {
-      return new Response('Upstream image error', { status: upstreamRes.status });
+    if (upstreamRes.status >= 300 && upstreamRes.status < 400) {
+      return textResponse('Upstream redirect refused', 502);
     }
-    const contentType = upstreamRes.headers.get('content-type') || 'image/png';
-    return new Response(upstreamRes.body, {
+    if (!upstreamRes.ok) {
+      return textResponse('Upstream image error', upstreamRes.status >= 400 && upstreamRes.status < 600 ? upstreamRes.status : 502);
+    }
+    const contentType = String(upstreamRes.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    if (!/^image\/[a-z0-9.+-]+$/.test(contentType) || contentType === 'image/svg+xml') {
+      return textResponse('Upstream content is not a raster image', 502);
+    }
+    return new Response(request.method === 'HEAD' ? null : upstreamRes.body, {
       status: 200,
       headers: {
         'Content-Type': contentType,
         'Cache-Control': 'public, max-age=604800, immutable',
-        'X-Proxy-By': 'wf-relic-cn-edge'
+        ...SECURITY_HEADERS
       }
     });
   } catch {
-    return new Response('Image proxy failed', { status: 502 });
+    return textResponse('Image proxy failed', 502);
   }
 }
 
