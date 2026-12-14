@@ -92,16 +92,23 @@ describe('零配置跨设备一键同步链接与口令 (Quick Share Sync)', () 
     assert.ok(html.includes('data-collapse-key="inv-guide"'), '库存页必须包含可折叠的新手使用指南');
   });
 
-  it('预置仓库 data/owner-inventory.json 全部 48 套目标与 201 项部件可无损转换（含加拉亚/杀格 Prime）', () => {
+  it('虚构示例仓库 data/sample-inventory.json 可无损转换，且公开发布目录不得包含个人 owner-inventory.json（P1-06）', () => {
     const relics = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/relics.json'), 'utf8'));
     const sets = buildPrimeSetsCatalog(relics.items);
     assert.ok(sets.some(s => s.id === 'galariak_prime'), '应包含加拉亚 Prime 配方');
     assert.ok(sets.some(s => s.id === 'sagek_prime'), '应包含杀格 Prime 配方');
 
-    const raw = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/owner-inventory.json'), 'utf8'));
+    assert.strictEqual(
+      fs.existsSync(path.join(ROOT_DIR, 'data/owner-inventory.json')),
+      false,
+      '仓库中不得保留个人预置库存 data/owner-inventory.json'
+    );
+
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/sample-inventory.json'), 'utf8'));
+    assert.strictEqual(raw.sample, true, '示例数据必须显式标记为虚构样例');
     const conv = convertLegacyChatgptBackup(raw, createEmptySnapshot(), sets);
     assert.ok(conv);
-    assert.strictEqual(conv.targetIds.length, 48);
-    assert.strictEqual(conv.stats.parts, 201);
+    assert.strictEqual(conv.targetIds.length, 2);
+    assert.strictEqual(conv.stats.parts, 4);
   });
 });

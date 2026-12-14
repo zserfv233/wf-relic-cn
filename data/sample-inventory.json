@@ -1,0 +1,28 @@
+{
+  "format": "wf-relic-cn-inventory",
+  "version": 1,
+  "sample": true,
+  "description": "虚构示例仓库（仅用于功能演示，不含任何个人数据）",
+  "inventory": {
+    "targets": [
+      "Braton Prime",
+      "Paris Prime"
+    ],
+    "parts": [
+      "braton_prime_blueprint",
+      "braton_prime_barrel",
+      "paris_prime_blueprint",
+      "paris_prime_string"
+    ],
+    "relics": [
+      "lith_b1"
+    ],
+    "counts": {
+      "braton_prime_blueprint": 1,
+      "braton_prime_barrel": 1,
+      "paris_prime_blueprint": 1,
+      "paris_prime_string": 2,
+      "lith_b1": 3
+    }
+  }
+}
