@@ -407,6 +407,13 @@ const elements = {
   btnAuthSaveSb: document.getElementById('btn-auth-save-sb'),
   btnAuthClearSb: document.getElementById('btn-auth-clear-sb'),
 
+  // Beginner Guide Modal
+  btnOpenGuideModal: document.getElementById('btn-open-guide-modal'),
+  guideModal: document.getElementById('guide-modal'),
+  guideModalCloseBtn: document.getElementById('guide-modal-close-btn'),
+  btnGuideGotoInventory: document.getElementById('btn-guide-goto-inventory'),
+  btnGuideOpenSync: document.getElementById('btn-guide-open-sync'),
+
   // Footer
   footerDataTime: document.getElementById('footer-data-time'),
   footerPriceTime: document.getElementById('footer-price-time'),
@@ -3626,6 +3633,44 @@ function openSearchCandidate(cand) {
   else openItemModal(id);
 }
 
+function openGuideModal() {
+  if (!elements.guideModal) return;
+  elements.guideModal.classList.add('active');
+}
+
+function closeGuideModal() {
+  if (!elements.guideModal) return;
+  elements.guideModal.classList.remove('active');
+}
+
+/**
+ * 加载仓库预置库存（通过 #load=owner 触发，不污染新访客默认空库存）
+ */
+async function loadOwnerWarehousePreset() {
+  try {
+    const res = await fetch('./data/owner-inventory.json');
+    if (!res.ok) throw new Error('未能读取预置仓库数据');
+    const raw = await res.json();
+    const converted = convertLegacyChatgptBackup(raw, state.inventorySnapshot, state.primeSetsCatalog);
+    if (!converted) throw new Error('预置仓库数据格式无效');
+
+    state.inventorySnapshot = localStore.saveSync(converted.snapshot);
+    localStore.save(converted.snapshot).catch(() => {});
+    if (converted.targetIds.length > 0) {
+      state.primePlanTargets = [...new Set([...converted.targetIds, ...state.primePlanTargets])];
+      savePrimePlanTargets();
+    }
+    if (supabaseClient?.isConnected()) supabaseClient.scheduleSync();
+    if (syncManager) syncManager.schedulePush();
+
+    refreshInventoryBadgesAndActiveUI();
+    switchView('inventory');
+    showToast(`✅ 已同步你的仓库：${converted.stats.targets} 套目标、${converted.stats.parts} 种 Prime 部件`, 'success', 4500);
+  } catch (err) {
+    showToast(err?.message || '同步仓库失败', 'error', 3600);
+  }
+}
+
 /**
  * URL Hash 路由处理
  */
@@ -3634,6 +3679,15 @@ function handleHashRouting() {
   if (!hash) return;
 
   const params = new URLSearchParams(hash);
+  if (params.get('load') === 'owner') {
+    loadOwnerWarehousePreset().finally(() => {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#view=inventory`);
+      } catch {}
+    });
+    return;
+  }
+
   const syncToken = params.get('sync') || extractQuickSyncToken(hash);
   if (syncToken) {
     applyQuickSyncInput(syncToken, { closeModalAfter: true }).finally(() => {
@@ -4468,6 +4522,31 @@ function setupEventListeners() {
     if (e.target === elements.detailModal) closeModal();
   });
 
+  // 使用指南弹窗事件
+  if (elements.btnOpenGuideModal) {
+    elements.btnOpenGuideModal.addEventListener('click', openGuideModal);
+  }
+  if (elements.guideModalCloseBtn) {
+    elements.guideModalCloseBtn.addEventListener('click', closeGuideModal);
+  }
+  if (elements.guideModal) {
+    elements.guideModal.addEventListener('click', (e) => {
+      if (e.target === elements.guideModal) closeGuideModal();
+    });
+  }
+  if (elements.btnGuideGotoInventory) {
+    elements.btnGuideGotoInventory.addEventListener('click', () => {
+      closeGuideModal();
+      switchView('inventory');
+    });
+  }
+  if (elements.btnGuideOpenSync) {
+    elements.btnGuideOpenSync.addEventListener('click', () => {
+      closeGuideModal();
+      openAuthModal();
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     // 全局 "/" 或 Ctrl+K / Cmd+K 聚焦搜索框
     const tag = document.activeElement?.tagName;
@@ -4480,7 +4559,9 @@ function setupEventListeners() {
     }
 
     if (e.key === 'Escape') {
-      if (elements.authModal?.classList.contains('active')) {
+      if (elements.guideModal?.classList.contains('active')) {
+        closeGuideModal();
+      } else if (elements.authModal?.classList.contains('active')) {
         closeAuthModal();
       } else if (elements.searchDropdown.classList.contains('active')) {
         elements.searchDropdown.classList.remove('active');

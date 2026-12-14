@@ -71,7 +71,10 @@
           <div id="search-dropdown" class="search-dropdown"></div>
         </div>
 
-        <!-- Simple Cross-Device Inventory Sync Pill -->
+        <!-- Beginner Guide Pill & Simple Cross-Device Inventory Sync Pill -->
+        <button type="button" id="btn-open-guide-modal" class="guide-pill-btn" title="30 秒看懂本网站怎么用与怎么同步手机">
+          使用指南
+        </button>
         <button type="button" id="header-sync-btn" class="sync-status-pill status-disconnected" title="手机与电脑一键同步库存，免注册">
           <span class="sync-dot" id="header-sync-dot"></span>
           <span id="header-sync-text">同步库存</span>
@@ -325,6 +328,38 @@
                 <button type="button" id="inv-quick-sync-btn" class="btn btn-xs btn-outline" style="display: none;">立即同步</button>
               </div>
               <div class="inv-kpi-sub" id="inv-kpi-sync-time">保存一次恢复码，电脑与手机即可共享同一份库存</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 0. Collapsible Beginner Quick-Start Guide -->
+      <details class="collapsible-module guide-module" id="inv-guide-module" data-collapse-key="inv-guide">
+        <summary class="module-summary">
+          <div class="module-summary-left">
+            <span class="module-chevron" aria-hidden="true"></span>
+            <span class="section-accent-bar"></span>
+            <span class="module-title">新手使用指南 · 30 秒上手</span>
+          </div>
+          <span class="module-summary-hint">点击展开：查价 / 录库存 / 同步手机一步看懂</span>
+        </summary>
+        <div class="module-body">
+          <div class="guide-grid">
+            <div class="guide-step-card">
+              <div class="guide-step-head"><span class="guide-step-badge">1</span><strong>查遗物、价格与图鉴</strong></div>
+              <p>顶部搜索框支持<strong>中文、英文、拼音和首字母</strong>（按 <kbd>/</kbd> 快速聚焦）。点任意遗物、赋能、紫卡或 MOD 卡片，可看 4 档精炼期望、市场价、游戏原版卡面与中文说明。</p>
+            </div>
+            <div class="guide-step-card">
+              <div class="guide-step-head"><span class="guide-step-badge">2</span><strong>盯「今日情报」转盘</strong></div>
+              <p>点顶部「<strong>今日情报</strong>」，实时查看地球、希图斯、奥布山谷、魔胎之境、双衍王境、扎里曼周期转盘，以及虚空商人（奸商）到/离站倒计时、终幕/信条效价和虚空裂缝。</p>
+            </div>
+            <div class="guide-step-card">
+              <div class="guide-step-head"><span class="guide-step-badge">3</span><strong>管理 Prime 收集进度</strong></div>
+              <p>直接点部件里的数字改库存，或在下方<strong>粘贴游戏仓库截图</strong>自动识别。点装备右上角按钮可切换<strong>收集 → 已制作 → 已满级 → 已获得段位</strong>，已做装备不再算缺件。</p>
+            </div>
+            <div class="guide-step-card">
+              <div class="guide-step-head"><span class="guide-step-badge">4</span><strong>电脑 / 手机免注册同步</strong></div>
+              <p>数据默认存在本机，无需注册。想在手机看时，点右上角「<strong>同步库存</strong>」→「<strong>一键复制同步链接</strong>」发到微信/QQ，<strong>手机点开链接自动合并全部库存</strong>！</p>
             </div>
           </div>
         </div>
@@ -915,6 +950,46 @@
             </details>
           </div>
         </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beginner Quick-Start Guide Modal -->
+  <div id="guide-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-content guide-modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="guide-modal-title" class="auth-modal-title">新手使用指南 · 30 秒上手</h2>
+          <p class="auth-modal-sub">免注册直接用 · 本机自动防丢 · 电脑与手机一条链接互传库存</p>
+        </div>
+        <button id="guide-modal-close-btn" class="modal-close-btn" type="button" aria-label="关闭使用指南">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-grid">
+          <div class="guide-step-card">
+            <div class="guide-step-head"><span class="guide-step-badge">1</span><strong>怎么查遗物、价格和 MOD？</strong></div>
+            <p>直接用顶部搜索框（支持<strong>中文 / 英文 / 拼音 / 首字母</strong>，如搜 <code>sr</code> 找侍刃、<code>hja1</code> 找后纪 A1）。点任意卡片可查看 4 档精炼期望、Warframe.Market 实时参考价、游戏原版卡面与中文属性说明。</p>
+          </div>
+          <div class="guide-step-card">
+            <div class="guide-step-head"><span class="guide-step-badge">2</span><strong>怎么看「今日情报」实时轮换？</strong></div>
+            <p>点顶部「<strong>今日情报</strong>」，用环形转盘直观查看 6 大平原/王境周期还有多久切换、虚空商人还有多久到达或离开、本周终幕与信条武器效价，以及当前虚空裂缝与入侵任务。</p>
+          </div>
+          <div class="guide-step-card">
+            <div class="guide-step-head"><span class="guide-step-badge">3</span><strong>怎么录入仓库和追踪 Prime 缺件？</strong></div>
+            <p>切到「<strong>我的库存</strong>」：可以直接点 Prime 部件里的数字修改拥有数量（支持 <code>1/2</code> 双部件配方），也可以在下方直接 <kbd>Ctrl+V</kbd> <strong>粘贴游戏仓库截图</strong>自动识别。点装备状态按钮可切<strong>收集 → 已制作 → 已满级 → 已获得段位</strong>，下方会自动生成「缺件对应遗物」和开核桃用的「裂缝结算小抄」。</p>
+          </div>
+          <div class="guide-step-card">
+            <div class="guide-step-head"><span class="guide-step-badge">4</span><strong>怎么把电脑库存同步到手机？</strong></div>
+            <p><strong>不用注册账号、不用配任何服务器！</strong>点右上角「<strong>同步库存</strong>」→「<strong>一键复制同步链接</strong>」，把链接发到微信或 QQ 给自己，在手机上点开链接就会自动合并全部库存并进入库存页。也可以随时点「导出 JSON」留一份本地备份。</p>
+          </div>
+        </div>
+        <div class="guide-tips-bar">
+          <span>💡 小技巧：页面每个大模块都能点击标题栏折叠收起，手机浏览更清爽；点「全部折叠 / 全部展开」可一键整理版面。</span>
+          <div class="guide-tips-actions">
+            <button type="button" id="btn-guide-goto-inventory" class="btn btn-sm btn-gold">去我的库存</button>
+            <button type="button" id="btn-guide-open-sync" class="btn btn-sm btn-cyan">打开同步窗口</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

@@ -128,6 +128,34 @@ export function getRequiredPartCount(itemKey = '', explicitRequired = null) {
 export function buildPrimeSetsCatalog(items = {}) {
   const mergedItems = { ...(items || {}) };
 
+  // 补充非遗物掉落的额外 Prime 装备配方（加拉亚 Prime / 杀格 Prime）
+  const EXTRA_PRIME_RECIPES = [
+    ['Galariak', '加拉亚', [['blade', 'Blade', '刀刃'], ['handle', 'Handle', '握柄']]],
+    ['Sagek', '杀格', [['receiver', 'Receiver', '枪机'], ['barrel', 'Barrel', '枪管']]]
+  ];
+  for (const [base, zh, comps] of EXTRA_PRIME_RECIPES) {
+    const bpKey = `${base.toLowerCase()}_prime_blueprint`;
+    if (!mergedItems[bpKey]) {
+      mergedItems[bpKey] = {
+        name: `${base} Prime Blueprint`,
+        zhName: `${zh} Prime 蓝图`,
+        marketSlug: bpKey,
+        relics: []
+      };
+    }
+    for (const [ck, cEn, cZh] of comps) {
+      const k = `${base.toLowerCase()}_prime_${ck}`;
+      if (!mergedItems[k]) {
+        mergedItems[k] = {
+          name: `${base} Prime ${cEn}`,
+          zhName: `${zh} Prime ${cZh}`,
+          marketSlug: k,
+          relics: []
+        };
+      }
+    }
+  }
+
   // 补充 4 种双持手枪所需的 2 把单枪成品条目
   for (const [base, zh] of DUAL_PISTOL_RECIPES) {
     const dualEn = `Ak${base.toLowerCase()} Prime`;
