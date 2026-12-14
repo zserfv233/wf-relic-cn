@@ -68,6 +68,8 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -4603,4 +4605,76 @@ img.coin {
   gap: 0.5rem;
   flex-wrap: wrap;
   margin-top: 0.25rem;
+}
+
+
+/* ==========================================================================
+   iOS Safari & Mobile Viewport Polish (375px - 640px)
+   ========================================================================== */
+input[type="search"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+select,
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    position: relative;
+  }
+  .header-shell {
+    gap: 0.45rem;
+    padding-block: 0.55rem;
+  }
+  .brand-subtitle {
+    display: none;
+  }
+  .main-nav {
+    gap: 0.1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .main-nav .nav-tab-btn {
+    height: 38px;
+    padding: 0 0.58rem;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+  }
+  .header-right {
+    gap: 0.45rem;
+  }
+  .search-input,
+  .inline-filter-input,
+  .input-control,
+  .select-control {
+    font-size: 16px; /* 防止 iOS Safari 聚焦输入框自动放大页面 */
+  }
+  .search-input {
+    padding: 0.46rem 2rem 0.46rem 2.1rem;
+  }
+  .search-shortcut-hint {
+    display: none;
+  }
+  .sync-status-pill {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .cycle-card {
+    padding: 0.8rem 0.85rem;
+    gap: 0.75rem;
+  }
+  .dial-widget.dial-md {
+    --dial-size: 78px;
+  }
+  .live-hero-bar {
+    padding: 0.85rem;
+  }
+  .live-hero-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
