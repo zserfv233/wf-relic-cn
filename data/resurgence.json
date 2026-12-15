@@ -1,7 +1,56 @@
 {
-  "updatedAt": "2026-12-14T09:04:10.962Z",
+  "updatedAt": "2026-12-15T01:48:54.358Z",
   "varziaExpiry": "2027-01-07T19:20:00.000Z",
+  "baroExpiry": "2026-12-27T14:00:00.000Z",
   "baroActive": false,
+  "sources": {
+    "varzia": {
+      "status": "ok",
+      "updatedAt": "2026-12-15T01:48:54.358Z",
+      "expiry": "2027-01-07T19:20:00.000Z",
+      "count": 6,
+      "relics": {
+        "lith_s20": {
+          "label": "瓦奇娅重生可换",
+          "source": "varzia",
+          "costText": "1 阿耶精华"
+        },
+        "meso_e8": {
+          "label": "瓦奇娅重生可换",
+          "source": "varzia",
+          "costText": "1 阿耶精华"
+        },
+        "neo_n25": {
+          "label": "瓦奇娅重生可换",
+          "source": "varzia",
+          "costText": "1 阿耶精华"
+        },
+        "neo_h5": {
+          "label": "瓦奇娅重生可换",
+          "source": "varzia",
+          "costText": "1 阿耶精华"
+        },
+        "axi_b10": {
+          "label": "瓦奇娅重生可换",
+          "source": "varzia",
+          "costText": "1 阿耶精华"
+        },
+        "axi_n14": {
+          "label": "瓦奇娅重生可换",
+          "source": "varzia",
+          "costText": "1 阿耶精华"
+        }
+      }
+    },
+    "baro": {
+      "status": "ok",
+      "active": false,
+      "updatedAt": "2026-12-15T01:48:54.358Z",
+      "expiry": "2026-12-27T14:00:00.000Z",
+      "count": 0,
+      "relics": {}
+    }
+  },
   "relics": {
     "lith_s20": {
       "label": "瓦奇娅重生可换",
