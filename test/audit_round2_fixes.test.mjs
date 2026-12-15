@@ -29,7 +29,7 @@ import {
   applyLiveSourceResult,
   getActiveVendorRelicsMap
 } from '../js/lib/vendor-store.js';
-import { filterSources } from '../js/lib/sources.js';
+import { filterSources, renderDropSourcesGrouped } from '../js/lib/sources.js';
 import workerHandler from '../workers/inventory-sync/src/worker.mjs';
 
 const ROOT = process.cwd();
@@ -538,5 +538,30 @@ describe('终幕武器与信条武器效价实时解析 (/api/valence + fetch-va
     } finally {
       globalThis.fetch = prevFetch;
     }
+  });
+});
+
+describe('敌人掉落中文名与出没地点展示 (Summoner\'s Wrath 等)', () => {
+  it('Summoner\'s Wrath 掉落敌人显示官方中文名（炽蛇军根除者/守卫者）与出没地点（霍瓦尼亚 1999）', () => {
+    const sources = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sources.json'), 'utf8'));
+    const mods = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/mods.json'), 'utf8'));
+    const sw = mods.find(m => m.slug === 'summoners_wrath');
+    assert.ok(sw && Array.isArray(sw.dropSources) && sw.dropSources.length >= 2);
+
+    const html = renderDropSourcesGrouped(sw.dropSources, {
+      itemType: 'mod',
+      showRotation: true,
+      sources
+    });
+    assert.match(html, /炽蛇军根除者/);
+    assert.match(html, /炽蛇军守卫者/);
+    assert.match(html, /Scaldra Eradicator/);
+    assert.match(html, /霍瓦尼亚 \(1999\)/);
+
+    const enemies = sources.filter(s => s.type === 'enemy');
+    const withZh = enemies.filter(e => /[\u4e00-\u9fff]/.test(e.enemyNameZh || ''));
+    const withLoc = enemies.filter(e => Boolean(e.enemyLocationZh));
+    assert.ok(withZh.length > 850, `敌人中文覆盖数应 > 850，实际 ${withZh.length}/${enemies.length}`);
+    assert.equal(withLoc.length, enemies.length, '所有敌人来源均需有出没地点提示');
   });
 });

@@ -2385,6 +2385,7 @@ function renderSourcesView() {
           <div class="market-cell-title">
             <span class="relic-zh-name">${escapeHtml(src.nameZh || src.nameEn)}</span>
             <span class="relic-en-name">${escapeHtml(src.nameEn)}</span>
+            ${src.enemyLocationZh ? `<div class="source-location-line">📍 ${escapeHtml(src.enemyLocationZh)}</div>` : ''}
           </div>
           <div><span class="badge ${badgeClass}">${typeLabel}</span></div>
           <div class="col-num plat-strong">${sellExpStr}</div>
@@ -2447,6 +2448,7 @@ function renderSourcesView() {
             <div class="relic-title-area">
               <span class="relic-zh-name">${escapeHtml(src.nameZh || src.nameEn)}</span>
               <span class="relic-en-name">${escapeHtml(src.nameEn)}</span>
+              ${src.enemyLocationZh ? `<div class="source-location-line">📍 ${escapeHtml(src.enemyLocationZh)}</div>` : ''}
             </div>
             <span class="badge ${badgeClass}">
               ${typeLabel}
@@ -3638,10 +3640,11 @@ export function openSourceModal(sourceId) {
   elements.modalHeaderContent.innerHTML = `
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
       <h2 style="font-size: 1.3rem; color: var(--gold-light);">${escapeHtml(src.nameZh || src.nameEn)}</h2>
+      ${isEnemy && src.enemyName && src.enemyNameZh && src.enemyNameZh !== src.enemyName ? `<span style="color: var(--text-muted); font-size: 0.92rem;">(${escapeHtml(src.enemyName)})</span>` : ''}
       ${src.isPvp ? '<span class="badge badge-pvp">PvP</span>' : ''}
     </div>
     <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
-      类型: ${formatSourceType(src.type, src.isPvp)} · ${src.planetZh ? `星球: ${src.planetZh}` : ''} ${isEnemy ? `· Mod 基础掉率: ${src.enemyModDropChance}%` : ''}
+      类型: ${formatSourceType(src.type, src.isPvp)}${src.planetZh ? ` · 星球: ${escapeHtml(src.planetZh)}` : ''}${isEnemy && src.enemyLocationZh ? ` · <span style="color: var(--teal-light);">📍 出没地点: ${escapeHtml(src.enemyLocationZh)}</span>` : ''}${isEnemy ? ` · Mod 基础掉率: ${src.enemyModDropChance}%` : ''}
     </div>
   `;
 

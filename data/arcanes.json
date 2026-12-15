@@ -45,7 +45,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       }
     ]
   },
@@ -185,14 +187,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_teralyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Teralyst",
         "nameZh": "敌人: 夜灵兆力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -203,7 +207,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -388,14 +394,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_hydrolyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Hydrolyst",
         "nameZh": "敌人: 夜灵水力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystRainAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -406,7 +414,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -564,14 +574,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_hydrolyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Hydrolyst",
         "nameZh": "敌人: 夜灵水力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystRainAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -582,7 +594,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -722,14 +736,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_teralyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Teralyst",
         "nameZh": "敌人: 夜灵兆力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -740,7 +756,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -898,7 +916,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -1108,14 +1128,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_hydrolyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Hydrolyst",
         "nameZh": "敌人: 夜灵水力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystRainAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -1126,7 +1148,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -1212,7 +1236,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -1369,14 +1395,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_teralyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Teralyst",
         "nameZh": "敌人: 夜灵兆力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -1387,7 +1415,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -1473,7 +1503,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       }
     ]
   },
@@ -1595,14 +1627,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -1613,7 +1647,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -1770,14 +1806,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_teralyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Teralyst",
         "nameZh": "敌人: 夜灵兆力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -1788,7 +1826,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -1946,7 +1986,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -2086,14 +2128,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -2104,7 +2148,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -2262,14 +2308,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -2280,7 +2328,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -2420,7 +2470,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -2605,7 +2657,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -2704,7 +2758,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       }
     ]
   },
@@ -2987,14 +3043,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_teralyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Teralyst",
         "nameZh": "敌人: 夜灵兆力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -3005,7 +3063,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -3145,14 +3205,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -3163,7 +3225,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -3509,14 +3573,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -3527,7 +3593,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -3680,7 +3748,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -3855,14 +3925,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_teralyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Teralyst",
         "nameZh": "敌人: 夜灵兆力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -3873,7 +3945,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -4821,14 +4895,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -4839,7 +4915,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -4979,14 +5057,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_hydrolyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Hydrolyst",
         "nameZh": "敌人: 夜灵水力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystRainAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -4997,7 +5077,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -5172,14 +5254,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_teralyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Teralyst",
         "nameZh": "敌人: 夜灵兆力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -5190,7 +5274,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -5330,14 +5416,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -5348,7 +5436,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -6895,14 +6985,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_hydrolyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Hydrolyst",
         "nameZh": "敌人: 夜灵水力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystRainAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -6913,7 +7005,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -7053,14 +7147,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_gantulyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Gantulyst",
         "nameZh": "敌人: 夜灵巨力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -7071,7 +7167,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_duviri_static_undercroft_portal",
@@ -7229,14 +7327,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "enemy_eidolon_hydrolyst_2",
         "sourceType": "enemy",
         "nameEn": "Enemy: Eidolon Hydrolyst",
         "nameZh": "敌人: 夜灵水力使",
-        "zhSource": "composed:enemy:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystRainAFItem",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -7247,7 +7347,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+        "factionZh": "Sentient"
       },
       {
         "sourceId": "source_transient_the_descendia_infernum_20_triple_arcane_rewards",
@@ -7310,7 +7412,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_angst_level_0_100",
@@ -7328,7 +7432,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_torment_level_0_100",
@@ -7346,7 +7452,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_violence_level_0_100",
@@ -7364,7 +7472,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_malice_level_0_100",
@@ -7382,7 +7492,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_mania_level_0_100",
@@ -7400,7 +7512,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       }
     ]
   },
@@ -7432,7 +7546,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_angst_level_0_100",
@@ -7450,7 +7566,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_torment_level_0_100",
@@ -7468,7 +7586,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_violence_level_0_100",
@@ -7486,7 +7606,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_malice_level_0_100",
@@ -7504,7 +7626,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_mania_level_0_100",
@@ -7522,7 +7646,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       }
     ]
   },
@@ -7554,7 +7680,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_angst_level_0_100",
@@ -7572,7 +7700,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_torment_level_0_100",
@@ -7590,7 +7720,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_violence_level_0_100",
@@ -7608,7 +7740,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_malice_level_0_100",
@@ -7626,7 +7760,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_mania_level_0_100",
@@ -7644,7 +7780,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       }
     ]
   },
@@ -7676,7 +7814,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_angst_level_0_100",
@@ -7694,7 +7834,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_torment_level_0_100",
@@ -7712,7 +7854,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_violence_level_0_100",
@@ -7730,7 +7874,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_malice_level_0_100",
@@ -7748,7 +7894,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_mania_level_0_100",
@@ -7766,7 +7914,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       }
     ]
   },
@@ -7798,7 +7948,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_angst_level_0_100",
@@ -7816,7 +7968,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_torment_level_0_100",
@@ -7834,7 +7988,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_violence_level_0_100",
@@ -7852,7 +8008,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_malice_level_0_100",
@@ -7870,7 +8028,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_mania_level_0_100",
@@ -7888,7 +8048,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       }
     ]
   },
@@ -7920,7 +8082,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_angst_level_0_100",
@@ -7938,7 +8102,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_torment_level_0_100",
@@ -7956,7 +8122,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_violence_level_0_100",
@@ -7974,7 +8142,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_malice_level_0_100",
@@ -7992,7 +8162,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       },
       {
         "sourceId": "enemy_mania_level_0_100",
@@ -8010,7 +8182,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "钢铁之路任务（侍僧随机入侵）",
+        "factionZh": "侍僧"
       }
     ]
   },
@@ -8031,7 +8205,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8042,14 +8216,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8060,14 +8236,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8078,14 +8256,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8096,7 +8276,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8117,7 +8299,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8128,14 +8310,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8146,14 +8330,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8164,14 +8350,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8182,7 +8370,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8203,7 +8393,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8214,14 +8404,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8232,14 +8424,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8250,14 +8444,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8268,7 +8464,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8289,7 +8487,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8300,14 +8498,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8318,14 +8518,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8336,14 +8538,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8354,7 +8558,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8375,7 +8581,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8386,14 +8592,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8404,14 +8612,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8422,14 +8632,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8440,7 +8652,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8461,7 +8675,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8472,14 +8686,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8490,14 +8706,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8508,14 +8726,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8526,7 +8746,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8547,7 +8769,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8558,14 +8780,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8576,14 +8800,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8594,14 +8820,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8612,7 +8840,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8633,7 +8863,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8644,14 +8874,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8662,14 +8894,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8680,14 +8914,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8698,7 +8934,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8719,7 +8957,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8730,14 +8968,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8748,14 +8988,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8766,14 +9008,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8784,7 +9028,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8805,7 +9051,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8816,14 +9062,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8834,14 +9082,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8852,14 +9102,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8870,7 +9122,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8891,7 +9145,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8902,14 +9156,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8920,14 +9176,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8938,14 +9196,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8956,7 +9216,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -8977,7 +9239,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -8988,14 +9250,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9006,14 +9270,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9024,14 +9290,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9042,7 +9310,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -9063,7 +9333,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9074,14 +9344,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9092,14 +9364,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9110,14 +9384,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9128,7 +9404,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -9149,7 +9427,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9160,14 +9438,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9178,14 +9458,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9196,14 +9478,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9214,7 +9498,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -9235,7 +9521,7 @@
         "sourceType": "enemy",
         "nameEn": "Enemy: Void Angel",
         "nameZh": "敌人: 虚空天使",
-        "zhSource": "composed:enemy:de_export:ExportFlavour_zh:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidAngelBaro",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9246,14 +9532,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_ravenous_void_angel",
         "sourceType": "enemy",
         "nameEn": "Enemy: Ravenous Void Angel",
-        "nameZh": "敌人: Ravenous Void Angel",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 贪婪虚空天使",
+        "zhSource": "composed:enemy:curated_enemy_zh",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9264,14 +9552,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+        "factionZh": "虚空"
       },
       {
         "sourceId": "enemy_thrax_centurion",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Centurion",
-        "nameZh": "敌人: Thrax Centurion",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂百夫长",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9282,14 +9572,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       },
       {
         "sourceId": "enemy_thrax_legatus",
         "sourceType": "enemy",
         "nameEn": "Enemy: Thrax Legatus",
-        "nameZh": "敌人: Thrax Legatus",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 凶魂副将",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -9300,7 +9592,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+        "factionZh": "双衍王境"
       }
     ]
   },
@@ -11879,8 +12173,8 @@
         "sourceId": "enemy_mocking_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Mocking Whisper",
-        "nameZh": "敌人: Mocking Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 嘲讽低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -11891,14 +12185,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       },
       {
         "sourceId": "enemy_scathing_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scathing Whisper",
-        "nameZh": "敌人: Scathing Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 尖刻低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -11909,7 +12205,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       }
     ]
   },
@@ -11929,8 +12227,8 @@
         "sourceId": "enemy_mocking_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Mocking Whisper",
-        "nameZh": "敌人: Mocking Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 嘲讽低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -11941,14 +12239,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       },
       {
         "sourceId": "enemy_scathing_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scathing Whisper",
-        "nameZh": "敌人: Scathing Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 尖刻低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -11959,7 +12259,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       }
     ]
   },
@@ -12047,8 +12349,8 @@
         "sourceId": "enemy_mocking_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Mocking Whisper",
-        "nameZh": "敌人: Mocking Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 嘲讽低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12059,14 +12361,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       },
       {
         "sourceId": "enemy_scathing_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scathing Whisper",
-        "nameZh": "敌人: Scathing Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 尖刻低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12077,7 +12381,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       }
     ]
   },
@@ -12097,8 +12403,8 @@
         "sourceId": "enemy_mocking_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Mocking Whisper",
-        "nameZh": "敌人: Mocking Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 嘲讽低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12109,14 +12415,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       },
       {
         "sourceId": "enemy_scathing_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scathing Whisper",
-        "nameZh": "敌人: Scathing Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 尖刻低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12127,7 +12435,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       }
     ]
   },
@@ -12147,8 +12457,8 @@
         "sourceId": "enemy_mocking_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Mocking Whisper",
-        "nameZh": "敌人: Mocking Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 嘲讽低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12159,14 +12469,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       },
       {
         "sourceId": "enemy_scathing_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scathing Whisper",
-        "nameZh": "敌人: Scathing Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 尖刻低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12177,7 +12489,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       }
     ]
   },
@@ -12265,8 +12579,8 @@
         "sourceId": "enemy_mocking_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Mocking Whisper",
-        "nameZh": "敌人: Mocking Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 嘲讽低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12277,14 +12591,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       },
       {
         "sourceId": "enemy_scathing_whisper",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scathing Whisper",
-        "nameZh": "敌人: Scathing Whisper",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 尖刻低语",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12295,7 +12611,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+        "factionZh": "低语者"
       }
     ]
   },
@@ -12327,7 +12645,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_sister_of_parvos_ascension_mode",
@@ -12345,7 +12665,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       }
     ]
   },
@@ -12377,7 +12699,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_sister_of_parvos_ascension_mode",
@@ -12395,7 +12719,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       }
     ]
   },
@@ -12427,7 +12753,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_sister_of_parvos_ascension_mode",
@@ -12445,7 +12773,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       }
     ]
   },
@@ -12477,7 +12807,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_sister_of_parvos_ascension_mode",
@@ -12495,7 +12827,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       },
       {
         "sourceId": "source_transient_nokko_critter_liberation_rewards_b",
@@ -12743,7 +13077,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_sister_of_parvos_ascension_mode",
@@ -12761,7 +13097,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "星图 / 特别任务敌人",
+        "factionZh": null
       }
     ]
   },
@@ -12835,8 +13173,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12847,14 +13185,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12865,14 +13205,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12883,7 +13225,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -12957,8 +13301,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12969,14 +13313,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -12987,14 +13333,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13005,7 +13353,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -13079,8 +13429,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13091,14 +13441,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13109,14 +13461,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13127,7 +13481,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -13201,8 +13557,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13213,14 +13569,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13231,14 +13589,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13249,7 +13609,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -13323,8 +13685,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13335,14 +13697,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13353,14 +13717,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13371,7 +13737,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -13445,8 +13813,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13457,14 +13825,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13475,14 +13845,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13493,7 +13865,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -13567,8 +13941,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13579,14 +13953,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13597,14 +13973,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13615,7 +13993,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -13689,8 +14069,8 @@
         "sourceId": "enemy_scaldra_screamer",
         "sourceType": "enemy",
         "nameEn": "Enemy: Scaldra Screamer",
-        "nameZh": "敌人: Scaldra Screamer",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: 炽蛇军尖啸者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13701,14 +14081,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_efervon_tank",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Efervon Tank",
-        "nameZh": "敌人: H-09 Efervon Tank",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 艾弗旺坦克",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13719,14 +14101,16 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+        "factionZh": "炽蛇军"
       },
       {
         "sourceId": "enemy_h_09_apex",
         "sourceType": "enemy",
         "nameEn": "Enemy: H-09 Apex",
-        "nameZh": "敌人: H-09 Apex",
-        "zhSource": "en_fallback",
+        "nameZh": "敌人: H-09 王者",
+        "zhSource": "composed:enemy:de_public_export",
         "rotation": null,
         "stage": null,
         "bountyLevel": null,
@@ -13737,7 +14121,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+        "factionZh": "炽蛇军"
       }
     ]
   },
@@ -15891,7 +16277,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_vekk_level_0_100",
@@ -15909,7 +16297,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_skoth_level_0_100",
@@ -15927,7 +16317,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_ruuv_level_0_100",
@@ -15945,7 +16337,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_sten_level_0_100",
@@ -15963,7 +16357,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       }
     ]
   },
@@ -15995,7 +16391,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_vekk_level_0_100",
@@ -16013,7 +16411,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_skoth_level_0_100",
@@ -16031,7 +16431,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_ruuv_level_0_100",
@@ -16049,7 +16451,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_sten_level_0_100",
@@ -16067,7 +16471,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       }
     ]
   },
@@ -16099,7 +16505,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_vekk_level_0_100",
@@ -16117,7 +16525,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_skoth_level_0_100",
@@ -16135,7 +16545,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_ruuv_level_0_100",
@@ -16153,7 +16565,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_sten_level_0_100",
@@ -16171,7 +16585,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       }
     ]
   },
@@ -16203,7 +16619,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_vekk_level_0_100",
@@ -16221,7 +16639,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_skoth_level_0_100",
@@ -16239,7 +16659,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_ruuv_level_0_100",
@@ -16257,7 +16679,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_sten_level_0_100",
@@ -16275,7 +16699,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       }
     ]
   },
@@ -16307,7 +16733,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_vekk_level_0_100",
@@ -16325,7 +16753,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_skoth_level_0_100",
@@ -16343,7 +16773,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_ruuv_level_0_100",
@@ -16361,7 +16793,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       },
       {
         "sourceId": "enemy_hokra_sten_level_0_100",
@@ -16379,7 +16813,9 @@
         "historicalEvent": false,
         "eventGroup": null,
         "officialNoticeUrl": null,
-        "isPvp": false
+        "isPvp": false,
+        "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+        "factionZh": null
       }
     ]
   }

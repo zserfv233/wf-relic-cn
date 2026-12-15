@@ -1799,6 +1799,20 @@ code {
   background: rgba(255, 255, 255, 0.025);
 }
 
+.source-en-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 0.2rem;
+}
+
+.source-location-line {
+  margin-top: 0.24rem;
+  font-size: 0.76rem;
+  color: var(--teal-light);
+  line-height: 1.35;
+}
+
 .item-link {
   font-weight: 600;
   color: var(--text-primary);

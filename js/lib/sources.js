@@ -151,18 +151,38 @@ export function renderDropSourcesGrouped(dropSources = [], {
   const colCount = showRotation ? 4 : 3;
 
   const renderRow = (s, isHist = false, isUnk = false) => {
+    const mainSrc = sourceById.get(s.sourceId);
     let compChance = `${s.chance}%`;
     if (s.enemyModDropChance) {
       const comp = ((s.enemyModDropChance / 100) * (s.chance / 100) * 100).toFixed(4);
       compChance = `${s.chance}% × ${s.enemyModDropChance}% = <strong>${comp}%</strong>`;
     }
 
-    const nameText = escapeHtml(s.nameZh || s.nameEn || s.sourceId || '未知来源');
+    const resolvedNameZh = s.nameZh || mainSrc?.nameZh || '';
+    const resolvedNameEn = s.nameEn || mainSrc?.nameEn || '';
+    const nameText = escapeHtml(resolvedNameZh || resolvedNameEn || s.sourceId || '未知来源');
+    const enSubRaw = (s.sourceType === 'enemy' && resolvedNameEn)
+      ? resolvedNameEn.replace(/^Enemy:\s*/i, '').trim()
+      : '';
+    const showEnSub = Boolean(
+      enSubRaw &&
+      resolvedNameZh &&
+      /[\u4e00-\u9fff]/.test(resolvedNameZh.replace(/^敌人[：:]\s*/, '')) &&
+      !resolvedNameZh.toLowerCase().includes(enSubRaw.toLowerCase())
+    );
+    const locationZh = s.locationZh || mainSrc?.enemyLocationZh || '';
+
     let nameHtml = `<a class="source-link" data-source-id="${escapeHtml(s.sourceId)}" style="cursor: pointer; text-decoration: underline; color: var(--text-primary);"><strong>${nameText}</strong></a>`;
+    if (showEnSub) {
+      nameHtml += ` <span class="source-en-sub">(${escapeHtml(enSubRaw)})</span>`;
+    }
     if (isHist) {
       nameHtml += ` <span class="badge badge-historical" style="margin-left: 0.35rem; font-size: 0.72rem; padding: 0.1rem 0.35rem; border-radius: 3px; background: rgba(234, 179, 8, 0.2); color: var(--gold-light); border: 1px solid rgba(234, 179, 8, 0.4);">历史活动</span>`;
     } else if (isUnk) {
       nameHtml += ` <span class="badge badge-unconfirmed" style="margin-left: 0.35rem; font-size: 0.72rem; padding: 0.1rem 0.35rem; border-radius: 3px; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);">来源状态未确认</span>`;
+    }
+    if (locationZh) {
+      nameHtml += `<div class="source-location-line">📍 ${escapeHtml(locationZh)}</div>`;
     }
 
     const rotTd = showRotation ? `<td>${s.rotation ? `轮次 ${s.rotation}` : '-'}</td>` : '';

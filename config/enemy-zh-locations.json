@@ -1,0 +1,5651 @@
+{
+  "_meta": {
+    "source": "https://browse.wf/warframe-public-export-plus/ExportEnemies.json",
+    "generatedAt": "2026-12-15T11:54:03.069Z",
+    "totalEnemies": 940,
+    "chineseMatched": 831,
+    "locationMatched": 940
+  },
+  "enemies": {
+    "002-Er": {
+      "nameZh": "002-ER",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Aerial Commander": {
+      "nameZh": "空中指挥官",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Aerolyst": {
+      "nameZh": "空飞使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Alad V": {
+      "nameZh": "阿拉德 V",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · Themisto 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Alliance Clotholyst": {
+      "nameZh": "Alliance Clotholyst",
+      "factionZh": "",
+      "locationZh": "月球 / 面纱比邻星 / 塔乌（Sentient）",
+      "zhSource": "en_fallback"
+    },
+    "Amalgam Alkonost": {
+      "nameZh": "并合翠莺",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Arca Heqet": {
+      "nameZh": "并合弧电灵蛙",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Arca Kucumatz": {
+      "nameZh": "并合弧电羽蛇",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Cinder Machinist": {
+      "nameZh": "并合熔渣机械师",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Heqet": {
+      "nameZh": "并合灵蛙",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Kucumatz": {
+      "nameZh": "并合羽蛇",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Machinist": {
+      "nameZh": "并合机械师",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Moa": {
+      "nameZh": "并合恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Osprey": {
+      "nameZh": "并合鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Phase Moa": {
+      "nameZh": "并合相位恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Satyr": {
+      "nameZh": "并合半羊兽",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Amalgam Swarm Satyr": {
+      "nameZh": "并合群集半羊兽",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Ambulas": {
+      "nameZh": "智踱恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "冥王星 · Hades 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Arcus": {
+      "nameZh": "自由派弓箭士",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Arcus Lustratus": {
+      "nameZh": "自由派弓箭光肃官",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Capsarii": {
+      "nameZh": "自由派医疗兵",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Gladius": {
+      "nameZh": "自由派剑士",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Grineer Lancer": {
+      "nameZh": "自由派 Grineer 枪兵",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Grineer Trapper": {
+      "nameZh": "自由派 Grineer 捕猎者",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Libritor": {
+      "nameZh": "自由派解放者",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Anarch Tenebra": {
+      "nameZh": "自由派暗杀兵",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Ancient Disruptor": {
+      "nameZh": "远古干扰者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Ancient Healer": {
+      "nameZh": "远古治愈者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Ancient Infested": {
+      "nameZh": "远古感染者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Ancient Maggot": {
+      "nameZh": "Ancient Maggot",
+      "factionZh": "",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "en_fallback"
+    },
+    "Ancient Molted Cask": {
+      "nameZh": "远古虚蜕木桶",
+      "factionZh": "",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export_dict"
+    },
+    "Ancient Mutalist": {
+      "nameZh": "Ancient Mutalist",
+      "factionZh": "",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "en_fallback"
+    },
+    "Ancient Protector": {
+      "nameZh": "远古守护者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Ancient Thumper": {
+      "nameZh": "远古轰击",
+      "factionZh": "",
+      "locationZh": "Grineer 星图 / 九重天节点",
+      "zhSource": "composed:de_public_export_dict"
+    },
+    "Ancient Undying Flyer": {
+      "nameZh": "Ancient Undying Flyer",
+      "factionZh": "",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "en_fallback"
+    },
+    "Angst (Level 0 - 100)": {
+      "nameZh": "焦虑 (等级 0 - 100)",
+      "factionZh": "侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "composed:acolyte:wfcd_worldstate:languages:/lotus/language/game/burstcasteracolyte"
+    },
+    "Anti Moa": {
+      "nameZh": "逆进恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Anu Brachiolyst": {
+      "nameZh": "安努 狂战使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Anu Mantalyst": {
+      "nameZh": "安努 劫持使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Anu Pyrolyst": {
+      "nameZh": "安努 烈焰使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Anu Symbilyst": {
+      "nameZh": "安努 共生使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Apex Membroid": {
+      "nameZh": "Apex Membroid",
+      "factionZh": "",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "en_fallback"
+    },
+    "Arbitration Shield Drone": {
+      "nameZh": "仲裁者神盾无人机",
+      "factionZh": "仲裁者",
+      "locationZh": "仲裁任务",
+      "zhSource": "de_public_export"
+    },
+    "Arcane Boiler": {
+      "nameZh": "秘奥痈裂者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Archimedean Itzam": {
+      "nameZh": "阿基米德·伊扎姆",
+      "factionZh": "Orokin",
+      "locationZh": "塔乌星系（Tau）",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Arid Butcher": {
+      "nameZh": "沙漠屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Arid Eviscerator": {
+      "nameZh": "沙漠开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Arid Heavy Gunner": {
+      "nameZh": "沙漠重型机枪手",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Arid Hellion": {
+      "nameZh": "沙漠恶徒",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Arid Lancer": {
+      "nameZh": "沙漠枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Arid Seeker": {
+      "nameZh": "沙漠追踪者",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Arid Trooper": {
+      "nameZh": "沙漠骑兵",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Armaments Director": {
+      "nameZh": "军备主管",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Armis Ulta": {
+      "nameZh": "Armis Ulta",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Artificer": {
+      "nameZh": "技工",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Asteroid Raknoid": {
+      "nameZh": "Asteroid Raknoid",
+      "factionZh": "",
+      "locationZh": "Corpus 星图 / 九重天节点",
+      "zhSource": "en_fallback"
+    },
+    "Attack Drone": {
+      "nameZh": "无人机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Attack Mutalist": {
+      "nameZh": "攻击型异融体",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Auditor": {
+      "nameZh": "Auditor",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Aurax Actinic": {
+      "nameZh": "傲金光化者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Aurax Atloc Raknoid": {
+      "nameZh": "傲金锁战蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Aurax Baculus": {
+      "nameZh": "傲金杖兵",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Aurax Culveri Moa": {
+      "nameZh": "傲金重火恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Aurax Polaris Moa": {
+      "nameZh": "傲金极冻恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Aurax Vertec": {
+      "nameZh": "傲金终极者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Axio Basilisk": {
+      "nameZh": "艾汐蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Crewman": {
+      "nameZh": "艾汐船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Detron Crewman": {
+      "nameZh": "艾汐德特昂船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Disc Moa": {
+      "nameZh": "艾汐圆盘恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Elite Crewman": {
+      "nameZh": "艾汐精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Engineer": {
+      "nameZh": "艾汐工程师",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Gox": {
+      "nameZh": "艾汐神锋战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Harpi": {
+      "nameZh": "艾汐鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Moa": {
+      "nameZh": "艾汐恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Nullifier Crewman": {
+      "nameZh": "艾汐虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Numon": {
+      "nameZh": "艾汐撕裂者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Pilot": {
+      "nameZh": "艾汐飞行员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Railgun Moa": {
+      "nameZh": "艾汐磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Ranger Crewman": {
+      "nameZh": "艾汐突击船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Shield Osprey": {
+      "nameZh": "艾汐护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Shockwave Moa": {
+      "nameZh": "艾汐震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Stropha Crewman": {
+      "nameZh": "艾汐诡计之刃船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Tech": {
+      "nameZh": "艾汐技工",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Vambac": {
+      "nameZh": "艾汐威击者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Weaver": {
+      "nameZh": "艾汐旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Axio Zerca": {
+      "nameZh": "艾汐狂暴者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 海王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Azoth": {
+      "nameZh": "Azoth",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Bailiff": {
+      "nameZh": "执法员",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Bailiff Defector": {
+      "nameZh": "叛逃执法员",
+      "factionZh": "",
+      "locationZh": "Grineer 星图 / 九重天节点",
+      "zhSource": "de_public_export"
+    },
+    "Ballista": {
+      "nameZh": "弩炮",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Basal Diploid": {
+      "nameZh": "基底二倍体",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Basal Diploid Rex": {
+      "nameZh": "基底二倍体之王",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Battalyst": {
+      "nameZh": "武装使",
+      "factionZh": "Sentient",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Bladeswarm Bailiff": {
+      "nameZh": "Bladeswarm Bailiff",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Basilisk": {
+      "nameZh": "Bladeswarm Basilisk",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Cannon Battery": {
+      "nameZh": "Bladeswarm Cannon Battery",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Crewship": {
+      "nameZh": "Bladeswarm Crewship",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Derivator": {
+      "nameZh": "Bladeswarm Derivator",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Dreg": {
+      "nameZh": "Bladeswarm Dreg",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Eviscerator": {
+      "nameZh": "Bladeswarm Eviscerator",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Gox": {
+      "nameZh": "Bladeswarm Gox",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Outrider": {
+      "nameZh": "Bladeswarm Outrider",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Power Carrier": {
+      "nameZh": "Bladeswarm Power Carrier",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Ramsled": {
+      "nameZh": "Bladeswarm Ramsled",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Roller Sentry": {
+      "nameZh": "Bladeswarm Roller Sentry",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Scrambus": {
+      "nameZh": "Bladeswarm Scrambus",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Shield Osprey": {
+      "nameZh": "Bladeswarm Shield Osprey",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Sniper Crewman": {
+      "nameZh": "Bladeswarm Sniper Crewman",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bladeswarm Weaver": {
+      "nameZh": "Bladeswarm Weaver",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Blite Captain": {
+      "nameZh": "Blite 舰长",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Bloodfrenzy Bailiff": {
+      "nameZh": "Bloodfrenzy Bailiff",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Crewman": {
+      "nameZh": "Bloodfrenzy Crewman",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Dreg": {
+      "nameZh": "Bloodfrenzy Dreg",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Elite Outrider": {
+      "nameZh": "Bloodfrenzy Elite Outrider",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Exo Cutter": {
+      "nameZh": "Bloodfrenzy Exo Cutter",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Expired": {
+      "nameZh": "Bloodfrenzy Expired",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Gox": {
+      "nameZh": "Bloodfrenzy Gox",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Harpi": {
+      "nameZh": "Bloodfrenzy Harpi",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Hyena": {
+      "nameZh": "Bloodfrenzy Hyena",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Machinist": {
+      "nameZh": "Bloodfrenzy Machinist",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Optio": {
+      "nameZh": "Bloodfrenzy Optio",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Orm Gox": {
+      "nameZh": "Bloodfrenzy Orm Gox",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Powerclaw": {
+      "nameZh": "Bloodfrenzy Powerclaw",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Ramsled": {
+      "nameZh": "Bloodfrenzy Ramsled",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Raptor": {
+      "nameZh": "Bloodfrenzy Raptor",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Sister": {
+      "nameZh": "Bloodfrenzy Sister",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Trencher": {
+      "nameZh": "Bloodfrenzy Trencher",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Bloodfrenzy Vertec": {
+      "nameZh": "Bloodfrenzy Vertec",
+      "factionZh": "",
+      "locationZh": "九重天 / 特别活动任务",
+      "zhSource": "en_fallback"
+    },
+    "Boiler": {
+      "nameZh": "痈裂者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Bombard": {
+      "nameZh": "轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Brachiolyst": {
+      "nameZh": "狂战使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Brachiolyst Disperser": {
+      "nameZh": "狂战使扩散者",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Breacher Moa": {
+      "nameZh": "突击恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰节点",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Brood Mother": {
+      "nameZh": "病变虫母",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Butcher": {
+      "nameZh": "屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Cannon Battery": {
+      "nameZh": "加农炮台",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Captain Vor": {
+      "nameZh": "沃尔上尉",
+      "factionZh": "Grineer",
+      "locationZh": "水星 · Tolstoj 刺杀 / 谷神星双子刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Carabus": {
+      "nameZh": "自爆虫",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Carrier": {
+      "nameZh": "母舰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Carrion Charger": {
+      "nameZh": "腐肉疾冲者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Charger": {
+      "nameZh": "疾冲者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Chroma": {
+      "nameZh": "Chroma",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Cinderthresh Hyena": {
+      "nameZh": "炉渣翻打鬣狗",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Coildrive": {
+      "nameZh": "线圈滚轮",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Comet Shard": {
+      "nameZh": "冰陨碎弹",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Comet Shredder Captain": {
+      "nameZh": "Comet Shredder Captain",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Commandeered Ash Prime": {
+      "nameZh": "被控制的 Ash Prime",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Commandeered Caliban Prime": {
+      "nameZh": "被控制的 Caliban Prime",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Commandeered Ember Prime": {
+      "nameZh": "被控制的 Ember Prime",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Commandeered Mesa Prime": {
+      "nameZh": "被控制的 Mesa Prime",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Commandeered Protea Prime": {
+      "nameZh": "被控制的 Protea Prime",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Commandeered Trinity Prime": {
+      "nameZh": "被控制的 Trinity Prime",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Commandeered Volt Prime": {
+      "nameZh": "被控制的 Volt Prime",
+      "factionZh": "塔乌自由派",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Commander": {
+      "nameZh": "指挥官",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Common Grineer Storage Container": {
+      "nameZh": "常见 Grineer 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Conculyst": {
+      "nameZh": "震荡使",
+      "factionZh": "Sentient",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Coolant Raknoid": {
+      "nameZh": "冷却蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Cargo Ship": {
+      "nameZh": "Corpus 货运飞船",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Corpus Cestra Target": {
+      "nameZh": "Corpus 锡斯特目标",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Mining Turret": {
+      "nameZh": "Corpus 采矿炮台",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷 / Corpus 节点",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Corpus Power Carrier": {
+      "nameZh": "Corpus 能量运送者",
+      "factionZh": "合一众",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Ramsled": {
+      "nameZh": "Corpus 冲锋艇",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Sniper Target": {
+      "nameZh": "Corpus 狙击手目标",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Supra Target": {
+      "nameZh": "Corpus 苏普拉目标",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Tech": {
+      "nameZh": "Corpus 技师",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Trencher Target": {
+      "nameZh": "Corpus 掘沟者目标",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Corpus Warden": {
+      "nameZh": "Corpus 典狱长",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Ancient": {
+      "nameZh": "远古堕落者",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Bombard": {
+      "nameZh": "堕落轰击者",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Butcher": {
+      "nameZh": "堕落屠夫",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Crewman": {
+      "nameZh": "堕落船员",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Drahk": {
+      "nameZh": "堕落爪喀",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Drahk Master": {
+      "nameZh": "堕落爪喀驯兽师",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Heavy Gunner": {
+      "nameZh": "堕落重型机枪手",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Lancer": {
+      "nameZh": "堕落枪兵",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Moa": {
+      "nameZh": "堕落恐鸟",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Nullifier": {
+      "nameZh": "堕落虚能者",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Power Carrier": {
+      "nameZh": "堕落能量运送者",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Vor": {
+      "nameZh": "堕落的沃尔",
+      "factionZh": "堕落者",
+      "locationZh": "虚空（T4 节点随机入侵）",
+      "zhSource": "de_public_export"
+    },
+    "Corrupted Warden": {
+      "nameZh": "堕落典狱长",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Corvette": {
+      "nameZh": "护卫舰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Councilor Vay Hek": {
+      "nameZh": "韦·海克议员",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Oro 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Courier": {
+      "nameZh": "通信船",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Crawler": {
+      "nameZh": "爬行者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Crewman": {
+      "nameZh": "船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Darek Draga": {
+      "nameZh": "疏浚兵长",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Dargyn": {
+      "nameZh": "轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Dargyn Pilot": {
+      "nameZh": "轻型艇飞行员",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Datalyst": {
+      "nameZh": "资料师",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Decaying Battalyst": {
+      "nameZh": "腐朽武装使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Decaying Conculyst": {
+      "nameZh": "腐朽震荡使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Ancient Healer": {
+      "nameZh": "惊惧远古治愈者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Brood Mother": {
+      "nameZh": "惊惧病变虫母",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Carnis": {
+      "nameZh": "惊惧肉碾虫",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Carnis Rex": {
+      "nameZh": "惊惧肉碾王虫",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Charger": {
+      "nameZh": "惊惧疾冲者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Juggernaut": {
+      "nameZh": "惊惧巨兽",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Jugulus": {
+      "nameZh": "惊惧喉骨刃者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Jugulus Rex": {
+      "nameZh": "惊惧喉骨刃王者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Leaper": {
+      "nameZh": "惊惧奔跳者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Leaping Thrasher": {
+      "nameZh": "惊惧鞭击奔跳者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Mutalist Osprey Carrier": {
+      "nameZh": "惊惧异融运输者鱼鹰",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Runner": {
+      "nameZh": "惊惧奔跑者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Saxum": {
+      "nameZh": "惊惧重岩者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Saxum Rex": {
+      "nameZh": "惊惧重岩王者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Swarm Mutalist Moa": {
+      "nameZh": "惊惧异融胞群恐鸟",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Tendril Drone": {
+      "nameZh": "惊惧卷须无人机",
+      "factionZh": "",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Therid": {
+      "nameZh": "惊惧古壳蛛",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Undying Flyer": {
+      "nameZh": "惊惧不死飞行者",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Deimos Venin Mutalist": {
+      "nameZh": "惊惧蛇毒异融体",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Anti Moa": {
+      "nameZh": "爆破型逆进恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Bailiff": {
+      "nameZh": "爆破型执法员",
+      "factionZh": "Grineer",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Boiler": {
+      "nameZh": "爆破型痈裂者",
+      "factionZh": "Infested",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Bonewidow": {
+      "nameZh": "爆破型骨骸寡妇",
+      "factionZh": "低语者",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Bursa": {
+      "nameZh": "爆破型金流恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Charger": {
+      "nameZh": "爆破型疾冲者",
+      "factionZh": "Infested",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Devourer": {
+      "nameZh": "爆破型吞噬者",
+      "factionZh": "Grineer",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Expired": {
+      "nameZh": "爆破型除役者",
+      "factionZh": "Grineer",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Heavy Gunner": {
+      "nameZh": "爆破型重型机枪手",
+      "factionZh": "Grineer",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Hyena": {
+      "nameZh": "爆破型鬣狗",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Juggernaut": {
+      "nameZh": "爆破型巨兽",
+      "factionZh": "Infested",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Kuva Guardian": {
+      "nameZh": "爆破型赤毒守卫者",
+      "factionZh": "Grineer",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Machinist": {
+      "nameZh": "爆破型机械师",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Nox": {
+      "nameZh": "爆破型毒化者",
+      "factionZh": "Grineer",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Thrasher": {
+      "nameZh": "爆破型奔跳者",
+      "factionZh": "Infested",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolisher Voidrig": {
+      "nameZh": "爆破型虚空锐将",
+      "factionZh": "低语者",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolyst Heqet": {
+      "nameZh": "爆破使灵蛙",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolyst Machinist": {
+      "nameZh": "爆破使机械师",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolyst Moa": {
+      "nameZh": "爆破使恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolyst Osprey": {
+      "nameZh": "爆破使鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Demolyst Satyr": {
+      "nameZh": "爆破使半羊兽",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Denial Bursa": {
+      "nameZh": "守护金流恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Derim Zahn": {
+      "nameZh": "Derim Zahn",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Derivator Crewman": {
+      "nameZh": "引能船员",
+      "factionZh": "Corpus",
+      "locationZh": "扎里曼号",
+      "zhSource": "de_public_export"
+    },
+    "Detron Crewman": {
+      "nameZh": "德特昂船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Dorakk": {
+      "nameZh": "多拉克",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 特别任务",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Draga": {
+      "nameZh": "疏浚兵",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Drahk": {
+      "nameZh": "爪喀",
+      "factionZh": "Grineer",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Drahk Master": {
+      "nameZh": "爪喀驯兽师",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Dreg": {
+      "nameZh": "无人机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Ballista": {
+      "nameZh": "龙舰弩炮",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Butcher": {
+      "nameZh": "龙舰屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Elite Lancer": {
+      "nameZh": "龙舰精英枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Eviscerator": {
+      "nameZh": "龙舰开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Heavy Gunner": {
+      "nameZh": "龙舰重型机枪手",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Hellion": {
+      "nameZh": "龙舰恶徒",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Lancer": {
+      "nameZh": "龙舰枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Manic": {
+      "nameZh": "龙舰狂躁者",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Manic Bombard": {
+      "nameZh": "龙舰轰击狂躁者",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Scorpion": {
+      "nameZh": "龙舰天蝎",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Seeker": {
+      "nameZh": "龙舰追踪者",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drekar Trooper": {
+      "nameZh": "龙舰骑兵",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · 海底实验室",
+      "zhSource": "de_public_export"
+    },
+    "Drover Bursa": {
+      "nameZh": "驱引金流恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Drowner Aerofolis": {
+      "nameZh": "Drowner Aerofolis",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Drowner Aeroglabe": {
+      "nameZh": "Drowner Aeroglabe",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Drowner Aerospira": {
+      "nameZh": "Drowner Aerospira",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Drowner Alkonost": {
+      "nameZh": "Drowner Alkonost",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Drowner Brachiolyst": {
+      "nameZh": "溺亡狂战使",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "composed:de_public_export"
+    },
+    "Drowner Clotholyst": {
+      "nameZh": "Drowner Clotholyst",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Drowner Raknolyst": {
+      "nameZh": "Drowner Raknolyst",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Drowner Soldato": {
+      "nameZh": "Drowner Soldato",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Drowner Stevidact": {
+      "nameZh": "Drowner Stevidact",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Dru Pesfor": {
+      "nameZh": "Dru Pesfor",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Eidolon Gantulyst": {
+      "nameZh": "夜灵巨力使",
+      "factionZh": "Sentient",
+      "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+      "zhSource": "de_public_export"
+    },
+    "Eidolon Gantulyst (Special)": {
+      "nameZh": "夜灵巨力使（特殊）",
+      "factionZh": "Sentient",
+      "locationZh": "地球 · 夜灵平野（夜晚三傻 · 巨力使）",
+      "zhSource": "composed:eidolon+special:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystBigAFItem"
+    },
+    "Eidolon Hydrolyst": {
+      "nameZh": "夜灵水力使",
+      "factionZh": "Sentient",
+      "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+      "zhSource": "de_public_export"
+    },
+    "Eidolon Hydrolyst (Special)": {
+      "nameZh": "夜灵水力使（特殊）",
+      "factionZh": "Sentient",
+      "locationZh": "地球 · 夜灵平野（夜晚三傻 · 水力使）",
+      "zhSource": "composed:eidolon+special:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystRainAFItem"
+    },
+    "Eidolon Teralyst": {
+      "nameZh": "夜灵兆力使",
+      "factionZh": "Sentient",
+      "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+      "zhSource": "de_public_export"
+    },
+    "Eidolon Teralyst (Special)": {
+      "nameZh": "夜灵兆力使（特殊）",
+      "factionZh": "Sentient",
+      "locationZh": "地球 · 夜灵平野（夜晚三傻 · 兆力使）",
+      "zhSource": "composed:eidolon+special:wfcd_i18n:/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/TeralystAFItem"
+    },
+    "Eidolon Vomvalyst": {
+      "nameZh": "夜灵轰击使",
+      "factionZh": "Sentient",
+      "locationZh": "地球 · 夜灵平野（夜晚）",
+      "zhSource": "de_public_export"
+    },
+    "Electric Crawler": {
+      "nameZh": "电击爬行者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Elementa Arcocanid": {
+      "nameZh": "元素弧犬",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Elementa Culverin": {
+      "nameZh": "元素重型炮兵",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Arid Lancer": {
+      "nameZh": "精英沙漠枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "火星 / 火卫一 · 荒漠节点",
+      "zhSource": "de_public_export"
+    },
+    "Elite Axio Basilisk": {
+      "nameZh": "精英艾汐蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Axio Harpi": {
+      "nameZh": "精英艾汐鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Axio Weaver": {
+      "nameZh": "精英艾汐旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Bladeswarm Basilisk": {
+      "nameZh": "Elite Bladeswarm Basilisk",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Elite Bladeswarm Weaver": {
+      "nameZh": "Elite Bladeswarm Weaver",
+      "factionZh": "",
+      "locationZh": "Corpus 星图 / 九重天节点",
+      "zhSource": "en_fallback"
+    },
+    "Elite Bursa": {
+      "nameZh": "Elite Bursa",
+      "factionZh": "",
+      "locationZh": "Corpus 星图 / 九重天节点",
+      "zhSource": "en_fallback"
+    },
+    "Elite Crewman": {
+      "nameZh": "精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Exo Cutter": {
+      "nameZh": "精英邃域切割战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Exo Flak": {
+      "nameZh": "精英邃域高炮战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Exo Outrider": {
+      "nameZh": "精英邃域先驱战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Exo Taktis": {
+      "nameZh": "精英邃域战术战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Frontier Lancer": {
+      "nameZh": "精英前线枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Elite Gyre Cutter": {
+      "nameZh": "精英回旋切割战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Gyre Flak": {
+      "nameZh": "精英回旋高炮战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Gyre Outrider": {
+      "nameZh": "精英回旋先驱战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Gyre Taktis": {
+      "nameZh": "精英回旋战术战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Kosma Cutter": {
+      "nameZh": "精英深空切割战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Kosma Flak": {
+      "nameZh": "精英深空高炮战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Kosma Outrider": {
+      "nameZh": "精英深空先驱战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Kosma Taktis": {
+      "nameZh": "精英深空战术战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Lancer": {
+      "nameZh": "精英枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Elite Orm Basilisk": {
+      "nameZh": "精英奥穆蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Orm Harpi": {
+      "nameZh": "精英奥穆鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Orm Weaver": {
+      "nameZh": "精英奥穆旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Shield Lancer": {
+      "nameZh": "精英盾枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Taro Basilisk": {
+      "nameZh": "精英泰洛蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Taro Harpi": {
+      "nameZh": "精英泰洛鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Taro Weaver": {
+      "nameZh": "精英泰洛旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Vorac Basilisk": {
+      "nameZh": "精英沃拉蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Vorac Harpi": {
+      "nameZh": "精英沃拉鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Elite Vorac Weaver": {
+      "nameZh": "精英沃拉旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Ember Specter": {
+      "nameZh": "Ember 魅影",
+      "factionZh": "",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Engineer": {
+      "nameZh": "工程师",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Equisitus Hoard": {
+      "nameZh": "精美宝藏",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Erra": {
+      "nameZh": "Erra",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Eviscerator": {
+      "nameZh": "开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Dhurnam": {
+      "nameZh": "行刑者 Dhurnam",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Dok Thul": {
+      "nameZh": "行刑者多克·图尔",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Garesh": {
+      "nameZh": "行刑者加雷什",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Gorth": {
+      "nameZh": "行刑者高斯",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Harkonar": {
+      "nameZh": "行刑者哈库那",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Nok": {
+      "nameZh": "行刑者诺克",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Reth": {
+      "nameZh": "行刑者莱斯",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Vay Molta": {
+      "nameZh": "行刑者 Vay Molta",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Executioner Zura": {
+      "nameZh": "行刑者 Zura",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · 拉斯姆竞技场",
+      "zhSource": "de_public_export"
+    },
+    "Exo Butcher": {
+      "nameZh": "邃域屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Carabus": {
+      "nameZh": "Exo Carabus",
+      "factionZh": "",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "en_fallback"
+    },
+    "Exo Cutter": {
+      "nameZh": "邃域切割战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Elite Lancer": {
+      "nameZh": "邃域精英枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Eviscerator": {
+      "nameZh": "邃域开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Flak": {
+      "nameZh": "邃域高炮战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Gokstad Officer": {
+      "nameZh": "邃域高克斯塔军官",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Gokstad Pilot": {
+      "nameZh": "邃域高克斯塔飞行员",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Outrider": {
+      "nameZh": "邃域先驱战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Raider": {
+      "nameZh": "邃域强袭者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Raider Carver": {
+      "nameZh": "邃域强袭切割者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Raider Eviscerator": {
+      "nameZh": "邃域强袭开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Roller Sentry": {
+      "nameZh": "邃域滚子哨兵",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Supressor": {
+      "nameZh": "邃域怒焚镇压者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exo Taktis": {
+      "nameZh": "邃域战术战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 面纱比邻星（Grineer）",
+      "zhSource": "de_public_export"
+    },
+    "Exploiter Orb": {
+      "nameZh": "剥削者圆蛛",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（12 号甲板 / 剥削者圆蛛）",
+      "zhSource": "de_public_export"
+    },
+    "Feral Diploid": {
+      "nameZh": "凶猛二倍体",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Feral Diploid Rex": {
+      "nameZh": "凶猛二倍体之王",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Feyarch Specter": {
+      "nameZh": "精灵之王魅影",
+      "factionZh": "魅影",
+      "locationZh": "地球 · 落银树庭圣坛（使用药剂召唤）",
+      "zhSource": "de_public_export"
+    },
+    "Flameblade": {
+      "nameZh": "烈焰刀客",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Fog Comba": {
+      "nameZh": "迷雾驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Fog Scrambus": {
+      "nameZh": "迷雾扰敌员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Forgotten Grineer Storage Container": {
+      "nameZh": "遗落的 Grineer 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Frigate": {
+      "nameZh": "驱逐舰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Bailiff": {
+      "nameZh": "前线执法员",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Butcher": {
+      "nameZh": "前线屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Eviscerator": {
+      "nameZh": "前线开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Heavy Gunner": {
+      "nameZh": "前线重型机枪手",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Hellion": {
+      "nameZh": "前线恶徒",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Lancer": {
+      "nameZh": "前线枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Regulator": {
+      "nameZh": "前线调整者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Seeker": {
+      "nameZh": "前线追踪者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Frontier Trooper": {
+      "nameZh": "前线骑兵",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Grineer 森林节点",
+      "zhSource": "de_public_export"
+    },
+    "Fusion Moa": {
+      "nameZh": "熔岩恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Garv": {
+      "nameZh": "加弗",
+      "factionZh": "Grineer",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "General Sargas Ruk": {
+      "nameZh": "Sargas Ruk 将军",
+      "factionZh": "Grineer",
+      "locationZh": "土星 · Tethys 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Ghoul Auger": {
+      "nameZh": "钻孔尸鬼",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（尸鬼净化）",
+      "zhSource": "de_public_export"
+    },
+    "Ghoul Auger Alpha": {
+      "nameZh": "钻孔尸鬼头领",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（尸鬼净化）",
+      "zhSource": "de_public_export"
+    },
+    "Ghoul Devourer": {
+      "nameZh": "吞噬者尸鬼",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（尸鬼净化）",
+      "zhSource": "de_public_export"
+    },
+    "Ghoul Expired": {
+      "nameZh": "除役尸鬼",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（尸鬼净化）",
+      "zhSource": "de_public_export"
+    },
+    "Ghoul Rictus": {
+      "nameZh": "裂嘴尸鬼",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（尸鬼净化）",
+      "zhSource": "de_public_export"
+    },
+    "Ghoul Rictus Alpha": {
+      "nameZh": "裂嘴尸鬼头领",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（尸鬼净化）",
+      "zhSource": "de_public_export"
+    },
+    "Glacik Commander": {
+      "nameZh": "Glacik 指挥官",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Gox": {
+      "nameZh": "神锋战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Grineer Manic": {
+      "nameZh": "狂躁 Grineer",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Grineer Power Carrier": {
+      "nameZh": "Grineer 能量运送者",
+      "factionZh": "Grineer",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Grineer Warden": {
+      "nameZh": "Grineer 典狱长",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Guardsman": {
+      "nameZh": "禁卫军",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Butcher": {
+      "nameZh": "回旋屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Cutter": {
+      "nameZh": "回旋切割战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Elite Lancer": {
+      "nameZh": "回旋精英枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Eviscerator": {
+      "nameZh": "回旋开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Flak": {
+      "nameZh": "回旋高炮战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Gokstad Officer": {
+      "nameZh": "回旋高克斯塔军官",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Gokstad Pilot": {
+      "nameZh": "回旋高克斯塔飞行员",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Hyena": {
+      "nameZh": "回旋鬣狗",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Outrider": {
+      "nameZh": "回旋先驱战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Raider": {
+      "nameZh": "回旋强袭者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Raider Carver": {
+      "nameZh": "回旋强袭切割者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Raider Eviscerator": {
+      "nameZh": "回旋强袭开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Roller Sentry": {
+      "nameZh": "回旋滚子哨兵",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Supressor": {
+      "nameZh": "回旋怒焚镇压者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyre Taktis": {
+      "nameZh": "回旋战术战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 土星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Gyrix": {
+      "nameZh": "螺旋战机",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "H-09 Apex": {
+      "nameZh": "H-09 王者",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀（隐藏困难模式）",
+      "zhSource": "de_public_export"
+    },
+    "H-09 Efervon Tank": {
+      "nameZh": "H-09 艾弗旺坦克",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 胜利广场刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Heavy Gunner": {
+      "nameZh": "重型机枪手",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Hellion": {
+      "nameZh": "恶徒",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Hellion Dargyn": {
+      "nameZh": "恶徒轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Hellion Power Carrier": {
+      "nameZh": "核心搬运恶徒",
+      "factionZh": "Grineer",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Hemocyte": {
+      "nameZh": "免疫血胞体",
+      "factionZh": "Infested",
+      "locationZh": "地球 · 夜灵平野（瘟疫之星活动）",
+      "zhSource": "de_public_export"
+    },
+    "Hokra-Ruuv (Level 0 - 100)": {
+      "nameZh": "Hokra-Ruuv (Level 0 - 100)",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Hokra-Skoth (Level 0 - 100)": {
+      "nameZh": "Hokra-Skoth (Level 0 - 100)",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Hokra-Sten (Level 0 - 100)": {
+      "nameZh": "Hokra-Sten (Level 0 - 100)",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Hokra-Vekk (Level 0 - 100)": {
+      "nameZh": "Hokra-Vekk (Level 0 - 100)",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Hokra-Zef (Level 0 - 100)": {
+      "nameZh": "Hokra-Zef (Level 0 - 100)",
+      "factionZh": "",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "en_fallback"
+    },
+    "Hunhow": {
+      "nameZh": "Hunhow",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Hurling Fragment": {
+      "nameZh": "投石断肢",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Hyekka": {
+      "nameZh": "鬣猫",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Hyekka Master": {
+      "nameZh": "鬣猫驯兽师",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Hyena Ln2": {
+      "nameZh": "鬣狗 液氮",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · Psamathe 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Hyena Ng": {
+      "nameZh": "鬣狗 硝酸",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · Psamathe 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Hyena Pb": {
+      "nameZh": "鬣狗 铅",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · Psamathe 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Hyena Th": {
+      "nameZh": "鬣狗 钍",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · Psamathe 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Icemire Hyena": {
+      "nameZh": "冰沼鬣狗",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Infested Corpus": {
+      "nameZh": "Corpus 感染者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Infested Grineer": {
+      "nameZh": "Grineer 感染者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Infested Mesa": {
+      "nameZh": "Infested Mesa",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Infested Oni": {
+      "nameZh": "感染恶鬼",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Ionyx": {
+      "nameZh": "离子战机",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Isolator Bursa": {
+      "nameZh": "隔离金流恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "J3 Jordas Golem": {
+      "nameZh": "J3 Jordas 魔像",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Jack O'Naut": {
+      "nameZh": "南瓜巨兽",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Jackal": {
+      "nameZh": "豺狼",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · Fossa 刺杀 / 双衍王境地穴",
+      "zhSource": "de_public_export"
+    },
+    "Jad Teran": {
+      "nameZh": "Jad Teran",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Jade Mockery": {
+      "nameZh": "Jade 模仿者",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Janus Captain Vor": {
+      "nameZh": "雅努斯沃尔上尉",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Jarka Lar": {
+      "nameZh": "贾卡·拉尔",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 / 特别任务",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Jen Dro": {
+      "nameZh": "Jen Dro",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Jordas Golem": {
+      "nameZh": "Jordas 魔像",
+      "factionZh": "Infested",
+      "locationZh": "阋神星 · Jordas 魔像刺杀（Archwing）",
+      "zhSource": "de_public_export"
+    },
+    "Juggernaut": {
+      "nameZh": "巨兽",
+      "factionZh": "Infested",
+      "locationZh": "Infested 任务（吼叫后快速击杀触发）",
+      "zhSource": "de_public_export"
+    },
+    "Juggernaut Behemoth": {
+      "nameZh": "重装巨兽",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境 / 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Juno Crewman": {
+      "nameZh": "朱诺船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Dera Moa": {
+      "nameZh": "朱诺德拉恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Disc Moa": {
+      "nameZh": "朱诺圆盘恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Elite Crewman": {
+      "nameZh": "朱诺精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Fog Comba": {
+      "nameZh": "朱诺迷雾驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Geminex Moa": {
+      "nameZh": "朱诺双子炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Glaxion Moa": {
+      "nameZh": "朱诺冷冻光束步枪恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Jactus Osprey": {
+      "nameZh": "朱诺延爆鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Malleus Machinist": {
+      "nameZh": "朱诺 锤骨机械师",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Nul Comba": {
+      "nameZh": "朱诺虚无驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Nullifier Crewman": {
+      "nameZh": "朱诺虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Oxium Osprey": {
+      "nameZh": "朱诺奥席金属鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Sap Comba": {
+      "nameZh": "朱诺衰竭驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Sapper Moa": {
+      "nameZh": "朱诺工兵恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Shield Osprey": {
+      "nameZh": "朱诺护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Slo Comba": {
+      "nameZh": "朱诺滞缓驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Sniper Crewman": {
+      "nameZh": "朱诺狙击手船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juno Tech": {
+      "nameZh": "朱诺技工",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰（金星/海王星/冥王星等）",
+      "zhSource": "de_public_export"
+    },
+    "Juvenile Membroid": {
+      "nameZh": "Juvenile Membroid",
+      "factionZh": "",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "en_fallback"
+    },
+    "Kavat": {
+      "nameZh": "野生库娃",
+      "factionZh": "野生生物",
+      "locationZh": "火卫二 · Orokin 遗迹任务",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Kela De Thaym": {
+      "nameZh": "Kela De Thaym",
+      "factionZh": "Grineer",
+      "locationZh": "赛德娜 · Merrow 刺杀（需审判点数）",
+      "zhSource": "de_public_export"
+    },
+    "Knave Specter": {
+      "nameZh": "无赖魅影",
+      "factionZh": "魅影",
+      "locationZh": "地球 · 落银树庭圣坛（使用药剂召唤）",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Butcher": {
+      "nameZh": "深空屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Cutter": {
+      "nameZh": "深空切割战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Elite Lancer": {
+      "nameZh": "深空精英枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Eviscerator": {
+      "nameZh": "深空开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Flak": {
+      "nameZh": "深空高炮战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Gokstad Officer": {
+      "nameZh": "深空高克斯塔军官",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Gokstad Pilot": {
+      "nameZh": "深空高克斯塔飞行员",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Outrider": {
+      "nameZh": "深空先驱战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Raider": {
+      "nameZh": "深空强袭者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Raider Carver": {
+      "nameZh": "深空强袭切割者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Raider Eviscerator": {
+      "nameZh": "深空强袭开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Ramsled": {
+      "nameZh": "深空冲锋艇",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Roller Sentry": {
+      "nameZh": "深空滚子哨兵",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Supressor": {
+      "nameZh": "深空怒焚镇压者",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kosma Taktis": {
+      "nameZh": "深空战术战机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天 · 地球比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Kubrow": {
+      "nameZh": "野生库狛",
+      "factionZh": "野生生物",
+      "locationZh": "地球 · 森林节点（破坏库狛巢穴）",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Kuva Bailiff": {
+      "nameZh": "赤毒执法员",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Ballista": {
+      "nameZh": "赤毒弩炮",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Bombard": {
+      "nameZh": "赤毒轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Butcher": {
+      "nameZh": "赤毒屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Dargyn": {
+      "nameZh": "赤毒恶徒轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Drahk": {
+      "nameZh": "赤毒爪喀",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Drahk Master": {
+      "nameZh": "赤毒爪喀驯兽师",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Elite Lancer": {
+      "nameZh": "赤毒精英枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Eviscerator": {
+      "nameZh": "赤毒开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Flameblade": {
+      "nameZh": "赤毒烈焰刀客",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Guardian": {
+      "nameZh": "赤毒守卫者",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Heavy Gunner": {
+      "nameZh": "赤毒重型机枪手",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Hellion": {
+      "nameZh": "赤毒恶徒",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Hellion Carrier": {
+      "nameZh": "Kuva Hellion Carrier",
+      "factionZh": "",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "en_fallback"
+    },
+    "Kuva Hyekka": {
+      "nameZh": "赤毒鬣猫",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Hyekka Master": {
+      "nameZh": "赤毒鬣猫驯兽师",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Jester": {
+      "nameZh": "赤毒小丑",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Lancer": {
+      "nameZh": "赤毒枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Larvling": {
+      "nameZh": "赤毒幼体",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Lich Agor Rok (Level 0 - 69)": {
+      "nameZh": "Kuva Lich Agor Rok (Level 0 - 69)",
+      "factionZh": "",
+      "locationZh": "赤毒玄骸领地任务",
+      "zhSource": "en_fallback"
+    },
+    "Kuva Lich Agor Rok (Level 70 - 79)": {
+      "nameZh": "Kuva Lich Agor Rok (Level 70 - 79)",
+      "factionZh": "",
+      "locationZh": "赤毒玄骸领地任务",
+      "zhSource": "en_fallback"
+    },
+    "Kuva Lich Agor Rok (Level 80 - 100)": {
+      "nameZh": "Kuva Lich Agor Rok (Level 80 - 100)",
+      "factionZh": "",
+      "locationZh": "赤毒玄骸领地任务",
+      "zhSource": "en_fallback"
+    },
+    "Kuva Napalm": {
+      "nameZh": "赤毒火焰轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Power Carrier": {
+      "nameZh": "Kuva Power Carrier",
+      "factionZh": "",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "en_fallback"
+    },
+    "Kuva Powerclaw": {
+      "nameZh": "赤毒猛力爪兵",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Roller": {
+      "nameZh": "赤毒滚子",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Scorch": {
+      "nameZh": "赤毒怒焚者",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Scorpion": {
+      "nameZh": "赤毒天蝎",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Seeker": {
+      "nameZh": "赤毒追踪者",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Shield Lancer": {
+      "nameZh": "赤毒盾枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Trokarian": {
+      "nameZh": "赤毒锐兵",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kuva Trooper": {
+      "nameZh": "赤毒骑兵",
+      "factionZh": "Grineer",
+      "locationZh": "赤毒要塞 / 赤毒虹吸器",
+      "zhSource": "de_public_export"
+    },
+    "Kyta Raknoid": {
+      "nameZh": "凯塔蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Lancer": {
+      "nameZh": "枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Lancer Dreg": {
+      "nameZh": "无人机枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Lancer Survivor": {
+      "nameZh": "枪兵幸存者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Latcher": {
+      "nameZh": "粘子",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Latrox Une": {
+      "nameZh": "拉托罗·恩",
+      "factionZh": "Corpus",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Leaper": {
+      "nameZh": "奔跳者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Leaping Thrasher": {
+      "nameZh": "鞭击奔跳者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Leech Osprey": {
+      "nameZh": "吸血鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Leekter": {
+      "nameZh": "里克特（三霸）",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 任务随机入侵（三霸）",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Lektro Commander": {
+      "nameZh": "Lektro 指挥官",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Lephantis": {
+      "nameZh": "雷凡魔像",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · Magnacidium 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Lobber Crawler": {
+      "nameZh": "喷吐爬行者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Lockjaw & Sol": {
+      "nameZh": "Lockjaw & Sol",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Locust Drone": {
+      "nameZh": "蝗虫无人机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Lt Lech Kril": {
+      "nameZh": "Lech Kril 中尉",
+      "factionZh": "Grineer",
+      "locationZh": "火星 · War 刺杀 / 谷神星 Exta 双子刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Lumbering Fragment": {
+      "nameZh": "缓行断肢",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Lynx": {
+      "nameZh": "山猫",
+      "factionZh": "Corpus",
+      "locationZh": "虚空破坏任务（Corpus 门后小 Boss）",
+      "zhSource": "de_public_export"
+    },
+    "Lyon Allard": {
+      "nameZh": "里昂·阿拉德",
+      "factionZh": "1999",
+      "locationZh": "霍瓦尼亚 (1999) / 特别任务",
+      "zhSource": "de_public_export"
+    },
+    "M-W.A.M.": {
+      "nameZh": "M-W.A.M.",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Machinist": {
+      "nameZh": "机械师",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Malice (Level 0 - 100)": {
+      "nameZh": "怨恨 (等级 0 - 100)",
+      "factionZh": "侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "composed:acolyte:wfcd_worldstate:languages:/lotus/language/game/heavyacolyte"
+    },
+    "Mania (Level 0 - 100)": {
+      "nameZh": "Mania (等级 0 - 100)",
+      "factionZh": "侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "composed:acolyte:en_as_is:wfcd_worldstate:languages:/lotus/language/game/rogueacolyte"
+    },
+    "Manic Bombard": {
+      "nameZh": "狂躁轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Marie Leroux": {
+      "nameZh": "玛丽·勒鲁",
+      "factionZh": "1999",
+      "locationZh": "霍瓦尼亚 (1999) / 特别任务",
+      "zhSource": "de_public_export"
+    },
+    "Mature Membroid": {
+      "nameZh": "Mature Membroid",
+      "factionZh": "",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "en_fallback"
+    },
+    "Mawbound Director": {
+      "nameZh": "Mawbound Director",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Mimic": {
+      "nameZh": "拟态者",
+      "factionZh": "Sentient",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Mine Osprey": {
+      "nameZh": "地雷鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Minima Moa": {
+      "nameZh": "微型恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Misery (Level 0 - 100)": {
+      "nameZh": "苦难 (等级 0 - 100)",
+      "factionZh": "侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "composed:acolyte:wfcd_worldstate:languages:/lotus/language/game/areacasteracolyte"
+    },
+    "Mite Raknoid": {
+      "nameZh": "微螨蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Moa": {
+      "nameZh": "恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Mocking Whisper": {
+      "nameZh": "嘲讽低语",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Molted Cask": {
+      "nameZh": "虚蜕木桶",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Mutalist Alad V": {
+      "nameZh": "异融阿拉德 V",
+      "factionZh": "Infested",
+      "locationZh": "阋神星 · Mutalist Alad V 刺杀（需导航坐标）",
+      "zhSource": "de_public_export"
+    },
+    "Mutalist Cannon Battery": {
+      "nameZh": "异融加农炮台",
+      "factionZh": "Infested",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Mutalist Lightning Carrier": {
+      "nameZh": "异融电击运送者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Mutalist Osprey": {
+      "nameZh": "剧毒无人机",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Mutalist Osprey Carrier": {
+      "nameZh": "异融运输者鱼鹰",
+      "factionZh": "Infested",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Mutalist Toxic Carrier": {
+      "nameZh": "异融剧毒运送者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Muzureh Entrati Coffer": {
+      "nameZh": "穆兹瑞英择谛宝匣",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Nako Xol": {
+      "nameZh": "Nako Xol",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Napalm": {
+      "nameZh": "火焰轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Ballista": {
+      "nameZh": "合一众弩炮",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Bombard": {
+      "nameZh": "合一众轰击者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Butcher": {
+      "nameZh": "合一众屠夫",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Coildrive": {
+      "nameZh": "合一众线圈滚轮",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Commander": {
+      "nameZh": "合一众指挥官",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Corpus Tech": {
+      "nameZh": "合一众 Corpus 技师",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Crewman": {
+      "nameZh": "合一众船员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Crewman Warden": {
+      "nameZh": "合一众船员典狱长",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Demolisher Bailiff": {
+      "nameZh": "合一众爆破型执法员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Demolisher Expired": {
+      "nameZh": "合一众爆破型除役者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Demolisher Gunner": {
+      "nameZh": "合一众爆破型机枪手",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Dera Moa": {
+      "nameZh": "合一众德拉恐鸟",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Detron Crewman": {
+      "nameZh": "合一众德特昂船员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Detron Ranger": {
+      "nameZh": "合一众德特昂突击队员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Disc Moa": {
+      "nameZh": "合一众圆盘恐鸟",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Elite Crewman": {
+      "nameZh": "合一众精英船员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Elite Lancer": {
+      "nameZh": "合一众精英枪兵",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Elite Ranger": {
+      "nameZh": "合一众精英突击队员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Flameblade": {
+      "nameZh": "合一众烈焰刀客",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Geminex Moa": {
+      "nameZh": "合一众双子炮恐鸟",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Glaxion Moa": {
+      "nameZh": "合一众冷冻光束步枪恐鸟",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Gunner Warden": {
+      "nameZh": "合一众机枪手典狱长",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Heavy Gunner": {
+      "nameZh": "合一众重型机枪手",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Hellion": {
+      "nameZh": "合一众恶徒",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Jailer": {
+      "nameZh": "合一众狱吏",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Lancer": {
+      "nameZh": "合一众枪兵",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Leech Osprey": {
+      "nameZh": "合一众吸血鱼鹰",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Machinist": {
+      "nameZh": "合一众机械师",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Mine Osprey": {
+      "nameZh": "合一众地雷鱼鹰",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Mite": {
+      "nameZh": "合一众微螨",
+      "factionZh": "Corpus",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Napalm": {
+      "nameZh": "合一众火焰轰击者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Nullifier Crewman": {
+      "nameZh": "合一众虚能船员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Nullifier Ranger": {
+      "nameZh": "合一众虚能突击队员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Observation Drone": {
+      "nameZh": "合一众观察无人机",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Osprey": {
+      "nameZh": "合一众鱼鹰",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Oxium Osprey": {
+      "nameZh": "合一众奥席金属鱼鹰",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Power Carrier": {
+      "nameZh": "合一众能量运送者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Powerfist": {
+      "nameZh": "合一众重击手",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Prod Crewman": {
+      "nameZh": "合一众监工船员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Raknoid": {
+      "nameZh": "合一众蛛形机",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Regulator": {
+      "nameZh": "合一众调整者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Sapping Osprey": {
+      "nameZh": "合一众基蚀鱼鹰",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Scavenger Drone": {
+      "nameZh": "合一众清道夫无人机",
+      "factionZh": "Corpus",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Scorch": {
+      "nameZh": "合一众怒焚者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Scorpion": {
+      "nameZh": "合一众天蝎",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Scyto Raknoid": {
+      "nameZh": "合一众赛托蛛形机",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Seeker": {
+      "nameZh": "合一众追踪者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Sensolyst Drone": {
+      "nameZh": "合一众传感使无人机",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Shield Lancer": {
+      "nameZh": "合一众盾枪兵",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Shield Osprey": {
+      "nameZh": "合一众护盾鱼鹰",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Shockwave Moa": {
+      "nameZh": "合一众震荡恐鸟",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Sniper Crewman": {
+      "nameZh": "合一众狙击手船员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Sniper Ranger": {
+      "nameZh": "合一众狙击手突击队员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Tech": {
+      "nameZh": "合一众技工",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Tech Ranger": {
+      "nameZh": "合一众技师突击队员",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Thumper": {
+      "nameZh": "合一众重击者",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Thumper Bull": {
+      "nameZh": "合一众重击者公牛",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Thumper Doma": {
+      "nameZh": "合一众重击者朵玛",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Narmer Trooper": {
+      "nameZh": "合一众骑兵",
+      "factionZh": "合一众",
+      "locationZh": "合一众赏金（平野/山谷）· 执刑官猎杀",
+      "zhSource": "de_public_export"
+    },
+    "Nascent Membroid": {
+      "nameZh": "Nascent Membroid",
+      "factionZh": "",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "en_fallback"
+    },
+    "Nauseous Crawler": {
+      "nameZh": "呕心爬行者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Nauseous Void Shade": {
+      "nameZh": "呕吐虚空之影",
+      "factionZh": "追猎者 / 侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "de_public_export"
+    },
+    "Necramech (Tier 1)": {
+      "nameZh": "Necramech (Tier 1)",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Necramech (Tier 2)": {
+      "nameZh": "Necramech (Tier 2)",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Necramech (Tier 3)": {
+      "nameZh": "Necramech (Tier 3)",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Nemes": {
+      "nameZh": "自爆机",
+      "factionZh": "Corpus",
+      "locationZh": "地球 · 夜灵平野（尸鬼净化）",
+      "zhSource": "de_public_export"
+    },
+    "Nightwatch Carrier": {
+      "nameZh": "夜巡搬运者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Nightwatch Reaver": {
+      "nameZh": "夜巡掠夺者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Nox": {
+      "nameZh": "毒化者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Nul Comba": {
+      "nameZh": "虚无驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Nul Scrambus": {
+      "nameZh": "虚无扰敌员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Nullifier Crewman": {
+      "nameZh": "虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Observation Drone": {
+      "nameZh": "观察无人机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Ogma": {
+      "nameZh": "欧格玛",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Optio": {
+      "nameZh": "永冻副官",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Orb Vallis - Enrichment Labs Enemies": {
+      "nameZh": "Orb Vallis - Enrichment Labs Enemies",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Orb Vallis - Spaceport Enemies": {
+      "nameZh": "Orb Vallis - Spaceport Enemies",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Orb Vallis - Temple of Profit Enemies": {
+      "nameZh": "Orb Vallis - Temple of Profit Enemies",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Orm Basilisk": {
+      "nameZh": "奥穆蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Crewman": {
+      "nameZh": "奥穆船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Detron Crewman": {
+      "nameZh": "奥穆德特昂船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Disc Moa": {
+      "nameZh": "奥穆圆盘恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Elite Crewman": {
+      "nameZh": "奥穆精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Engineer": {
+      "nameZh": "奥穆工程师",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Gox": {
+      "nameZh": "奥穆神锋战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Harpi": {
+      "nameZh": "奥穆鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Moa": {
+      "nameZh": "奥穆恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Nemes": {
+      "nameZh": "Orm Nemes",
+      "factionZh": "",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "en_fallback"
+    },
+    "Orm Nullifier Crewman": {
+      "nameZh": "奥穆虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Numon": {
+      "nameZh": "奥穆撕裂者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Pilot": {
+      "nameZh": "奥穆飞行员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Railgun Moa": {
+      "nameZh": "奥穆磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Ranger": {
+      "nameZh": "Orm Ranger",
+      "factionZh": "",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "en_fallback"
+    },
+    "Orm Ranger Crewman": {
+      "nameZh": "奥穆突击船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Shield Osprey": {
+      "nameZh": "奥穆护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Shockwave Moa": {
+      "nameZh": "奥穆震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Stropha Crewman": {
+      "nameZh": "奥穆诡计之刃船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Tech": {
+      "nameZh": "奥穆技工",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Vambac": {
+      "nameZh": "奥穆威击者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Weaver": {
+      "nameZh": "奥穆旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orm Zerca": {
+      "nameZh": "奥穆狂暴者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 面纱比邻星（Corpus）",
+      "zhSource": "de_public_export"
+    },
+    "Orokin Drone": {
+      "nameZh": "奥罗金无人机",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Orokin Spectator": {
+      "nameZh": "奥罗金观察使",
+      "factionZh": "堕落者 / Orokin",
+      "locationZh": "虚空 / 虚空裂缝",
+      "zhSource": "de_public_export"
+    },
+    "Orokin Storage Container": {
+      "nameZh": "奥罗金存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Orphid Husks": {
+      "nameZh": "兰花外皮",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Orphid Specter": {
+      "nameZh": "兰花魅影",
+      "factionZh": "魅影",
+      "locationZh": "地球 · 落银树庭圣坛（使用药剂召唤）",
+      "zhSource": "de_public_export"
+    },
+    "Ortholyst": {
+      "nameZh": "直垂使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Oxium Osprey": {
+      "nameZh": "奥席金属鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Pelna Cade": {
+      "nameZh": "Pelna Cade",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Penta Ranger": {
+      "nameZh": "潘塔突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Phorid": {
+      "nameZh": "Phorid",
+      "factionZh": "Infested",
+      "locationZh": "Infested 入侵刺杀节点",
+      "zhSource": "de_public_export"
+    },
+    "Plains Commander": {
+      "nameZh": "平野指挥官",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Polyp-Hog Juggernaut": {
+      "nameZh": "寻息巨兽",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · 魔胎之境（殁世幽都）",
+      "zhSource": "de_public_export"
+    },
+    "Powerfist": {
+      "nameZh": "重击手",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Primm": {
+      "nameZh": "Primm",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Prod Crewman": {
+      "nameZh": "监工船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Profit-Taker": {
+      "nameZh": "利润收割者",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Protector Stalker": {
+      "nameZh": "卫护追猎者",
+      "factionZh": "追猎者",
+      "locationZh": "星图任务随机刺杀（守护追猎者）",
+      "zhSource": "de_public_export"
+    },
+    "Pyr Captain": {
+      "nameZh": "Pyr 舰长",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Quanta Ranger": {
+      "nameZh": "量子切割器突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Rabbleback Hyena": {
+      "nameZh": "烈背鬣狗",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Railgun Moa": {
+      "nameZh": "磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Rana Del": {
+      "nameZh": "Rana Del",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Ranger": {
+      "nameZh": "突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Raptor": {
+      "nameZh": "猛禽",
+      "factionZh": "Corpus",
+      "locationZh": "欧罗巴 · Naamah 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Raptor Mt": {
+      "nameZh": "猛禽 Mt",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Raptor Ns": {
+      "nameZh": "猛禽 Ns",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Raptor Rv": {
+      "nameZh": "猛禽 Rv",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Raptor Rx": {
+      "nameZh": "猛禽 Rx",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Rare Corpus Storage Container": {
+      "nameZh": "稀有 Corpus 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Rare Grineer Storage Container": {
+      "nameZh": "稀有 Grineer 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Rare Orokin Storage Container": {
+      "nameZh": "稀有奥罗金存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Ratel": {
+      "nameZh": "蜜獾",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Rathuum Broadcaster": {
+      "nameZh": "死亡角斗场直播者",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export"
+    },
+    "Ravenous Golden Maw": {
+      "nameZh": "贪婪黄金喉兽",
+      "factionZh": "Orokin",
+      "locationZh": "双衍王境 / 内战系列任务",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Ravenous Void Angel": {
+      "nameZh": "贪婪虚空天使",
+      "factionZh": "虚空",
+      "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Recon Commander": {
+      "nameZh": "侦查指挥官",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Regulator": {
+      "nameZh": "调整者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Reinforced Corpus Storage Container": {
+      "nameZh": "强化 Corpus 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Reinforced Grineer Storage Container": {
+      "nameZh": "强化 Grineer 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Reinforced Orokin Storage Container": {
+      "nameZh": "强化奥罗金存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Remech Osprey": {
+      "nameZh": "再启动鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Rogg-417": {
+      "nameZh": "Rogg-417",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Rogue Arcocanid": {
+      "nameZh": "暴戾弧犬",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Rogue Bonewidow": {
+      "nameZh": "暴戾骨骸寡妇",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Rogue Culverin": {
+      "nameZh": "暴戾重型炮兵",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Rogue Voidrig": {
+      "nameZh": "暴戾虚空锐将",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Roller": {
+      "nameZh": "滚子",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Roller Sentry": {
+      "nameZh": "滚子哨兵",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Rupturing Fragment": {
+      "nameZh": "爆裂断肢",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Ryoku": {
+      "nameZh": "忍力",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export"
+    },
+    "Ryoku Shadow Clone Master": {
+      "nameZh": "Ryoku Shadow Clone Master",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Sap Comba": {
+      "nameZh": "衰竭驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Sap Scrambus": {
+      "nameZh": "衰竭扰敌员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Sapping Osprey": {
+      "nameZh": "基蚀鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Saturn Six Fugitive": {
+      "nameZh": "土星六号逃犯",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Scaldra Barbican": {
+      "nameZh": "炽蛇军守卫者",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+      "zhSource": "de_public_export"
+    },
+    "Scaldra Dedicant": {
+      "nameZh": "炽蛇军献身者",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+      "zhSource": "de_public_export"
+    },
+    "Scaldra Eradicator": {
+      "nameZh": "炽蛇军根除者",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+      "zhSource": "de_public_export"
+    },
+    "Scaldra Flayer": {
+      "nameZh": "炽蛇军剥皮者",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+      "zhSource": "de_public_export"
+    },
+    "Scaldra Jaeger": {
+      "nameZh": "炽蛇军神枪手",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+      "zhSource": "de_public_export"
+    },
+    "Scaldra Screamer": {
+      "nameZh": "炽蛇军尖啸者",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+      "zhSource": "de_public_export"
+    },
+    "Scaldra Ti-92": {
+      "nameZh": "炽蛇军 TI-92 运兵车",
+      "factionZh": "炽蛇军",
+      "locationZh": "霍瓦尼亚 (1999) · 炽蛇军任务",
+      "zhSource": "de_public_export"
+    },
+    "Scathing Whisper": {
+      "nameZh": "尖刻低语",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Scavenger Drone": {
+      "nameZh": "清道夫无人机",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Scorch": {
+      "nameZh": "怒焚者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Scorpion": {
+      "nameZh": "天蝎",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Armaments Director": {
+      "nameZh": "鬣猪军备主管",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Attack Drone": {
+      "nameZh": "鬣猪攻击型无人机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Crewman": {
+      "nameZh": "鬣猪船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Decoy Moa": {
+      "nameZh": "鬣猪诱饵恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Demolition Director": {
+      "nameZh": "鬣猪拆除总监",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Drone": {
+      "nameZh": "鬣猪无人机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Drover Bursa": {
+      "nameZh": "鬣猪驱引金流恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Elite Crewman": {
+      "nameZh": "鬣猪精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Energy Chief": {
+      "nameZh": "鬣猪能源主管",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Grenadier Crewman": {
+      "nameZh": "鬣猪掷弹船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Heavy Trencher": {
+      "nameZh": "鬣猪重型掘沟者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Joro Raknoid": {
+      "nameZh": "鬣猪乔罗蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Laser Moa": {
+      "nameZh": "鬣猪激光恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Latro Raknoid": {
+      "nameZh": "鬣猪掠夺蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Legionary": {
+      "nameZh": "鬣猪重兵",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Light Trencher": {
+      "nameZh": "鬣猪轻型掘沟者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Lythrum Raknoid": {
+      "nameZh": "鬣猪血花蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Mine Osprey": {
+      "nameZh": "鬣猪地雷鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Mite Raknoid": {
+      "nameZh": "鬣猪微螨蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Obviator": {
+      "nameZh": "鬣猪化险者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Plasmor Crewman": {
+      "nameZh": "鬣猪离子枪船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Provisor": {
+      "nameZh": "鬣猪采办者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Railgun Moa": {
+      "nameZh": "鬣猪磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Research Chief": {
+      "nameZh": "鬣猪研究主管",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Shield Osprey": {
+      "nameZh": "鬣猪护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Shockwave Moa": {
+      "nameZh": "鬣猪震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Sniper Ranger": {
+      "nameZh": "鬣猪狙击手突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scrofa Strike Director": {
+      "nameZh": "鬣猪突击主管",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Scyto Raknoid": {
+      "nameZh": "赛托蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Seeker": {
+      "nameZh": "追踪者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Sensor Regulator": {
+      "nameZh": "感应调整者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Sentient Research Director": {
+      "nameZh": "Sentient 研究主管",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Shadow Stalker": {
+      "nameZh": "黑影追猎者",
+      "factionZh": "追猎者",
+      "locationZh": "星图任务随机刺杀（暗影追猎者）",
+      "zhSource": "de_public_export"
+    },
+    "Shield Dargyn": {
+      "nameZh": "护盾轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Shield Drone": {
+      "nameZh": "护盾无人机",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus / 虚空节点",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Shield Lancer": {
+      "nameZh": "盾枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Shield Osprey": {
+      "nameZh": "护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "中断任务（爆破使）",
+      "zhSource": "de_public_export"
+    },
+    "Shield-Hellion Dargyn": {
+      "nameZh": "护盾恶徒轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Shik Tal": {
+      "nameZh": "希克·塔尔（三霸）",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 任务随机入侵（三霸）",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Shock Draga": {
+      "nameZh": "电击疏浚兵",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Shockwave Moa": {
+      "nameZh": "震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Shuffling Fragment": {
+      "nameZh": "蹒跚断肢",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Sikula": {
+      "nameZh": "水雷无人机",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Sister Of Parvos (Ascension Mode Steel Path)": {
+      "nameZh": "Sister Of Parvos (Ascension Mode Steel Path)",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Sister Of Parvos (Ascension Mode)": {
+      "nameZh": "Sister Of Parvos (Ascension Mode)",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Slo Comba": {
+      "nameZh": "滞缓驱逐员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Slo Scrambus": {
+      "nameZh": "滞缓扰敌员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Sniper Crewman": {
+      "nameZh": "狙击手船员",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Special Duty Coildrive": {
+      "nameZh": "特殊型线圈滚轮",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Splintrix": {
+      "nameZh": "芒刺冲锋艇",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Sprag": {
+      "nameZh": "斯普拉",
+      "factionZh": "Grineer",
+      "locationZh": "虚空破坏任务（双子小 Boss）",
+      "zhSource": "de_public_export"
+    },
+    "Stalker": {
+      "nameZh": "追猎者",
+      "factionZh": "追猎者",
+      "locationZh": "星图任务随机刺杀（追猎者）",
+      "zhSource": "de_public_export"
+    },
+    "Striker Moa": {
+      "nameZh": "打击恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 战舰节点",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Summulyst": {
+      "nameZh": "召唤使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Sump Captor": {
+      "nameZh": "Sump Captor",
+      "factionZh": "",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "en_fallback"
+    },
+    "Sump Cataphract": {
+      "nameZh": "Sump Cataphract",
+      "factionZh": "",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "en_fallback"
+    },
+    "Sump Grenadier": {
+      "nameZh": "Sump Grenadier",
+      "factionZh": "",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "en_fallback"
+    },
+    "Swarm Mutalist Moa": {
+      "nameZh": "异融胞群恐鸟",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Symbilyst": {
+      "nameZh": "共生使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Syzygy Attack Drone": {
+      "nameZh": "朔望攻击型无人机",
+      "factionZh": "Infested",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Syzygy Denial Bursa": {
+      "nameZh": "朔望守护金流恐鸟",
+      "factionZh": "Infested",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Syzygy Light Trencher": {
+      "nameZh": "朔望轻型掘沟者",
+      "factionZh": "Infested",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Syzygy Mite Raknoid": {
+      "nameZh": "朔望微螨蛛形机",
+      "factionZh": "Infested",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Syzygy Prod Crewman": {
+      "nameZh": "朔望监工船员",
+      "factionZh": "Infested",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Syzygy Shockwave Moa": {
+      "nameZh": "朔望震荡恐鸟",
+      "factionZh": "Infested",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Syzygy Sniper Ranger": {
+      "nameZh": "朔望狙击手突击队员",
+      "factionZh": "Infested",
+      "locationZh": "金星 · 深矿（奥布山谷地下赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Tamm": {
+      "nameZh": "塔姆（指数经纪人）",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Tar Mutalist Moa": {
+      "nameZh": "异融焦油恐鸟",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Tarask Bursa": {
+      "nameZh": "穷凶金流恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天（Corpus 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Taro Basilisk": {
+      "nameZh": "泰洛蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Crewman": {
+      "nameZh": "泰洛船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Crewship": {
+      "nameZh": "Taro Crewship",
+      "factionZh": "",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "en_fallback"
+    },
+    "Taro Detron Crewman": {
+      "nameZh": "泰洛德特昂船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Disc Moa": {
+      "nameZh": "泰洛圆盘恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Elite Crewman": {
+      "nameZh": "泰洛精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Engineer": {
+      "nameZh": "泰洛工程师",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Harpi": {
+      "nameZh": "泰洛鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Moa": {
+      "nameZh": "泰洛恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Nullifier Crewman": {
+      "nameZh": "泰洛虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Numon": {
+      "nameZh": "泰洛撕裂者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Pilot": {
+      "nameZh": "泰洛飞行员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Railgun Moa": {
+      "nameZh": "泰洛磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Ranger Crewman": {
+      "nameZh": "泰洛突击船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Secura Osprey": {
+      "nameZh": "泰洛保障鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Shield Osprey": {
+      "nameZh": "泰洛护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Shockwave Moa": {
+      "nameZh": "泰洛震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Stropha Crewman": {
+      "nameZh": "泰洛诡计之刃船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Tech": {
+      "nameZh": "泰洛技师",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Vambac": {
+      "nameZh": "泰洛威击者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Weaver": {
+      "nameZh": "泰洛旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Taro Zerca": {
+      "nameZh": "泰洛狂暴者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 金星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Techrot Babau": {
+      "nameZh": "科腐者疫胞",
+      "factionZh": "科腐者",
+      "locationZh": "霍瓦尼亚 (1999) · 科腐者任务",
+      "zhSource": "de_public_export"
+    },
+    "Techrot Galliflex": {
+      "nameZh": "科腐怒袭者",
+      "factionZh": "科腐者",
+      "locationZh": "霍瓦尼亚 (1999) · 科腐者任务",
+      "zhSource": "de_public_export"
+    },
+    "Techrot Matmas": {
+      "nameZh": "科腐者跛骸",
+      "factionZh": "科腐者",
+      "locationZh": "霍瓦尼亚 (1999) · 科腐者任务",
+      "zhSource": "de_public_export"
+    },
+    "Techrot Obsolyte": {
+      "nameZh": "科腐弃绝者",
+      "factionZh": "科腐者",
+      "locationZh": "霍瓦尼亚 (1999) · 科腐者任务",
+      "zhSource": "de_public_export"
+    },
+    "Techrot Scaart": {
+      "nameZh": "科腐者恐形兽",
+      "factionZh": "科腐者",
+      "locationZh": "霍瓦尼亚 (1999) · 科腐者任务",
+      "zhSource": "de_public_export"
+    },
+    "Techrot Skuzzi": {
+      "nameZh": "科腐不洁者",
+      "factionZh": "科腐者",
+      "locationZh": "霍瓦尼亚 (1999) · 科腐者任务",
+      "zhSource": "de_public_export"
+    },
+    "Techrot Volatile Galliflex": {
+      "nameZh": "科腐爆炸怒袭者",
+      "factionZh": "科腐者",
+      "locationZh": "霍瓦尼亚 (1999) · 科腐者任务",
+      "zhSource": "de_public_export"
+    },
+    "Temporal Dreg": {
+      "nameZh": "滞缓无人机",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    },
+    "Tenno Specter": {
+      "nameZh": "Tenno 魅影",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export"
+    },
+    "Terra Ambulas": {
+      "nameZh": "大地智踱恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Anti Moa": {
+      "nameZh": "大地逆进恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Attack Drone": {
+      "nameZh": "大地攻击型无人机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Cestra Manker": {
+      "nameZh": "Terra Cestra Manker",
+      "factionZh": "",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "en_fallback"
+    },
+    "Terra Crewman": {
+      "nameZh": "大地船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Detron Crewman": {
+      "nameZh": "Terra Detron Crewman",
+      "factionZh": "",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "en_fallback"
+    },
+    "Terra Elite Crewman": {
+      "nameZh": "大地精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Elite Embattor Moa": {
+      "nameZh": "大地精英布阵恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Elite Overtaker": {
+      "nameZh": "大地精英掷弹者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Elite Provisor": {
+      "nameZh": "大地精英采办者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Elite Raptor Sx": {
+      "nameZh": "大地精英猛禽 Sx",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Elite Trencher": {
+      "nameZh": "大地精英掘沟者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Embattor Moa": {
+      "nameZh": "大地布阵恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Jackal": {
+      "nameZh": "大地豺狼",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Jailer": {
+      "nameZh": "大地狱吏",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Manker": {
+      "nameZh": "大地残害者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Moa": {
+      "nameZh": "大地恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Nullifier Crewman": {
+      "nameZh": "大地虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Overtaker": {
+      "nameZh": "大地掷弹者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Oxium Osprey": {
+      "nameZh": "大地奥席金属鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Plasmor Crewman": {
+      "nameZh": "大地离子枪船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Provisor": {
+      "nameZh": "大地采办者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Railgun Moa": {
+      "nameZh": "大地磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Raptor Sx": {
+      "nameZh": "大地猛禽 Sx",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Research Crewman": {
+      "nameZh": "Terra Research Crewman",
+      "factionZh": "",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "en_fallback"
+    },
+    "Terra Shield Osprey": {
+      "nameZh": "大地护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Shockwave Moa": {
+      "nameZh": "大地震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Sniper Crewman": {
+      "nameZh": "大地狙击手船员",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Terra Trencher": {
+      "nameZh": "大地掘沟者",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Test Moa": {
+      "nameZh": "测试恐鸟",
+      "factionZh": "",
+      "locationZh": "Corpus 星图 / 九重天节点",
+      "zhSource": "de_public_export"
+    },
+    "Thalmin Entrati Coffer": {
+      "nameZh": "桑明英择谛宝匣",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "The Anatomizer": {
+      "nameZh": "断肢解构者",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "The Fragmented Suzerain": {
+      "nameZh": "接肢宗主",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "The Hollow Vein": {
+      "nameZh": "断肢空脉",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "The Sergeant": {
+      "nameZh": "海军陆战队中士",
+      "factionZh": "Corpus",
+      "locationZh": "火卫一 · Iliad 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "The Severed Warden": {
+      "nameZh": "断肢看守",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "The Unseeing Herald": {
+      "nameZh": "盲视使者",
+      "factionZh": "低语者",
+      "locationZh": "火卫二 · 阿尔布雷希特实验室（低语者）",
+      "zhSource": "de_public_export"
+    },
+    "Thermic Raknoid": {
+      "nameZh": "热力蛛形机",
+      "factionZh": "Corpus",
+      "locationZh": "Corpus 星图节点（金星/木星/欧罗巴/海王星/冥王星）",
+      "zhSource": "de_public_export"
+    },
+    "Thrax Centurion": {
+      "nameZh": "凶魂百夫长",
+      "factionZh": "双衍王境",
+      "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+      "zhSource": "de_public_export"
+    },
+    "Thrax Legatus": {
+      "nameZh": "凶魂副将",
+      "factionZh": "双衍王境",
+      "locationZh": "扎里曼号 / 月球结合生存 / 双衍王境",
+      "zhSource": "de_public_export"
+    },
+    "Tia Mayn": {
+      "nameZh": "Tia Mayn",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Torment (Level 0 - 100)": {
+      "nameZh": "折磨 (等级 0 - 100)",
+      "factionZh": "侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "composed:acolyte:wfcd_worldstate:languages:/lotus/language/game/controlacolyte"
+    },
+    "Toxic Ancient": {
+      "nameZh": "远古剧毒者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Toxic Crawler": {
+      "nameZh": "剧毒爬行者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Trooper": {
+      "nameZh": "骑兵",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Trooper Survivor": {
+      "nameZh": "骑兵幸存者",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 星图节点（地球/火星/谷神星/土星/赛德娜）",
+      "zhSource": "de_public_export"
+    },
+    "Turret": {
+      "nameZh": "炮台",
+      "factionZh": "Corpus",
+      "locationZh": "塔乌星系 · 佩里塔叛乱（Tau）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Ballista": {
+      "nameZh": "巨牙弩炮",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Bombard": {
+      "nameZh": "巨牙轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Butcher": {
+      "nameZh": "巨牙屠夫",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Command Dargyn": {
+      "nameZh": "巨牙指挥轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Dargyn": {
+      "nameZh": "巨牙轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Elite Lancer": {
+      "nameZh": "巨牙精英枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Eviscerator": {
+      "nameZh": "巨牙开膛者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Flameblade": {
+      "nameZh": "巨牙烈焰刀客",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Heavy Gunner": {
+      "nameZh": "巨牙重型机枪手",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Hellion": {
+      "nameZh": "巨牙恶徒",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Lancer": {
+      "nameZh": "巨牙枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Mortar Bombard": {
+      "nameZh": "巨牙迫击炮轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Napalm": {
+      "nameZh": "巨牙火焰轰击者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Predator": {
+      "nameZh": "巨牙掠食者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Reaver": {
+      "nameZh": "巨牙掠夺者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Roller": {
+      "nameZh": "巨牙滚子",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Seeker": {
+      "nameZh": "巨牙追踪者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Shield Dargyn": {
+      "nameZh": "巨牙护盾轻型艇",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Shield Lancer": {
+      "nameZh": "巨牙盾枪兵",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Thumper": {
+      "nameZh": "巨牙重击者",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Thumper Bull": {
+      "nameZh": "巨牙重击者公牛",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Thumper Doma": {
+      "nameZh": "巨牙重击者朵玛",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tusk Trooper": {
+      "nameZh": "巨牙骑兵",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · 夜灵平野（希图斯）",
+      "zhSource": "de_public_export"
+    },
+    "Tyl Regor": {
+      "nameZh": "泰尔·雷工",
+      "factionZh": "Grineer",
+      "locationZh": "天王星 · Titania 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Typholyst": {
+      "nameZh": "巨锤使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Tyro Conculyst": {
+      "nameZh": "初级震荡使",
+      "factionZh": "Sentient",
+      "locationZh": "月球 / 面纱比邻星 / 结合点（Sentient）",
+      "zhSource": "de_public_export"
+    },
+    "Uncommon Corpus Storage Container": {
+      "nameZh": "罕见 Corpus 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Uncommon Grineer Storage Container": {
+      "nameZh": "罕见 Grineer 存储容器",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export_dict"
+    },
+    "Undying Flyer": {
+      "nameZh": "不死飞行者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Vallis Surveillance Drone": {
+      "nameZh": "山谷侦查无人机",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Anti Moa": {
+      "nameZh": "气雾逆进恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Aquila": {
+      "nameZh": "气雾天鹰",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Bioengineer": {
+      "nameZh": "气雾 生物工程师",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Crewman": {
+      "nameZh": "气雾船员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Detron Crewman": {
+      "nameZh": "气雾德特昂船员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Detron Ranger": {
+      "nameZh": "气雾德特昂突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Elite Crewman": {
+      "nameZh": "气雾精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Elite Ranger": {
+      "nameZh": "气雾精英突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Fusion Moa": {
+      "nameZh": "气雾融合恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Moa": {
+      "nameZh": "气雾恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Nullifier": {
+      "nameZh": "气雾虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Nullifier Ranger": {
+      "nameZh": "气雾虚能突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Oxium Osprey": {
+      "nameZh": "气雾奥席金属鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Prod Crewman": {
+      "nameZh": "气雾监工船员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Railgun Moa": {
+      "nameZh": "气雾磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Sapping Osprey": {
+      "nameZh": "气雾基蚀鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Shield Osprey": {
+      "nameZh": "气雾护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Shockwave Moa": {
+      "nameZh": "气雾震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Sniper Crewman": {
+      "nameZh": "气雾狙击手船员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Sniper Ranger": {
+      "nameZh": "气雾狙击手突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Tech": {
+      "nameZh": "气雾技师",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vapos Tech Ranger": {
+      "nameZh": "气雾技师突击队员",
+      "factionZh": "Corpus",
+      "locationZh": "木星 · 气体城市",
+      "zhSource": "de_public_export"
+    },
+    "Vay Hek Terra Frame": {
+      "nameZh": "韦·海克地球外装战甲",
+      "factionZh": "Grineer",
+      "locationZh": "地球 · Oro 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Ved Xol": {
+      "nameZh": "Ved Xol",
+      "factionZh": "Corpus",
+      "locationZh": "海王星 · 指数之场",
+      "zhSource": "de_public_export"
+    },
+    "Vem Tabook": {
+      "nameZh": "维姆·塔布克（三霸）",
+      "factionZh": "Grineer",
+      "locationZh": "Grineer 任务随机入侵（三霸）",
+      "zhSource": "curated_enemy_zh"
+    },
+    "Ven'Kra Tel": {
+      "nameZh": "文克拉·泰尔",
+      "factionZh": "Grineer",
+      "locationZh": "虚空破坏任务（双子小 Boss）",
+      "zhSource": "de_public_export"
+    },
+    "Vena": {
+      "nameZh": "维纳",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "de_public_export"
+    },
+    "Venin Mutalist": {
+      "nameZh": "蛇毒异融体",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Verd-Ie": {
+      "nameZh": "Verd-Ie",
+      "factionZh": "",
+      "locationZh": "星图 / 特别任务敌人",
+      "zhSource": "en_fallback"
+    },
+    "Violence (Level 0 - 100)": {
+      "nameZh": "暴力 (等级 0 - 100)",
+      "factionZh": "侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "composed:acolyte:wfcd_worldstate:languages:/lotus/language/game/duellistacolyte"
+    },
+    "Vivisect Director": {
+      "nameZh": "活体解剖主管",
+      "factionZh": "Corpus",
+      "locationZh": "金星 · 奥布山谷（福尔图娜）",
+      "zhSource": "de_public_export"
+    },
+    "Void Angel": {
+      "nameZh": "虚空天使",
+      "factionZh": "虚空",
+      "locationZh": "扎里曼号（休眠天使唤醒 / 赏金）",
+      "zhSource": "de_public_export"
+    },
+    "Void Shade": {
+      "nameZh": "虚空之影",
+      "factionZh": "追猎者 / 侍僧",
+      "locationZh": "钢铁之路任务（侍僧随机入侵）",
+      "zhSource": "de_public_export"
+    },
+    "Volatile Runner": {
+      "nameZh": "爆炸奔跑者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Basilisk": {
+      "nameZh": "沃拉蛇妖战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Crewman": {
+      "nameZh": "沃拉船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Detron Crewman": {
+      "nameZh": "沃拉德特昂船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Disc Moa": {
+      "nameZh": "沃拉圆盘恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Elite Crewman": {
+      "nameZh": "沃拉精英船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Engineer": {
+      "nameZh": "沃拉工程师",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Gox": {
+      "nameZh": "沃拉神锋战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Harpi": {
+      "nameZh": "沃拉鹰掠战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Moa": {
+      "nameZh": "沃拉恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Nullifier Crewman": {
+      "nameZh": "沃拉虚能船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Numon": {
+      "nameZh": "沃拉撕裂者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Pilot": {
+      "nameZh": "沃拉飞行员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Railgun Moa": {
+      "nameZh": "沃拉磁轨炮恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Ranger Crewman": {
+      "nameZh": "沃拉突击船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Shield Osprey": {
+      "nameZh": "沃拉护盾鱼鹰",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Shockwave Moa": {
+      "nameZh": "沃拉震荡恐鸟",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Stropha Crewman": {
+      "nameZh": "沃拉诡计之刃船员",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Tech": {
+      "nameZh": "沃拉技工",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Vambac": {
+      "nameZh": "沃拉威击者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Weaver": {
+      "nameZh": "沃拉旋织战机",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Vorac Zerca": {
+      "nameZh": "沃拉狂暴者",
+      "factionZh": "Corpus",
+      "locationZh": "九重天 · 冥王星比邻星",
+      "zhSource": "de_public_export"
+    },
+    "Wolf Of Saturn Six": {
+      "nameZh": "土星六号之狼",
+      "factionZh": "Grineer",
+      "locationZh": "土星六号之狼（信标召唤）",
+      "zhSource": "de_public_export"
+    },
+    "Zealoid Prelate": {
+      "nameZh": "狂热主教",
+      "factionZh": "Infested",
+      "locationZh": "火卫二 · Exequias 刺杀",
+      "zhSource": "de_public_export"
+    },
+    "Zealot Baptizer": {
+      "nameZh": "狂热施洗者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Zealot Herald": {
+      "nameZh": "狂热传令者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Zealot Proselytizer": {
+      "nameZh": "狂热劝导者",
+      "factionZh": "Infested",
+      "locationZh": "Infested 节点（火卫二/阋神星/黑暗地带）",
+      "zhSource": "de_public_export"
+    },
+    "Zeplen": {
+      "nameZh": "齐普林飞船",
+      "factionZh": "Grineer",
+      "locationZh": "九重天（Grineer 比邻星）",
+      "zhSource": "de_public_export"
+    }
+  }
+}

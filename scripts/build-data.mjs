@@ -840,6 +840,9 @@ export async function build(customOptions = {}) {
   }
 
   // B. 扫描 enemyModTables
+  const enemyDictAll = fs.existsSync(path.join(CONFIG_DIR, 'enemy-zh-locations.json'))
+    ? (JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, 'enemy-zh-locations.json'), 'utf8')).enemies || {})
+    : {};
   for (const em of dropsAll.enemyModTables || []) {
     const enemyName = em.enemyName || 'Unknown Enemy';
     const rawDropChance = em.enemyModDropChance || em.ememyModDropChance || 0;
@@ -849,9 +852,11 @@ export async function build(customOptions = {}) {
     const baseSourceId = `enemy_${enemyName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`.replace(/^_+|_+$/g, '');
     const sourceId = registerUniqueSourceId(baseSourceId);
 
-    const enemyMapping = zhMap.enemies?.[enemyName];
+    const enemyMapping = enemyDictAll[enemyName] || zhMap.enemies?.[enemyName];
     const enemyZh = enemyMapping?.nameZh || enemyName;
     const enemyZhSource = enemyMapping?.zhSource || 'en_fallback';
+    const enemyLocationZh = enemyMapping?.locationZh || '';
+    const enemyFactionZh = enemyMapping?.factionZh || '';
 
     const nameEn = `Enemy: ${enemyName}`;
     const nameZh = `敌人: ${enemyZh}`;
@@ -911,6 +916,8 @@ export async function build(customOptions = {}) {
       enemyName,
       enemyNameZh: enemyZh,
       enemyNameZhSource: enemyZhSource,
+      enemyLocationZh,
+      enemyFactionZh,
       enemyModDropChance: dropChanceNum,
       rewards: processedMods
     };
@@ -1417,6 +1424,8 @@ export async function build(customOptions = {}) {
           quantity: r.quantity || 1,
           rarity: r.rarity,
           enemyModDropChance: src.enemyModDropChance ?? null,
+          locationZh: src.enemyLocationZh || null,
+          factionZh: src.enemyFactionZh || null,
           historicalEvent: Boolean(src.historicalEvent),
           eventGroup: src.eventGroup || null,
           officialNoticeUrl: src.officialNoticeUrl || null,
