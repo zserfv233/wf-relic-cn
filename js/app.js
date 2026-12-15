@@ -190,7 +190,12 @@ const state = {
       return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     } catch { return {}; }
   })(),
-  plannerShowOwnedAuto: true,
+  plannerShowOwnedAuto: (() => {
+    try {
+      const v = localStorage.getItem('wf_planner_auto_owned_v1');
+      return v === null ? true : v !== 'false';
+    } catch { return true; }
+  })(),
   plannerQuery: '',
   plannerOnlyOwnedRelics: false,
   plannerObtainableOnly: false,
@@ -4847,15 +4852,15 @@ function setupEventListeners() {
     });
   }
 
-  // 顶部分类导航切换（全站同页切换，保持顶部栏、全局搜索与弹窗一致）
+  // 顶部分类导航切换（全站同页切换，保持顶部栏、全局搜索与弹窗一致，并保留 #view= 刷新不丢页）
   elements.mainNav.querySelectorAll('.nav-tab-btn[data-view]').forEach(btn => {
     btn.addEventListener('click', () => {
       const v = btn.getAttribute('data-view');
       switchView(v);
-      if (v === 'inventory' || v === 'live') {
+      if (v && v !== 'relics') {
         history.replaceState(null, '', `#view=${v}`);
       } else if (window.location.hash.startsWith('#view=')) {
-        history.replaceState(null, '', window.location.pathname);
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
       }
     });
   });
@@ -5091,8 +5096,10 @@ function setupEventListeners() {
     });
   }
   if (elements.plannerAutoOwnedToggle) {
+    elements.plannerAutoOwnedToggle.checked = state.plannerShowOwnedAuto;
     elements.plannerAutoOwnedToggle.addEventListener('change', (e) => {
       state.plannerShowOwnedAuto = e.target.checked;
+      try { localStorage.setItem('wf_planner_auto_owned_v1', String(state.plannerShowOwnedAuto)); } catch {}
       renderPrimePlanner();
     });
   }
