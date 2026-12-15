@@ -565,3 +565,17 @@ describe('敌人掉落中文名与出没地点展示 (Summoner\'s Wrath 等)', (
     assert.equal(withLoc.length, enemies.length, '所有敌人来源均需有出没地点提示');
   });
 });
+
+describe('Prime 收集计划保存解构回归（防止已制作/目标被重置为收集中）', () => {
+  it('app.js 的 savePrimePlanTargets 与 savePrimeCraftedStates 正确读取 merged.targetMeta / merged.craftedStates', () => {
+    const appJs = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+    const fnTargets = appJs.slice(appJs.indexOf('function savePrimePlanTargets()'), appJs.indexOf('function populatePlannerSelect()'));
+    assert.match(fnTargets, /state\.primeTargetMeta\s*=\s*merged\.targetMeta/);
+    assert.match(fnTargets, /state\.primePlanTargets\s*=\s*merged\.primeTargets/);
+    assert.match(fnTargets, /state\.primeRemovedTargets\s*=\s*merged\.removedTargets/);
+
+    const fnCrafted = appJs.slice(appJs.indexOf('function savePrimeCraftedStates()'), appJs.indexOf('function renderPrimePlanner()'));
+    assert.match(fnCrafted, /state\.primeCraftedMeta\s*=\s*merged\.craftedMeta/);
+    assert.match(fnCrafted, /state\.primeCraftedStates\s*=\s*merged\.craftedStates/);
+  });
+});

@@ -4258,16 +4258,15 @@ function savePrimePlanTargets() {
       fallbackUpdatedAt: Date.now(),
       fallbackDeviceId: devId
     });
-    const mergedMeta = mergeTargetMeta(localMeta, diskMeta, {
+    const merged = mergeTargetMeta(localMeta, diskMeta, {
       localTargets: state.primePlanTargets,
       localRemoved: state.primeRemovedTargets,
       remoteTargets: Array.isArray(diskTargets) ? diskTargets : [],
       remoteRemoved: Array.isArray(diskRemoved) ? diskRemoved : []
     });
-    const lists = targetMetaToLists(mergedMeta, state.primePlanTargets);
-    state.primeTargetMeta = mergedMeta;
-    state.primePlanTargets = lists.targets;
-    state.primeRemovedTargets = lists.removed;
+    state.primeTargetMeta = merged.targetMeta;
+    state.primePlanTargets = merged.primeTargets;
+    state.primeRemovedTargets = merged.removedTargets;
     localStorage.setItem('wf_prime_plan_v1', JSON.stringify(state.primePlanTargets));
     localStorage.setItem('wf_prime_removed_v1', JSON.stringify(state.primeRemovedTargets));
     localStorage.setItem('wf_prime_target_meta_v1', JSON.stringify(state.primeTargetMeta));
@@ -4314,12 +4313,12 @@ function savePrimeCraftedStates() {
       fallbackUpdatedAt: Date.now(),
       fallbackDeviceId: devId
     });
-    const mergedMeta = mergeCraftedMeta(localMeta, diskMeta, {
+    const merged = mergeCraftedMeta(localMeta, diskMeta, {
       localStates: state.primeCraftedStates,
       remoteStates: diskStates && typeof diskStates === 'object' ? diskStates : {}
     });
-    state.primeCraftedMeta = mergedMeta;
-    state.primeCraftedStates = craftedMetaToStates(mergedMeta);
+    state.primeCraftedMeta = merged.craftedMeta;
+    state.primeCraftedStates = merged.craftedStates;
     localStorage.setItem('wf_prime_crafted_v1', JSON.stringify(state.primeCraftedStates));
     localStorage.setItem('wf_prime_crafted_meta_v1', JSON.stringify(state.primeCraftedMeta));
   } catch {}
