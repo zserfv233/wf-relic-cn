@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16T02:21:58.665Z",
+  "updatedAt": "2026-12-16T17:15:41.369Z",
   "varziaExpiry": "2027-01-07T19:20:00.000Z",
   "baroExpiry": "2026-12-27T14:00:00.000Z",
   "baroActive": false,
   "sources": {
     "varzia": {
       "status": "ok",
-      "updatedAt": "2026-12-16T02:21:58.665Z",
+      "updatedAt": "2026-12-16T17:15:41.369Z",
       "expiry": "2027-01-07T19:20:00.000Z",
       "count": 6,
       "relics": {
@@ -45,7 +45,7 @@
     "baro": {
       "status": "ok",
       "active": false,
-      "updatedAt": "2026-12-16T02:21:58.665Z",
+      "updatedAt": "2026-12-16T17:15:41.369Z",
       "expiry": "2026-12-27T14:00:00.000Z",
       "count": 0,
       "relics": {}
