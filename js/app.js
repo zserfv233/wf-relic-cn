@@ -64,6 +64,11 @@ import {
   convertLegacyChatgptBackup
 } from './lib/prime-planner.js';
 import {
+  DUCAT_PRESETS,
+  analyzeWarehousePrimeParts,
+  formatAdvisorCopyText
+} from './lib/ducat-advisor.js';
+import {
   buildQuickSyncUrl,
   encodeQuickSyncToken,
   decodeQuickSyncToken,
@@ -199,6 +204,33 @@ const state = {
   plannerQuery: '',
   plannerOnlyOwnedRelics: false,
   plannerObtainableOnly: false,
+
+  // 仓库 Prime 部件卖白金 vs 换金币 & 成套决策助手状态
+  advisorActiveTab: 'sell', // 'sell' | 'ducats' | 'sets' | 'watch'
+  advisorFilterQuery: '',
+  advisorConfig: (() => {
+    const defaults = {
+      preset: 'balanced',
+      ducatPerPlatThreshold: 10,
+      minSellPlat: 10,
+      priceType: 'sellMin',
+      protectPlanParts: true
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem('wf_ducat_advisor_cfg_v1') || 'null');
+      if (saved && typeof saved === 'object') {
+        return {
+          preset: typeof saved.preset === 'string' ? saved.preset : defaults.preset,
+          ducatPerPlatThreshold: Math.max(1, Math.min(50, Number(saved.ducatPerPlatThreshold) || 10)),
+          minSellPlat: Math.max(1, Math.min(200, Number(saved.minSellPlat) || 10)),
+          priceType: saved.priceType === 'buyMax' ? 'buyMax' : 'sellMin',
+          protectPlanParts: saved.protectPlanParts !== false
+        };
+      }
+    } catch {}
+    return defaults;
+  })(),
+  lastAdvisorAnalysis: null,
 
   // 活动弹窗
   activeModal: null, // { type: 'relic'|'item'|'arcane'|'riven'|'mod'|'source', id: string }
@@ -486,6 +518,33 @@ const elements = {
   invSortSelect: document.getElementById('inv-sort-select'),
   btnClearAllInventory: document.getElementById('btn-clear-all-inventory'),
   inventoryListContainer: document.getElementById('inventory-list-container'),
+
+  // Ducat vs Platinum & Set Advisor
+  ducatAdvisorModule: document.getElementById('ducat-advisor-module'),
+  advisorSummaryPill: document.getElementById('advisor-summary-pill'),
+  advisorScanBtn: document.getElementById('advisor-scan-btn'),
+  advisorPresetGroup: document.getElementById('advisor-preset-group'),
+  advisorThresholdInput: document.getElementById('advisor-threshold-input'),
+  advisorMinPlatInput: document.getElementById('advisor-min-plat-input'),
+  advisorPriceTypeSelect: document.getElementById('advisor-price-type-select'),
+  advisorProtectToggle: document.getElementById('advisor-protect-toggle'),
+  advisorKpiGrid: document.getElementById('advisor-kpi-grid'),
+  advisorKpiSellVal: document.getElementById('advisor-kpi-sell-val'),
+  advisorKpiSellSub: document.getElementById('advisor-kpi-sell-sub'),
+  advisorKpiDucatVal: document.getElementById('advisor-kpi-ducat-val'),
+  advisorKpiDucatSub: document.getElementById('advisor-kpi-ducat-sub'),
+  advisorKpiSetsVal: document.getElementById('advisor-kpi-sets-val'),
+  advisorKpiSetsSub: document.getElementById('advisor-kpi-sets-sub'),
+  advisorKpiWatchVal: document.getElementById('advisor-kpi-watch-val'),
+  advisorKpiWatchSub: document.getElementById('advisor-kpi-watch-sub'),
+  advisorTabs: document.getElementById('advisor-tabs'),
+  advisorTabCountSell: document.getElementById('advisor-tab-count-sell'),
+  advisorTabCountDucats: document.getElementById('advisor-tab-count-ducats'),
+  advisorTabCountSets: document.getElementById('advisor-tab-count-sets'),
+  advisorTabCountWatch: document.getElementById('advisor-tab-count-watch'),
+  advisorFilterInput: document.getElementById('advisor-filter-input'),
+  advisorCopyBtn: document.getElementById('advisor-copy-btn'),
+  advisorListContainer: document.getElementById('advisor-list-container'),
 
   // Modal & Toast
   detailModal: document.getElementById('detail-modal'),
@@ -4553,6 +4612,389 @@ function renderPrimePlanner() {
       openItemModal(row.getAttribute('data-planner-open-item'));
     });
   });
+
+  // 收集计划/制作状态或库存变更后，同步刷新仓库卖白金 vs 换金币决策助手
+  renderDucatAdvisor();
+}
+
+function saveAdvisorConfig() {
+  try {
+    localStorage.setItem('wf_ducat_advisor_cfg_v1', JSON.stringify(state.advisorConfig));
+  } catch {}
+}
+
+function syncAdvisorControlsUI() {
+  const cfg = state.advisorConfig;
+  if (elements.advisorThresholdInput && Number(elements.advisorThresholdInput.value) !== cfg.ducatPerPlatThreshold) {
+    elements.advisorThresholdInput.value = String(cfg.ducatPerPlatThreshold);
+  }
+  if (elements.advisorMinPlatInput && Number(elements.advisorMinPlatInput.value) !== cfg.minSellPlat) {
+    elements.advisorMinPlatInput.value = String(cfg.minSellPlat);
+  }
+  if (elements.advisorPriceTypeSelect && elements.advisorPriceTypeSelect.value !== cfg.priceType) {
+    elements.advisorPriceTypeSelect.value = cfg.priceType;
+  }
+  if (elements.advisorProtectToggle) {
+    elements.advisorProtectToggle.checked = Boolean(cfg.protectPlanParts);
+  }
+  if (elements.advisorPresetGroup) {
+    elements.advisorPresetGroup.querySelectorAll('.advisor-preset-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-preset') === cfg.preset);
+    });
+  }
+  if (elements.advisorTabs) {
+    elements.advisorTabs.querySelectorAll('.advisor-tab-btn').forEach(btn => {
+      const active = btn.getAttribute('data-tab') === state.advisorActiveTab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+  if (elements.advisorKpiGrid) {
+    elements.advisorKpiGrid.querySelectorAll('.advisor-kpi-card').forEach(card => {
+      card.classList.toggle('active', card.getAttribute('data-advisor-tab') === state.advisorActiveTab);
+    });
+  }
+}
+
+function renderAdvisorPartsTable(rows, mode) {
+  if (!rows.length) {
+    const emptyMap = {
+      sell: '当前阈值下没有达到挂卖门槛的 Prime 部件（可调低「挂卖 ≥」白金或取消自用保护查看全部）。',
+      ducats: '当前没有适合直接换金币的部件（可调低「金币比 ≥」阈值，或切换到「急缺金币」预设）。',
+      watch: '当前没有处于中间观望区或被自用保护的 Prime 部件。'
+    };
+    return `<div class="advisor-empty">${emptyMap[mode] || '暂无匹配条目'}</div>`;
+  }
+
+  return `
+    <div class="advisor-parts-table-wrap">
+      <table class="advisor-parts-table">
+        <thead>
+          <tr>
+            <th>Prime 部件</th>
+            <th class="num-col">可处置数</th>
+            <th class="num-col">WFM 单价</th>
+            <th class="num-col">小计白金</th>
+            <th class="num-col">杜卡德</th>
+            <th class="num-col">金币/白金</th>
+            <th class="action-col">快捷操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(row => {
+            const dpText = row.ducatsPerPlat !== null ? `${row.ducatsPerPlat.toFixed(1)}` : '—';
+            const dpClass = row.ducatsPerPlat === null
+              ? 'dp-muted'
+              : (row.ducatsPerPlat >= state.advisorConfig.ducatPerPlatThreshold ? 'dp-gold' : 'dp-plat');
+            const setBadge = row.inSellSetNames && row.inSellSetNames.length > 0
+              ? `<span class="advisor-set-hint-tag" title="该部件属于可成套卖/凑套的装备，单独卖出或换金币前请先确认">📦 可凑套: ${escapeHtml(row.inSellSetNames.slice(0, 2).join(' / '))}</span>`
+              : '';
+            const protectedNote = row.protectedQty > 0
+              ? `<span class="advisor-protected-sub">已留 ${row.protectedQty} 自用</span>`
+              : '';
+            const safeSlug = /^[a-z0-9_]+$/.test(row.marketSlug || '') ? row.marketSlug : '';
+            const wfmLink = safeSlug
+              ? `<a class="advisor-wfm-link" href="https://warframe.market/items/${safeSlug}" target="_blank" rel="noopener noreferrer" title="去 warframe.market 查看挂单">WFM ↗</a>`
+              : '';
+            const deductLabel = mode === 'ducats' ? '已融 -1' : '已卖 -1';
+
+            return `
+              <tr>
+                <td class="advisor-part-cell">
+                  <button type="button" class="advisor-item-link" data-advisor-open-item="${escapeHtml(row.itemKey)}">
+                    <span class="advisor-part-zh">${escapeHtml(row.zhName)}</span>
+                    <span class="advisor-part-en">${escapeHtml(row.nameEn)}</span>
+                  </button>
+                  <div class="advisor-part-meta-row">
+                    ${setBadge}
+                    <span class="advisor-part-note">${escapeHtml(row.note || '')}</span>
+                  </div>
+                </td>
+                <td class="num-col" data-label="可处置数">
+                  <strong class="advisor-qty-num">×${row.availableQty}</strong>
+                  ${protectedNote}
+                </td>
+                <td class="num-col" data-label="WFM 单价">
+                  ${row.unitPlat !== null ? `<span class="plat-inline">${row.unitPlat}${PLAT_ICON_HTML}</span>` : '<span class="muted-val">暂无</span>'}
+                </td>
+                <td class="num-col" data-label="小计白金">
+                  ${row.totalPlat !== null ? `<strong class="plat-inline">${row.totalPlat}${PLAT_ICON_HTML}</strong>` : '<span class="muted-val">—</span>'}
+                </td>
+                <td class="num-col" data-label="杜卡德">
+                  <span class="ducat-val">${row.totalDucats}</span>
+                  <span class="ducat-unit-sub">(${row.unitDucats}/件)</span>
+                </td>
+                <td class="num-col" data-label="金币/白金">
+                  <span class="advisor-dp-pill ${dpClass}">${dpText} d/p</span>
+                </td>
+                <td class="action-col" data-label="操作">
+                  <div class="advisor-row-actions">
+                    ${wfmLink}
+                    <button type="button" class="btn btn-xs btn-outline advisor-deduct-btn" data-advisor-deduct="${escapeHtml(row.itemKey)}" title="库存数量减 1 并自动同步云端">${deductLabel}</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAdvisorSetsList(sets) {
+  if (!sets.length) {
+    return `<div class="advisor-empty">当前仓库暂未检测到「已成套」或「仅差 1 件」的 Prime 装备。继续收集或粘贴仓库截图导入即可自动识别。</div>`;
+  }
+
+  return `
+    <div class="advisor-set-grid">
+      ${sets.map(s => {
+        const statusBadge = s.status === 'complete'
+          ? `<span class="advisor-set-status is-complete">已成套${s.completeSetsCount > 1 ? ` ×${s.completeSetsCount}` : ''}</span>`
+          : `<span class="advisor-set-status is-near">仅差 1 件 (${s.ownedPieces}/${s.requiredPieces})</span>`;
+        const safeSetSlug = /^[a-z0-9_]+$/.test(s.setPriceSlug || '') ? s.setPriceSlug : '';
+        const wfmSetLink = safeSetSlug
+          ? `<a class="advisor-wfm-link" href="https://warframe.market/items/${safeSetSlug}" target="_blank" rel="noopener noreferrer">WFM 整套 ↗</a>`
+          : '';
+        const thirdLabel = s.status === 'near_complete' ? '补齐 1 件成本' : '整套杜卡德';
+        const thirdVal = s.status === 'near_complete'
+          ? (s.missingCost !== null ? `${s.missingCost}${PLAT_ICON_HTML}` : '暂无报价')
+          : `${s.fullSetDucats} 金币`;
+        const fourthLabel = s.status === 'near_complete' ? '凑套净入 / 溢价' : '整套金币/白金';
+        const fourthVal = s.status === 'near_complete'
+          ? (s.netFlipTotal !== null
+            ? `${s.netFlipTotal}p ${s.netFlipGain !== null ? `(${s.netFlipGain >= 0 ? '+' : ''}${s.netFlipGain}p)` : ''}`
+            : `${s.ownedDucats} 金币`)
+          : (s.setDucatsPerPlat !== null ? `${s.setDucatsPerPlat.toFixed(1)} d/p` : '—');
+
+        const partsHtml = (s.parts || []).map(p => {
+          const owned = s.isCollectingSelfUse ? p.rawOwned : p.availOwned;
+          const isMiss = owned < p.requiredCount;
+          const priceStr = p.unitPrice !== null ? ` · ${p.unitPrice}p` : '';
+          return `
+            <button type="button" class="advisor-set-part-chip ${isMiss ? 'is-missing' : 'is-owned'}" data-advisor-open-item="${escapeHtml(p.itemKey)}" title="点击查看该部件遗物来源与行情">
+              <span>${escapeHtml(p.partLabel)}</span>
+              <span class="chip-qty">${owned}/${p.requiredCount}${priceStr}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="advisor-set-card tone-${escapeHtml(s.verdictTone)}">
+            <div class="advisor-set-head">
+              <div class="advisor-set-title-wrap">
+                <div class="advisor-set-title-row">
+                  <strong class="advisor-set-name">${escapeHtml(s.nameZh)}</strong>
+                  ${statusBadge}
+                </div>
+                <span class="advisor-set-en">${escapeHtml(s.nameEn)}</span>
+              </div>
+              <div class="advisor-set-verdict-col">
+                <span class="advisor-verdict-pill tone-${escapeHtml(s.verdictTone)}">${escapeHtml(s.verdictLabel)}</span>
+                ${wfmSetLink}
+              </div>
+            </div>
+
+            <div class="advisor-set-metrics">
+              <div class="advisor-metric-box">
+                <span class="metric-label">整套 WFM 价</span>
+                <strong class="metric-val">${s.setSellPrice !== null ? `${s.setSellPrice}${PLAT_ICON_HTML}` : '暂无'}</strong>
+              </div>
+              <div class="advisor-metric-box">
+                <span class="metric-label">散件合计</span>
+                <strong class="metric-val">${s.partsSellSum !== null ? `${s.partsSellSum}${PLAT_ICON_HTML}` : '暂无'}</strong>
+              </div>
+              <div class="advisor-metric-box">
+                <span class="metric-label">${thirdLabel}</span>
+                <strong class="metric-val">${thirdVal}</strong>
+              </div>
+              <div class="advisor-metric-box">
+                <span class="metric-label">${fourthLabel}</span>
+                <strong class="metric-val">${fourthVal}</strong>
+              </div>
+            </div>
+
+            <p class="advisor-set-reason">${escapeHtml(s.reason)}</p>
+
+            <div class="advisor-set-parts">${partsHtml}</div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderAdvisorWatchAndProtected(watchRows, protectedRows) {
+  let html = '';
+
+  if (watchRows.length > 0) {
+    html += `
+      <div class="advisor-subsection">
+        <div class="advisor-subsection-head">
+          <h4>⚖️ 中间观望 / 缺价部件 (${watchRows.length} 种)</h4>
+          <span>白金单价低于挂卖门槛但杜卡德也偏低，适合留着凑套或当 6 件打包垃圾卖</span>
+        </div>
+        ${renderAdvisorPartsTable(watchRows, 'watch')}
+      </div>
+    `;
+  }
+
+  if (protectedRows.length > 0) {
+    html += `
+      <div class="advisor-subsection">
+        <div class="advisor-subsection-head">
+          <h4>🛡️ 收集计划自用保护清单 (${protectedRows.length} 种 · 共 ${protectedRows.reduce((s, r) => s + r.protectedQty, 0)} 件)</h4>
+          <span>这些部件属于你仍在「收集中」的装备，已自动避开防止误卖或误换金币（在下方收集计划切「已制作」即自动释放）</span>
+        </div>
+        <div class="advisor-protected-grid">
+          ${protectedRows.map(r => `
+            <button type="button" class="advisor-protected-chip" data-advisor-open-item="${escapeHtml(r.itemKey)}">
+              <div class="prot-chip-top">
+                <strong>${escapeHtml(r.zhName)}</strong>
+                <span class="prot-qty-badge">保护 ${r.protectedQty} / 持有 ${r.ownedQty}</span>
+              </div>
+              <div class="prot-chip-sub">
+                <span>归属: ${escapeHtml((r.setNames || []).join('、'))}</span>
+                <span>${r.unitPlat !== null ? `${r.unitPlat}p · ` : ''}${r.unitDucats}金币</span>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (!html) {
+    return `<div class="advisor-empty">当前没有中间观望件或受保护自用件，所有 Prime 部件都已明确归入「卖白金」或「换金币」。</div>`;
+  }
+  return html;
+}
+
+function renderDucatAdvisor({ notify = false } = {}) {
+  if (!elements.advisorListContainer || !state.items) return;
+
+  syncAdvisorControlsUI();
+
+  if (!state.primeSetsCatalog || state.primeSetsCatalog.length === 0) {
+    state.primeSetsCatalog = buildPrimeSetsCatalog(state.items);
+  }
+
+  const cfg = state.advisorConfig;
+  const analysis = analyzeWarehousePrimeParts({
+    inventorySnapshot: state.inventorySnapshot,
+    items: state.items,
+    prices: state.prices,
+    setsCatalog: state.primeSetsCatalog,
+    targetSetIds: state.primePlanTargets,
+    removedTargets: state.primeRemovedTargets,
+    craftedStates: state.primeCraftedStates,
+    showOwnedAuto: state.plannerShowOwnedAuto,
+    priceType: cfg.priceType,
+    ducatPerPlatThreshold: cfg.ducatPerPlatThreshold,
+    minSellPlat: cfg.minSellPlat,
+    protectPlanParts: cfg.protectPlanParts
+  });
+
+  state.lastAdvisorAnalysis = analysis;
+  const s = analysis.summary;
+
+  // 更新标题胶囊与 4 张 KPI 卡
+  if (elements.advisorSummaryPill) {
+    if (s.totalPrimePiecesScanned === 0) {
+      elements.advisorSummaryPill.textContent = '仓库暂无 Prime 部件';
+    } else {
+      elements.advisorSummaryPill.textContent =
+        `卖白金 ${s.totalSellPlat}p · 换金币 ${s.totalDissolveDucats} · 成套/差1件 ${s.totalSetAdviceCount} 套`;
+    }
+  }
+
+  if (elements.advisorKpiSellVal) {
+    elements.advisorKpiSellVal.innerHTML = `${s.totalSellPlat}${PLAT_ICON_HTML}`;
+  }
+  if (elements.advisorKpiSellSub) {
+    elements.advisorKpiSellSub.textContent = `${s.sellPartTypes} 种 · 共 ${s.sellPartPieces} 件（高白金性价比）`;
+  }
+  if (elements.advisorKpiDucatVal) {
+    elements.advisorKpiDucatVal.innerHTML = `${s.totalDissolveDucats.toLocaleString()} <small>金币</small>`;
+  }
+  if (elements.advisorKpiDucatSub) {
+    const avgTxt = s.avgDissolveDucatPerPlat > 0 ? ` · 均 ${s.avgDissolveDucatPerPlat.toFixed(1)} d/p` : '';
+    elements.advisorKpiDucatSub.textContent = `${s.dissolvePartTypes} 种 · 共 ${s.dissolvePartPieces} 件（舍弃 ${s.dissolveForgonePlat}p${avgTxt}）`;
+  }
+  if (elements.advisorKpiSetsVal) {
+    elements.advisorKpiSetsVal.innerHTML = `${s.totalSetAdviceCount} <small>套</small>`;
+  }
+  if (elements.advisorKpiSetsSub) {
+    elements.advisorKpiSetsSub.textContent = s.actionSetsCount > 0
+      ? `其中 ${s.actionSetsCount} 套推荐成套卖或补 1 件凑套`
+      : `可处置成套 ${s.completeSetsCount} 套 · 差 1 件 ${s.nearSetsCount} 套`;
+  }
+  if (elements.advisorKpiWatchVal) {
+    elements.advisorKpiWatchVal.innerHTML = `${s.protectedPieces + s.watchPieces} <small>件</small>`;
+  }
+  if (elements.advisorKpiWatchSub) {
+    elements.advisorKpiWatchSub.textContent = `自用保护 ${s.protectedPieces} 件 · 观望/缺价 ${s.watchPieces} 件`;
+  }
+
+  if (elements.advisorTabCountSell) elements.advisorTabCountSell.textContent = String(s.sellPartTypes);
+  if (elements.advisorTabCountDucats) elements.advisorTabCountDucats.textContent = String(s.dissolvePartTypes);
+  if (elements.advisorTabCountSets) elements.advisorTabCountSets.textContent = String(s.totalSetAdviceCount);
+  if (elements.advisorTabCountWatch) elements.advisorTabCountWatch.textContent = String(s.watchPartTypes + s.protectedPartTypes);
+
+  if (s.totalPrimePiecesScanned === 0) {
+    elements.advisorListContainer.innerHTML = `
+      <div class="advisor-empty">
+        当前仓库中还没有已入库的 Prime 部件。你可以直接粘贴游戏仓库截图批量识别导入，或在上方遗物/搜索中给部件点「+ 入库」，即可一键区分卖白金与换金币！
+      </div>
+    `;
+    if (notify) {
+      showToast('仓库暂无 Prime 部件，请先导入截图或添加部件库存', 'info', 2400);
+    }
+    return;
+  }
+
+  // 按筛选词过滤当前 Tab
+  const q = (state.advisorFilterQuery || '').trim().toLowerCase();
+  const matchRow = (r) => {
+    if (!q) return true;
+    return (
+      (r.zhName || '').toLowerCase().includes(q) ||
+      (r.nameEn || '').toLowerCase().includes(q) ||
+      (r.itemKey || '').toLowerCase().includes(q) ||
+      (r.setNames || []).some(n => n.toLowerCase().includes(q))
+    );
+  };
+  const matchSet = (st) => {
+    if (!q) return true;
+    return (
+      (st.nameZh || '').toLowerCase().includes(q) ||
+      (st.nameEn || '').toLowerCase().includes(q) ||
+      (st.setId || '').toLowerCase().includes(q)
+    );
+  };
+
+  const tab = state.advisorActiveTab;
+  if (tab === 'sell') {
+    elements.advisorListContainer.innerHTML = renderAdvisorPartsTable(analysis.sellPlat.filter(matchRow), 'sell');
+  } else if (tab === 'ducats') {
+    elements.advisorListContainer.innerHTML = renderAdvisorPartsTable(analysis.dissolveDucats.filter(matchRow), 'ducats');
+  } else if (tab === 'sets') {
+    elements.advisorListContainer.innerHTML = renderAdvisorSetsList(analysis.setAdvice.filter(matchSet));
+  } else {
+    elements.advisorListContainer.innerHTML = renderAdvisorWatchAndProtected(
+      analysis.watchList.filter(matchRow),
+      analysis.protectedList.filter(matchRow)
+    );
+  }
+
+  if (notify) {
+    showToast(
+      `扫描完成：挂白金 ${s.sellPartPieces} 件(${s.totalSellPlat}p) · 换金币 ${s.dissolvePartPieces} 件(${s.totalDissolveDucats} 金币) · 成套/差1件 ${s.totalSetAdviceCount} 套`,
+      'success',
+      3200
+    );
+  }
 }
 
 function getActiveMissingPartsForExport() {
@@ -5128,6 +5570,117 @@ function setupEventListeners() {
   }
   if (elements.plannerPopoutBtn) {
     elements.plannerPopoutBtn.addEventListener('click', openPlannerPopoutWindow);
+  }
+
+  // 仓库 P 部件决策助手（卖白金 vs 换金币 & 成套分析）交互绑定
+  if (elements.advisorScanBtn) {
+    elements.advisorScanBtn.addEventListener('click', () => {
+      if (elements.ducatAdvisorModule) elements.ducatAdvisorModule.open = true;
+      renderDucatAdvisor({ notify: true });
+    });
+  }
+  if (elements.advisorPresetGroup) {
+    elements.advisorPresetGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.advisor-preset-btn');
+      if (!btn) return;
+      const presetId = btn.getAttribute('data-preset');
+      const preset = DUCAT_PRESETS[presetId];
+      if (!preset) return;
+      state.advisorConfig.preset = preset.id;
+      state.advisorConfig.ducatPerPlatThreshold = preset.ducatPerPlatThreshold;
+      state.advisorConfig.minSellPlat = preset.minSellPlat;
+      saveAdvisorConfig();
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorThresholdInput) {
+    elements.advisorThresholdInput.addEventListener('change', (e) => {
+      const val = Math.max(1, Math.min(50, Math.round(Number(e.target.value) || 10)));
+      state.advisorConfig.ducatPerPlatThreshold = val;
+      state.advisorConfig.preset = 'custom';
+      saveAdvisorConfig();
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorMinPlatInput) {
+    elements.advisorMinPlatInput.addEventListener('change', (e) => {
+      const val = Math.max(1, Math.min(200, Math.round(Number(e.target.value) || 10)));
+      state.advisorConfig.minSellPlat = val;
+      state.advisorConfig.preset = 'custom';
+      saveAdvisorConfig();
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorPriceTypeSelect) {
+    elements.advisorPriceTypeSelect.addEventListener('change', (e) => {
+      state.advisorConfig.priceType = e.target.value === 'buyMax' ? 'buyMax' : 'sellMin';
+      saveAdvisorConfig();
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorProtectToggle) {
+    elements.advisorProtectToggle.addEventListener('change', (e) => {
+      state.advisorConfig.protectPlanParts = Boolean(e.target.checked);
+      saveAdvisorConfig();
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorKpiGrid) {
+    elements.advisorKpiGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-advisor-tab]');
+      if (!card) return;
+      state.advisorActiveTab = card.getAttribute('data-advisor-tab') || 'sell';
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorTabs) {
+    elements.advisorTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.advisor-tab-btn');
+      if (!btn) return;
+      state.advisorActiveTab = btn.getAttribute('data-tab') || 'sell';
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorFilterInput) {
+    elements.advisorFilterInput.addEventListener('input', (e) => {
+      state.advisorFilterQuery = e.target.value || '';
+      renderDucatAdvisor();
+    });
+  }
+  if (elements.advisorCopyBtn) {
+    elements.advisorCopyBtn.addEventListener('click', () => {
+      const analysis = state.lastAdvisorAnalysis;
+      if (!analysis) return;
+      const mode = state.advisorActiveTab === 'watch' ? 'sell' : state.advisorActiveTab;
+      const text = formatAdvisorCopyText(analysis, mode);
+      const labelMap = { sell: 'WFM 挂卖清单', ducats: '中继站换金币清单', sets: '成套/差1件决策清单' };
+      copyToClipboard(text, `已复制「${labelMap[mode] || '清单'}」到剪贴板`);
+    });
+  }
+  if (elements.advisorListContainer) {
+    elements.advisorListContainer.addEventListener('click', (e) => {
+      const deductBtn = e.target.closest('[data-advisor-deduct]');
+      if (deductBtn) {
+        e.stopPropagation();
+        const itemKey = deductBtn.getAttribute('data-advisor-deduct');
+        if (!itemKey) return;
+        const itemObj = state.items?.[itemKey];
+        mutateInventory((snap) => adjustEntryQuantity(snap, {
+          kind: 'item',
+          id: itemKey,
+          variant: '',
+          delta: -1,
+          deviceLabel: detectDeviceLabel()
+        }), { rerenderModal: false, rerenderGrid: false });
+        showToast(`已扣减 1 件「${itemObj?.zhName || itemKey}」`, 'info', 1800);
+        return;
+      }
+      const openBtn = e.target.closest('[data-advisor-open-item]');
+      if (openBtn) {
+        const itemKey = openBtn.getAttribute('data-advisor-open-item');
+        if (itemKey) openItemModal(itemKey);
+      }
+    });
   }
   elements.searchInput.addEventListener('keydown', (e) => {
     if (!elements.searchDropdown.classList.contains('active')) return;

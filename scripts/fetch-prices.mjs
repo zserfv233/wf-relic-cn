@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RateLimiter, fetchWithRetry } from '../js/lib/rate-limiter.js';
 import { parseOrdersTop, calculatePriceCoverage, computeCategoryStats, PRICE_SCHEMA_VERSION } from '../js/lib/prices.js';
-import { getExtraPrimeItems } from '../js/lib/prime-planner.js';
+import { getExtraPrimeItems, buildPrimeSetsCatalog } from '../js/lib/prime-planner.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -71,7 +71,7 @@ export function isFreshPrice(cached, now, maxAgeMs) {
 export function parseArgs(rawArgs = process.argv.slice(2)) {
   let limit = Infinity;
   let maxAgeHours = 24;
-  let onlyCategories = ['relics', 'rivens', 'arcanes', 'mods'];
+  let onlyCategories = ['relics', 'rivens', 'arcanes', 'mods', 'sets'];
   let fixturePath = null;
   let outPath = null;
   let dryRun = false;
@@ -215,6 +215,35 @@ async function main() {
         }
         return tasks;
       }
+    },
+    {
+      id: 'sets',
+      name: 'Prime 整套',
+      dataFile: path.join(DATA_DIR, 'relics.json'),
+      loadTasks: (data) => {
+        const setSlugs = new Set();
+        const ducatsConfigPath = path.join(ROOT_DIR, 'config', 'ducats.json');
+        if (fs.existsSync(ducatsConfigPath)) {
+          try {
+            const cfg = JSON.parse(fs.readFileSync(ducatsConfigPath, 'utf8'));
+            for (const s of cfg?.primeSets || []) {
+              if (typeof s === 'string' && s.trim()) setSlugs.add(s.trim().toLowerCase());
+            }
+          } catch {}
+        }
+        if (setSlugs.size === 0) {
+          const catalog = buildPrimeSetsCatalog(data?.items || {});
+          for (const s of catalog) {
+            if (s?.id) setSlugs.add(`${s.id}_set`);
+          }
+        }
+        return Array.from(setSlugs).sort().map(slug => ({
+          category: 'sets',
+          slug,
+          rank: null,
+          cacheKey: slug
+        }));
+      }
     }
   ];
 
@@ -227,7 +256,8 @@ async function main() {
     relics: [],
     rivens: [],
     arcanes: [],
-    mods: []
+    mods: [],
+    sets: []
   };
 
   console.log(`[prices] 启动抓取流程 (并发固定: 1, 限速: ≤3 req/s, 缓存有效期: ${maxAgeHours}h)`);

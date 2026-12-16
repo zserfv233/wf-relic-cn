@@ -1825,8 +1825,36 @@ export async function build(customOptions = {}) {
     });
   }
 
-  // 遗物奖励物品
+  // 遗物奖励物品：回填官方杜卡德金币值并写入搜索索引
+  let ducatsMap = {};
+  const ducatsConfigPath = path.join(ROOT_DIR, 'config', 'ducats.json');
+  if (fs.existsSync(ducatsConfigPath)) {
+    try {
+      const cfg = JSON.parse(fs.readFileSync(ducatsConfigPath, 'utf8'));
+      if (cfg?.ducats && typeof cfg.ducats === 'object') {
+        ducatsMap = { ...cfg.ducats };
+      }
+    } catch {}
+  }
+  if (fs.existsSync(wfmPath)) {
+    try {
+      const wfmRaw = JSON.parse(fs.readFileSync(wfmPath, 'utf8'));
+      const wfmArr = Array.isArray(wfmRaw?.data) ? wfmRaw.data : (Array.isArray(wfmRaw) ? wfmRaw : []);
+      for (const wItem of wfmArr) {
+        const s = String(wItem?.slug || '').trim().toLowerCase();
+        if (s && typeof wItem?.ducats === 'number' && wItem.ducats > 0) {
+          ducatsMap[s] = wItem.ducats;
+        }
+      }
+    } catch {}
+  }
+
   for (const [key, item] of Object.entries(itemsResult)) {
+    const slugLower = String(item.marketSlug || key || '').trim().toLowerCase();
+    const ducatVal = ducatsMap[slugLower] ?? ducatsMap[`${slugLower}_blueprint`] ?? null;
+    if (typeof ducatVal === 'number' && ducatVal > 0) {
+      item.ducats = ducatVal;
+    }
     const tokens = generateTokens(item.name, item.zhName);
     if (item.rawName && item.rawName !== item.name) {
       for (const t of generateTokens(item.rawName, null)) tokens.push(t);

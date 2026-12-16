@@ -365,6 +365,93 @@
         </div>
       </details>
 
+      <!-- 1.5. One-Click Prime Parts Ducat vs Platinum & Set Advisor (Collapsible) -->
+      <details class="collapsible-module advisor-module" id="ducat-advisor-module" open data-collapse-key="inv-ducat-advisor">
+        <summary class="module-summary">
+          <div class="module-summary-left">
+            <span class="module-chevron" aria-hidden="true"></span>
+            <span class="section-accent-bar section-accent-cyan"></span>
+            <span class="module-title">仓库 P 部件决策助手 · 卖白金 vs 换金币 &amp; 成套分析</span>
+            <span class="module-meta-pill" id="advisor-summary-pill">待扫描</span>
+          </div>
+          <span class="module-summary-hint">自动保护「收集中」自用件 · 支持成套比价与一键复制</span>
+        </summary>
+        <div class="module-body advisor-body">
+          <!-- Control & Strategy Bar -->
+          <div class="advisor-controls-bar">
+            <div class="advisor-controls-left">
+              <button type="button" id="advisor-scan-btn" class="btn btn-sm btn-gold">⚡ 一键扫描仓库</button>
+              <div class="advisor-preset-group" id="advisor-preset-group" role="group" aria-label="换金币与卖白金策略预设">
+                <button type="button" class="advisor-preset-btn" data-preset="plat_first" title="只拆高金币/白金比的垃圾，其余尽量卖白金">偏卖白金</button>
+                <button type="button" class="advisor-preset-btn active" data-preset="balanced" title="日常通用：≥10 金币/白金融金币，≥10p 挂卖">均衡推荐</button>
+                <button type="button" class="advisor-preset-btn" data-preset="ducat_rush" title="奸商来了急缺金币：≥7 金币/白金直接融">急缺金币</button>
+              </div>
+            </div>
+            <div class="advisor-controls-right">
+              <label class="advisor-num-field" title="杜卡德金币 ÷ 白金单价 ≥ 此值时，推荐直接分解换金币">
+                <span>金币比 ≥</span>
+                <input type="number" id="advisor-threshold-input" class="advisor-num-input" min="1" max="50" step="1" value="10">
+                <span class="advisor-unit">d/p</span>
+              </label>
+              <label class="advisor-num-field" title="单价达到此白金数且不适合融金币时，推荐挂 WFM 卖白金">
+                <span>挂卖 ≥</span>
+                <input type="number" id="advisor-min-plat-input" class="advisor-num-input" min="1" max="200" step="1" value="10">
+                <span class="advisor-unit">p</span>
+              </label>
+              <select id="advisor-price-type-select" class="select-control advisor-select" aria-label="决策参考价格口径">
+                <option value="sellMin">按最低卖价</option>
+                <option value="buyMax">按最高买价</option>
+              </select>
+              <label class="advisor-protect-toggle" title="自动保留「收集中」计划所需件数（含双部件×2），仅对溢出件和已制作装备给出卖/拆建议">
+                <input type="checkbox" id="advisor-protect-toggle" checked>
+                <span>保护自用收集件</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 4 Interactive KPI Summary Cards (Click to Jump Tab) -->
+          <div class="advisor-kpi-grid" id="advisor-kpi-grid">
+            <button type="button" class="advisor-kpi-card kpi-sell active" data-advisor-tab="sell">
+              <div class="advisor-kpi-label">💎 推荐挂 WFM 卖白金</div>
+              <div class="advisor-kpi-value" id="advisor-kpi-sell-val">0<img class="coin coin-plat" src="./css/Platinum.png" alt="白金" title="白金"></div>
+              <div class="advisor-kpi-sub" id="advisor-kpi-sell-sub">0 种 · 共 0 件</div>
+            </button>
+            <button type="button" class="advisor-kpi-card kpi-ducat" data-advisor-tab="ducats">
+              <div class="advisor-kpi-label">🪙 推荐分解换杜卡德</div>
+              <div class="advisor-kpi-value" id="advisor-kpi-ducat-val">0 <small>金币</small></div>
+              <div class="advisor-kpi-sub" id="advisor-kpi-ducat-sub">0 种 · 共 0 件</div>
+            </button>
+            <button type="button" class="advisor-kpi-card kpi-sets" data-advisor-tab="sets">
+              <div class="advisor-kpi-label">📦 成套 &amp; 差 1 件机会</div>
+              <div class="advisor-kpi-value" id="advisor-kpi-sets-val">0 <small>套</small></div>
+              <div class="advisor-kpi-sub" id="advisor-kpi-sets-sub">含成套卖 / 补件凑套 / 便宜套融金币</div>
+            </button>
+            <button type="button" class="advisor-kpi-card kpi-watch" data-advisor-tab="watch">
+              <div class="advisor-kpi-label">🛡️ 自用保护 &amp; 观望区</div>
+              <div class="advisor-kpi-value" id="advisor-kpi-watch-val">0 <small>件</small></div>
+              <div class="advisor-kpi-sub" id="advisor-kpi-watch-sub">保护自用 0 件 · 观望/缺价 0 件</div>
+            </button>
+          </div>
+
+          <!-- Tabs + Search + One-Click Copy -->
+          <div class="advisor-tab-bar">
+            <div class="advisor-tabs" id="advisor-tabs" role="tablist" aria-label="仓库处置分类">
+              <button type="button" class="advisor-tab-btn active" data-tab="sell" role="tab" aria-selected="true">💎 卖白金 <span class="tab-badge" id="advisor-tab-count-sell">0</span></button>
+              <button type="button" class="advisor-tab-btn" data-tab="ducats" role="tab" aria-selected="false">🪙 换金币 <span class="tab-badge" id="advisor-tab-count-ducats">0</span></button>
+              <button type="button" class="advisor-tab-btn" data-tab="sets" role="tab" aria-selected="false">📦 成套 / 差1件 <span class="tab-badge" id="advisor-tab-count-sets">0</span></button>
+              <button type="button" class="advisor-tab-btn" data-tab="watch" role="tab" aria-selected="false">⚖️ 观望 &amp; 保护 <span class="tab-badge" id="advisor-tab-count-watch">0</span></button>
+            </div>
+            <div class="advisor-tab-tools">
+              <input type="search" id="advisor-filter-input" class="input-control input-sm advisor-filter-input" placeholder="筛选战甲/武器名..." autocomplete="off" spellcheck="false">
+              <button type="button" id="advisor-copy-btn" class="btn btn-xs btn-outline">📋 复制当前清单</button>
+            </div>
+          </div>
+
+          <!-- Results Container -->
+          <div id="advisor-list-container" class="advisor-list-container"></div>
+        </div>
+      </details>
+
       <!-- 2. Prime Collection Planner & Fissure Cheat Sheet (Collapsible) -->
       <details class="collapsible-module planner-module" id="prime-planner-module" open data-collapse-key="inv-prime-plan">
         <summary class="module-summary">

@@ -93466,7 +93466,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "trinity_prime_systems_blueprint": {
       "name": "Trinity Prime Systems Blueprint",
@@ -93628,7 +93629,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "fragor_prime_head": {
       "name": "Fragor Prime Head",
@@ -93752,7 +93754,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "dual_kamas_prime_handle": {
       "name": "Dual Kamas Prime Handle",
@@ -93857,7 +93860,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "braton_prime_stock": {
       "name": "Braton Prime Stock",
@@ -94779,7 +94783,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "nikana_prime_blueprint": {
       "name": "Nikana Prime Blueprint",
@@ -94922,7 +94927,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "aksomati_prime_link": {
       "name": "Aksomati Prime Link",
@@ -95046,7 +95052,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "wukong_prime_chassis_blueprint": {
       "name": "Wukong Prime Chassis Blueprint",
@@ -95208,7 +95215,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "paris_prime_grip": {
       "name": "Paris Prime Grip",
@@ -95674,7 +95682,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akbronco_prime_blueprint": {
       "name": "Akbronco Prime Blueprint",
@@ -96311,7 +96320,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "Forma Blueprint": {
       "name": "Forma Blueprint",
@@ -108067,7 +108077,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "atlas_prime_neuroptics_blueprint": {
       "name": "Atlas Prime Neuroptics Blueprint",
@@ -108172,7 +108183,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "pangolin_prime_blade": {
       "name": "Pangolin Prime Blade",
@@ -108334,7 +108346,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "wukong_prime_systems_blueprint": {
       "name": "Wukong Prime Systems Blueprint",
@@ -108477,7 +108490,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zhuge_prime_string": {
       "name": "Zhuge Prime String",
@@ -108639,7 +108653,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "fang_prime_blueprint": {
       "name": "Fang Prime Blueprint",
@@ -109523,7 +109538,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "burston_prime_receiver": {
       "name": "Burston Prime Receiver",
@@ -110388,7 +110404,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akbolto_prime_receiver": {
       "name": "Akbolto Prime Receiver",
@@ -110493,7 +110510,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "helios_prime_systems": {
       "name": "Helios Prime Systems",
@@ -110617,7 +110635,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "banshee_prime_blueprint": {
       "name": "Banshee Prime Blueprint",
@@ -110798,7 +110817,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "mirage_prime_chassis_blueprint": {
       "name": "Mirage Prime Chassis Blueprint",
@@ -110922,7 +110942,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "kogake_prime_boot": {
       "name": "Kogake Prime Boot",
@@ -111065,7 +111086,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "orthos_prime_blueprint": {
       "name": "Orthos Prime Blueprint",
@@ -111455,7 +111477,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "inaros_prime_systems_blueprint": {
       "name": "Inaros Prime Systems Blueprint",
@@ -111617,7 +111640,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "karyst_prime_handle": {
       "name": "Karyst Prime Handle",
@@ -111779,7 +111803,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nidus_prime_blueprint": {
       "name": "Nidus Prime Blueprint",
@@ -111941,7 +111966,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zakti_prime_receiver": {
       "name": "Zakti Prime Receiver",
@@ -112122,7 +112148,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "paris_prime_blueprint": {
       "name": "Paris Prime Blueprint",
@@ -112797,7 +112824,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "volnus_prime_blueprint": {
       "name": "Volnus Prime Blueprint",
@@ -112959,7 +112987,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "oberon_prime_systems_blueprint": {
       "name": "Oberon Prime Systems Blueprint",
@@ -113083,7 +113112,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "ivara_prime_systems_blueprint": {
       "name": "Ivara Prime Systems Blueprint",
@@ -113226,7 +113256,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "baza_prime_receiver": {
       "name": "Baza Prime Receiver",
@@ -113407,7 +113438,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "sybaris_prime_stock": {
       "name": "Sybaris Prime Stock",
@@ -113531,7 +113563,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "afuris_prime_receiver": {
       "name": "Afuris Prime Receiver",
@@ -113617,7 +113650,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "revenant_prime_systems_blueprint": {
       "name": "Revenant Prime Systems Blueprint",
@@ -113760,7 +113794,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "harrow_prime_neuroptics_blueprint": {
       "name": "Harrow Prime Neuroptics Blueprint",
@@ -113922,7 +113957,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "scourge_prime_blade": {
       "name": "Scourge Prime Blade",
@@ -114103,7 +114139,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "braton_prime_blueprint": {
       "name": "Braton Prime Blueprint",
@@ -115006,7 +115043,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "fang_prime_handle": {
       "name": "Fang Prime Handle",
@@ -115852,7 +115890,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "shade_prime_blueprint": {
       "name": "Shade Prime Blueprint",
@@ -115995,7 +116034,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "wisp_prime_systems_blueprint": {
       "name": "Wisp Prime Systems Blueprint",
@@ -116157,7 +116197,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "braton_prime_barrel": {
       "name": "Braton Prime Barrel",
@@ -116965,7 +117006,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "acceltra_prime_stock": {
       "name": "Acceltra Prime Stock",
@@ -117051,7 +117093,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "akbronco_prime_link": {
       "name": "Akbronco Prime Link",
@@ -117498,7 +117541,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "hildryn_prime_chassis_blueprint": {
       "name": "Hildryn Prime Chassis Blueprint",
@@ -117622,7 +117666,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "paris_prime_lower_limb": {
       "name": "Paris Prime Lower Limb",
@@ -118354,7 +118399,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "cobra_and_crane_prime_hilt": {
       "name": "Cobra & Crane Prime Hilt",
@@ -118516,7 +118562,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "xaku_prime_systems_blueprint": {
       "name": "Xaku Prime Systems Blueprint",
@@ -118640,7 +118687,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "larkspur_prime_receiver": {
       "name": "Larkspur Prime Receiver",
@@ -118783,7 +118831,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "bronco_prime_receiver": {
       "name": "Bronco Prime Receiver",
@@ -119610,7 +119659,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "epitaph_prime_blueprint": {
       "name": "Epitaph Prime Blueprint",
@@ -119791,7 +119841,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "aklex_prime_link": {
       "name": "Aklex Prime Link",
@@ -119820,7 +119871,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "aklex_prime_blueprint": {
       "name": "Aklex Prime Blueprint",
@@ -119868,7 +119920,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "lex_prime_blueprint": {
       "name": "Lex Prime Blueprint",
@@ -120714,7 +120767,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "lex_prime_receiver": {
       "name": "Lex Prime Receiver",
@@ -121579,7 +121633,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "lex_prime_barrel": {
       "name": "Lex Prime Barrel",
@@ -122463,7 +122518,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "alternox_prime_blueprint": {
       "name": "Alternox Prime Blueprint",
@@ -122568,7 +122624,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "kompressa_prime_receiver": {
       "name": "Kompressa Prime Receiver",
@@ -122711,7 +122768,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "lavos_prime_neuroptics_blueprint": {
       "name": "Lavos Prime Neuroptics Blueprint",
@@ -122816,7 +122874,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "cedo_prime_stock": {
       "name": "Cedo Prime Stock",
@@ -122959,7 +123018,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "daikyu_prime_string": {
       "name": "Daikyu Prime String",
@@ -123102,7 +123162,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "velox_prime_receiver": {
       "name": "Velox Prime Receiver",
@@ -123264,7 +123325,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "alternox_prime_stock": {
       "name": "Alternox Prime Stock",
@@ -123331,7 +123393,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "voruna_prime_chassis_blueprint": {
       "name": "Voruna Prime Chassis Blueprint",
@@ -123417,7 +123480,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "cedo_prime_barrel": {
       "name": "Cedo Prime Barrel",
@@ -123522,7 +123586,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "styanax_prime_blueprint": {
       "name": "Styanax Prime Blueprint",
@@ -123608,7 +123673,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vadarya_prime_stock": {
       "name": "Vadarya Prime Stock",
@@ -123732,7 +123798,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "afentis_prime_blueprint": {
       "name": "Afentis Prime Blueprint",
@@ -123780,7 +123847,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "dual_zoren_prime_handle": {
       "name": "Dual Zoren Prime Handle",
@@ -123942,7 +124010,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "burston_prime_blueprint": {
       "name": "Burston Prime Blueprint",
@@ -124845,7 +124914,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "venato_prime_handle": {
       "name": "Venato Prime Handle",
@@ -124988,7 +125058,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "protea_prime_neuroptics_blueprint": {
       "name": "Protea Prime Neuroptics Blueprint",
@@ -125169,7 +125240,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "burston_prime_barrel": {
       "name": "Burston Prime Barrel",
@@ -125825,7 +125897,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "burston_prime_stock": {
       "name": "Burston Prime Stock",
@@ -126728,7 +126801,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "daikyu_prime_upper_limb": {
       "name": "Daikyu Prime Upper Limb",
@@ -126852,7 +126926,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "afentis_prime_barrel": {
       "name": "Afentis Prime Barrel",
@@ -126919,7 +126994,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "yareli_prime_chassis_blueprint": {
       "name": "Yareli Prime Chassis Blueprint",
@@ -127081,7 +127157,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vitrica_prime_blueprint": {
       "name": "Vitrica Prime Blueprint",
@@ -127110,7 +127187,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "bronco_prime_blueprint": {
       "name": "Bronco Prime Blueprint",
@@ -127880,7 +127958,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "athodai_prime_barrel": {
       "name": "Athodai Prime Barrel",
@@ -127928,7 +128007,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "vadarya_prime_receiver": {
       "name": "Vadarya Prime Receiver",
@@ -128071,7 +128151,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "styanax_prime_systems_blueprint": {
       "name": "Styanax Prime Systems Blueprint",
@@ -128138,7 +128219,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "corufell_prime_stock": {
       "name": "Corufell Prime Stock",
@@ -128186,7 +128268,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akjagara_prime_barrel": {
       "name": "Akjagara Prime Barrel",
@@ -128310,7 +128393,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "scindo_prime_handle": {
       "name": "Scindo Prime Handle",
@@ -128396,7 +128480,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "mag_prime_chassis_blueprint": {
       "name": "Mag Prime Chassis Blueprint",
@@ -128501,7 +128586,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "ember_prime_neuroptics_blueprint": {
       "name": "Ember Prime Neuroptics Blueprint",
@@ -128606,7 +128692,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "hikou_prime_blueprint": {
       "name": "Hikou Prime Blueprint",
@@ -128711,7 +128798,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "hydroid_prime_neuroptics_blueprint": {
       "name": "Hydroid Prime Neuroptics Blueprint",
@@ -128816,7 +128904,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "cernos_prime_string": {
       "name": "Cernos Prime String",
@@ -128978,7 +129067,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "helios_prime_carapace": {
       "name": "Helios Prime Carapace",
@@ -129178,7 +129268,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ballistica_prime_string": {
       "name": "Ballistica Prime String",
@@ -129283,7 +129374,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zephyr_prime_neuroptics_blueprint": {
       "name": "Zephyr Prime Neuroptics Blueprint",
@@ -129445,7 +129537,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akvasto_prime_blueprint": {
       "name": "Akvasto Prime Blueprint",
@@ -129474,7 +129567,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "vasto_prime_blueprint": {
       "name": "Vasto Prime Blueprint",
@@ -129674,7 +129768,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akvasto_prime_link": {
       "name": "Akvasto Prime Link",
@@ -129703,7 +129798,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "vasto_prime_barrel": {
       "name": "Vasto Prime Barrel",
@@ -129941,7 +130037,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vasto_prime_receiver": {
       "name": "Vasto Prime Receiver",
@@ -130160,7 +130257,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "zhuge_prime_blueprint": {
       "name": "Zhuge Prime Blueprint",
@@ -130322,7 +130420,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "tipedo_prime_ornament": {
       "name": "Tipedo Prime Ornament",
@@ -130446,7 +130545,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "orthos_prime_handle": {
       "name": "Orthos Prime Handle",
@@ -131159,7 +131259,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "chroma_prime_blueprint": {
       "name": "Chroma Prime Blueprint",
@@ -131321,7 +131422,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ash_prime_systems_blueprint": {
       "name": "Ash Prime Systems Blueprint",
@@ -131445,7 +131547,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "fragor_prime_blueprint": {
       "name": "Fragor Prime Blueprint",
@@ -131569,7 +131672,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "carrier_prime_systems": {
       "name": "Carrier Prime Systems",
@@ -131750,7 +131854,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akstiletto_prime_receiver": {
       "name": "Akstiletto Prime Receiver",
@@ -131874,7 +131979,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "gram_prime_blueprint": {
       "name": "Gram Prime Blueprint",
@@ -131998,7 +132104,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "pyrana_prime_barrel": {
       "name": "Pyrana Prime Barrel",
@@ -132179,7 +132286,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "equinox_prime_chassis_blueprint": {
       "name": "Equinox Prime Chassis Blueprint",
@@ -132341,7 +132449,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "rubico_prime_stock": {
       "name": "Rubico Prime Stock",
@@ -132522,7 +132631,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "gram_prime_blade": {
       "name": "Gram Prime Blade",
@@ -132665,7 +132775,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "banshee_prime_systems_blueprint": {
       "name": "Banshee Prime Systems Blueprint",
@@ -132770,7 +132881,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "cernos_prime_blueprint": {
       "name": "Cernos Prime Blueprint",
@@ -132913,7 +133025,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "kavasa_prime_buckle": {
       "name": "Kavasa Prime Buckle",
@@ -133037,7 +133150,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "euphona_prime_blueprint": {
       "name": "Euphona Prime Blueprint",
@@ -133218,7 +133332,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ash_prime_chassis_blueprint": {
       "name": "Ash Prime Chassis Blueprint",
@@ -133361,7 +133476,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "fang_prime_blade": {
       "name": "Fang Prime Blade",
@@ -134245,7 +134361,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ballistica_prime_blueprint": {
       "name": "Ballistica Prime Blueprint",
@@ -134369,7 +134486,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "nami_skyla_prime_handle": {
       "name": "Nami Skyla Prime Handle",
@@ -134493,7 +134611,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nautilus_prime_carapace": {
       "name": "Nautilus Prime Carapace",
@@ -134655,7 +134774,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "boar_prime_stock": {
       "name": "Boar Prime Stock",
@@ -134760,7 +134880,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "frost_prime_systems_blueprint": {
       "name": "Frost Prime Systems Blueprint",
@@ -134846,7 +134967,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "mesa_prime_chassis_blueprint": {
       "name": "Mesa Prime Chassis Blueprint",
@@ -135065,7 +135187,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "carrier_prime_blueprint": {
       "name": "Carrier Prime Blueprint",
@@ -135208,7 +135331,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vectis_prime_barrel": {
       "name": "Vectis Prime Barrel",
@@ -135351,7 +135475,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "sybaris_prime_blueprint": {
       "name": "Sybaris Prime Blueprint",
@@ -135494,7 +135619,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "baza_prime_stock": {
       "name": "Baza Prime Stock",
@@ -135599,7 +135725,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "zhuge_prime_receiver": {
       "name": "Zhuge Prime Receiver",
@@ -135685,7 +135812,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "atlas_prime_chassis_blueprint": {
       "name": "Atlas Prime Chassis Blueprint",
@@ -135828,7 +135956,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "stradavar_prime_stock": {
       "name": "Stradavar Prime Stock",
@@ -135971,7 +136100,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "baza_prime_blueprint": {
       "name": "Baza Prime Blueprint",
@@ -136114,7 +136244,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "ivara_prime_blueprint": {
       "name": "Ivara Prime Blueprint",
@@ -136276,7 +136407,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "aksomati_prime_blueprint": {
       "name": "Aksomati Prime Blueprint",
@@ -136457,7 +136589,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akjagara_prime_blueprint": {
       "name": "Akjagara Prime Blueprint",
@@ -136657,7 +136790,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "baruuk_prime_neuroptics_blueprint": {
       "name": "Baruuk Prime Neuroptics Blueprint",
@@ -136781,7 +136915,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "nagantaka_prime_receiver": {
       "name": "Nagantaka Prime Receiver",
@@ -136943,7 +137078,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "volnus_prime_head": {
       "name": "Volnus Prime Head",
@@ -137105,7 +137241,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "knell_prime_blueprint": {
       "name": "Knell Prime Blueprint",
@@ -137267,7 +137404,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "shade_prime_systems": {
       "name": "Shade Prime Systems",
@@ -137391,7 +137529,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "garuda_prime_chassis_blueprint": {
       "name": "Garuda Prime Chassis Blueprint",
@@ -137572,7 +137711,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "afuris_prime_blueprint": {
       "name": "Afuris Prime Blueprint",
@@ -137734,7 +137874,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "gauss_prime_blueprint": {
       "name": "Gauss Prime Blueprint",
@@ -137915,7 +138056,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "hystrix_prime_blueprint": {
       "name": "Hystrix Prime Blueprint",
@@ -138020,7 +138162,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "okina_prime_blade": {
       "name": "Okina Prime Blade",
@@ -138182,7 +138325,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "baruuk_prime_blueprint": {
       "name": "Baruuk Prime Blueprint",
@@ -138287,7 +138431,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "cobra_and_crane_prime_blueprint": {
       "name": "Cobra & Crane Prime Blueprint",
@@ -138411,7 +138556,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "cernos_prime_lower_limb": {
       "name": "Cernos Prime Lower Limb",
@@ -138535,7 +138681,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "trinity_prime_neuroptics_blueprint": {
       "name": "Trinity Prime Neuroptics Blueprint",
@@ -138678,7 +138825,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "caliban_prime_systems_blueprint": {
       "name": "Caliban Prime Systems Blueprint",
@@ -138802,7 +138950,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "daikyu_prime_lower_limb": {
       "name": "Daikyu Prime Lower Limb",
@@ -138945,7 +139094,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "lavos_prime_chassis_blueprint": {
       "name": "Lavos Prime Chassis Blueprint",
@@ -139069,7 +139219,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "perigale_prime_stock": {
       "name": "Perigale Prime Stock",
@@ -139155,7 +139306,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "citrine_prime_neuroptics_blueprint": {
       "name": "Citrine Prime Neuroptics Blueprint",
@@ -139184,7 +139336,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "kestrel_prime_blueprint": {
       "name": "Kestrel Prime Blueprint",
@@ -139289,7 +139442,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "corufell_prime_handle": {
       "name": "Corufell Prime Handle",
@@ -139318,7 +139472,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "daikyu_prime_blueprint": {
       "name": "Daikyu Prime Blueprint",
@@ -139480,7 +139635,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "alternox_prime_receiver": {
       "name": "Alternox Prime Receiver",
@@ -139585,7 +139741,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "caliban_prime_neuroptics_blueprint": {
       "name": "Caliban Prime Neuroptics Blueprint",
@@ -139671,7 +139828,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "braton_prime_receiver": {
       "name": "Braton Prime Receiver",
@@ -140327,7 +140485,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "sarofang_prime_handle": {
       "name": "Sarofang Prime Handle",
@@ -140432,7 +140591,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "bronco_prime_barrel": {
       "name": "Bronco Prime Barrel",
@@ -140936,7 +141096,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "citrine_prime_blueprint": {
       "name": "Citrine Prime Blueprint",
@@ -140984,7 +141145,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "perigale_prime_receiver": {
       "name": "Perigale Prime Receiver",
@@ -141070,7 +141232,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "silva_and_aegis_prime_blade": {
       "name": "Silva & Aegis Prime Blade",
@@ -141194,7 +141357,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "fragor_prime_handle": {
       "name": "Fragor Prime Handle",
@@ -141337,7 +141501,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "chroma_prime_systems_blueprint": {
       "name": "Chroma Prime Systems Blueprint",
@@ -141442,7 +141607,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "pyrana_prime_receiver": {
       "name": "Pyrana Prime Receiver",
@@ -141585,7 +141751,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "hydroid_prime_chassis_blueprint": {
       "name": "Hydroid Prime Chassis Blueprint",
@@ -141766,7 +141933,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "sybaris_prime_receiver": {
       "name": "Sybaris Prime Receiver",
@@ -141871,7 +142039,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "kogake_prime_blueprint": {
       "name": "Kogake Prime Blueprint",
@@ -141995,7 +142164,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "corinth_prime_barrel": {
       "name": "Corinth Prime Barrel",
@@ -142100,7 +142270,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "panthera_prime_blueprint": {
       "name": "Panthera Prime Blueprint",
@@ -142262,7 +142433,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tekko_prime_gauntlet": {
       "name": "Tekko Prime Gauntlet",
@@ -142424,7 +142596,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "pandero_prime_barrel": {
       "name": "Pandero Prime Barrel",
@@ -142567,7 +142740,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "pangolin_prime_handle": {
       "name": "Pangolin Prime Handle",
@@ -142729,7 +142903,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "karyst_prime_blueprint": {
       "name": "Karyst Prime Blueprint",
@@ -142910,7 +143085,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tenora_prime_stock": {
       "name": "Tenora Prime Stock",
@@ -143053,7 +143229,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "magnus_prime_blueprint": {
       "name": "Magnus Prime Blueprint",
@@ -143253,7 +143430,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "corinth_prime_stock": {
       "name": "Corinth Prime Stock",
@@ -143339,7 +143517,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "gara_prime_systems_blueprint": {
       "name": "Gara Prime Systems Blueprint",
@@ -143501,7 +143680,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "cobra_and_crane_prime_guard": {
       "name": "Cobra & Crane Prime Guard",
@@ -143625,7 +143805,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "tatsu_prime_blade": {
       "name": "Tatsu Prime Blade",
@@ -143749,7 +143930,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "phantasma_prime_stock": {
       "name": "Phantasma Prime Stock",
@@ -143873,7 +144055,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "revenant_prime_chassis_blueprint": {
       "name": "Revenant Prime Chassis Blueprint",
@@ -144054,7 +144237,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "destreza_prime_blade": {
       "name": "Destreza Prime Blade",
@@ -144178,7 +144362,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "tiberon_prime_receiver": {
       "name": "Tiberon Prime Receiver",
@@ -144302,7 +144487,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "aksomati_prime_receiver": {
       "name": "Aksomati Prime Receiver",
@@ -144502,7 +144688,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "destreza_prime_handle": {
       "name": "Destreza Prime Handle",
@@ -144683,7 +144870,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "dual_kamas_prime_blade": {
       "name": "Dual Kamas Prime Blade",
@@ -144750,7 +144938,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "destreza_prime_blueprint": {
       "name": "Destreza Prime Blueprint",
@@ -144912,7 +145101,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "limbo_prime_systems_blueprint": {
       "name": "Limbo Prime Systems Blueprint",
@@ -145093,7 +145283,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "dakra_prime_blade": {
       "name": "Dakra Prime Blade",
@@ -145198,7 +145389,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "boar_prime_barrel": {
       "name": "Boar Prime Barrel",
@@ -145303,7 +145495,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "mag_prime_neuroptics_blueprint": {
       "name": "Mag Prime Neuroptics Blueprint",
@@ -145408,7 +145601,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "latron_prime_barrel": {
       "name": "Latron Prime Barrel",
@@ -145494,7 +145688,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "frost_prime_neuroptics_blueprint": {
       "name": "Frost Prime Neuroptics Blueprint",
@@ -145580,7 +145775,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "dual_keres_prime_blueprint": {
       "name": "Dual Keres Prime Blueprint",
@@ -145704,7 +145900,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "larkspur_prime_stock": {
       "name": "Larkspur Prime Stock",
@@ -145847,7 +146044,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "revenant_prime_neuroptics_blueprint": {
       "name": "Revenant Prime Neuroptics Blueprint",
@@ -145952,7 +146150,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akarius_prime_barrel": {
       "name": "Akarius Prime Barrel",
@@ -146114,7 +146313,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "paris_prime_upper_limb": {
       "name": "Paris Prime Upper Limb",
@@ -146960,7 +147160,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "dual_zoren_prime_blade": {
       "name": "Dual Zoren Prime Blade",
@@ -147027,7 +147228,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "orthos_prime_blade": {
       "name": "Orthos Prime Blade",
@@ -147341,7 +147543,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "ember_prime_blueprint": {
       "name": "Ember Prime Blueprint",
@@ -147465,7 +147668,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "glaive_prime_blade": {
       "name": "Glaive Prime Blade",
@@ -147551,7 +147755,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "sicarus_prime_blueprint": {
       "name": "Sicarus Prime Blueprint",
@@ -147637,7 +147842,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "euphona_prime_receiver": {
       "name": "Euphona Prime Receiver",
@@ -147685,7 +147891,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "atlas_prime_systems_blueprint": {
       "name": "Atlas Prime Systems Blueprint",
@@ -147828,7 +148035,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "vauban_prime_blueprint": {
       "name": "Vauban Prime Blueprint",
@@ -147914,7 +148122,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "fulmin_prime_receiver": {
       "name": "Fulmin Prime Receiver",
@@ -148038,7 +148247,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "velox_prime_blueprint": {
       "name": "Velox Prime Blueprint",
@@ -148181,7 +148391,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "wisp_prime_neuroptics_blueprint": {
       "name": "Wisp Prime Neuroptics Blueprint",
@@ -148324,7 +148535,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "masseter_prime_handle": {
       "name": "Masseter Prime Handle",
@@ -148486,7 +148698,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "lavos_prime_blueprint": {
       "name": "Lavos Prime Blueprint",
@@ -148591,7 +148804,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "frost_prime_blueprint": {
       "name": "Frost Prime Blueprint",
@@ -148696,7 +148910,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "redeemer_prime_blueprint": {
       "name": "Redeemer Prime Blueprint",
@@ -148877,7 +149092,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "reaper_prime_blade": {
       "name": "Reaper Prime Blade",
@@ -148963,7 +149179,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "galatine_prime_blueprint": {
       "name": "Galatine Prime Blueprint",
@@ -149049,7 +149266,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "kavasa_prime_kubrow_collar_blueprint": {
       "name": "Kavasa Prime Kubrow Collar Blueprint",
@@ -149154,7 +149372,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nekros_prime_chassis_blueprint": {
       "name": "Nekros Prime Chassis Blueprint",
@@ -149335,7 +149554,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "saryn_prime_systems_blueprint": {
       "name": "Saryn Prime Systems Blueprint",
@@ -149554,7 +149774,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "garuda_prime_systems_blueprint": {
       "name": "Garuda Prime Systems Blueprint",
@@ -149640,7 +149861,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "corvas_prime_receiver": {
       "name": "Corvas Prime Receiver",
@@ -149802,7 +150024,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "grendel_prime_systems_blueprint": {
       "name": "Grendel Prime Systems Blueprint",
@@ -149869,7 +150092,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "afuris_prime_link": {
       "name": "Afuris Prime Link",
@@ -149974,7 +150198,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "shade_prime_cerebrum": {
       "name": "Shade Prime Cerebrum",
@@ -150136,7 +150361,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "garuda_prime_neuroptics_blueprint": {
       "name": "Garuda Prime Neuroptics Blueprint",
@@ -150222,7 +150448,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "masseter_prime_blueprint": {
       "name": "Masseter Prime Blueprint",
@@ -150384,7 +150611,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "khora_prime_chassis_blueprint": {
       "name": "Khora Prime Chassis Blueprint",
@@ -150508,7 +150736,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "hystrix_prime_barrel": {
       "name": "Hystrix Prime Barrel",
@@ -150670,7 +150899,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "zylok_prime_receiver": {
       "name": "Zylok Prime Receiver",
@@ -150813,7 +151043,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "quassus_prime_handle": {
       "name": "Quassus Prime Handle",
@@ -150956,7 +151187,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "sevagoth_prime_neuroptics_blueprint": {
       "name": "Sevagoth Prime Neuroptics Blueprint",
@@ -151137,7 +151369,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "gauss_prime_systems_blueprint": {
       "name": "Gauss Prime Systems Blueprint",
@@ -151280,7 +151513,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "grendel_prime_neuroptics_blueprint": {
       "name": "Grendel Prime Neuroptics Blueprint",
@@ -151423,7 +151657,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "gram_prime_handle": {
       "name": "Gram Prime Handle",
@@ -151547,7 +151782,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "wukong_prime_neuroptics_blueprint": {
       "name": "Wukong Prime Neuroptics Blueprint",
@@ -151709,7 +151945,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akbolto_prime_blueprint": {
       "name": "Akbolto Prime Blueprint",
@@ -151852,7 +152089,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "kronen_prime_handle": {
       "name": "Kronen Prime Handle",
@@ -152014,7 +152252,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "ninkondi_prime_blueprint": {
       "name": "Ninkondi Prime Blueprint",
@@ -152176,7 +152415,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "zephyr_prime_blueprint": {
       "name": "Zephyr Prime Blueprint",
@@ -152281,7 +152521,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "gara_prime_blueprint": {
       "name": "Gara Prime Blueprint",
@@ -152386,7 +152627,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "nezha_prime_blueprint": {
       "name": "Nezha Prime Blueprint",
@@ -152548,7 +152790,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "astilla_prime_blueprint": {
       "name": "Astilla Prime Blueprint",
@@ -152691,7 +152934,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "gara_prime_chassis_blueprint": {
       "name": "Gara Prime Chassis Blueprint",
@@ -152834,7 +153078,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "dual_keres_prime_blade": {
       "name": "Dual Keres Prime Blade",
@@ -152977,7 +153222,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "corvas_prime_stock": {
       "name": "Corvas Prime Stock",
@@ -153101,7 +153347,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "cobra_and_crane_prime_blade": {
       "name": "Cobra & Crane Prime Blade",
@@ -153263,7 +153510,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "helios_prime_cerebrum": {
       "name": "Helios Prime Cerebrum",
@@ -153387,7 +153635,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "trinity_prime_chassis_blueprint": {
       "name": "Trinity Prime Chassis Blueprint",
@@ -153511,7 +153760,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "oberon_prime_chassis_blueprint": {
       "name": "Oberon Prime Chassis Blueprint",
@@ -153654,7 +153904,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "hydroid_prime_systems_blueprint": {
       "name": "Hydroid Prime Systems Blueprint",
@@ -153778,7 +154029,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "kronen_prime_blueprint": {
       "name": "Kronen Prime Blueprint",
@@ -153940,7 +154192,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "cernos_prime_grip": {
       "name": "Cernos Prime Grip",
@@ -154102,7 +154355,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akbolto_prime_link": {
       "name": "Akbolto Prime Link",
@@ -154245,7 +154499,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "mirage_prime_systems_blueprint": {
       "name": "Mirage Prime Systems Blueprint",
@@ -154369,7 +154624,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "banshee_prime_neuroptics_blueprint": {
       "name": "Banshee Prime Neuroptics Blueprint",
@@ -154512,7 +154768,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "hildryn_prime_blueprint": {
       "name": "Hildryn Prime Blueprint",
@@ -154617,7 +154874,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "garuda_prime_blueprint": {
       "name": "Garuda Prime Blueprint",
@@ -154817,7 +155075,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "harrow_prime_systems_blueprint": {
       "name": "Harrow Prime Systems Blueprint",
@@ -154979,7 +155238,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "fulmin_prime_stock": {
       "name": "Fulmin Prime Stock",
@@ -155122,7 +155382,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "fulmin_prime_blueprint": {
       "name": "Fulmin Prime Blueprint",
@@ -155265,7 +155526,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zylok_prime_barrel": {
       "name": "Zylok Prime Barrel",
@@ -155446,7 +155708,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "inaros_prime_neuroptics_blueprint": {
       "name": "Inaros Prime Neuroptics Blueprint",
@@ -155551,7 +155814,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "dethcube_prime_systems": {
       "name": "Dethcube Prime Systems",
@@ -155713,7 +155977,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "baza_prime_barrel": {
       "name": "Baza Prime Barrel",
@@ -155875,7 +156140,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "strun_prime_receiver": {
       "name": "Strun Prime Receiver",
@@ -156056,7 +156322,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tenora_prime_blueprint": {
       "name": "Tenora Prime Blueprint",
@@ -156199,7 +156466,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ash_prime_blueprint": {
       "name": "Ash Prime Blueprint",
@@ -156342,7 +156610,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "odonata_prime_harness_blueprint": {
       "name": "Odonata Prime Harness Blueprint",
@@ -156485,7 +156754,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "hikou_prime_pouch": {
       "name": "Hikou Prime Pouch",
@@ -156590,7 +156860,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "knell_prime_barrel": {
       "name": "Knell Prime Barrel",
@@ -156733,7 +157004,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "strun_prime_stock": {
       "name": "Strun Prime Stock",
@@ -156895,7 +157167,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "scourge_prime_handle": {
       "name": "Scourge Prime Handle",
@@ -157038,7 +157311,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "karyst_prime_blade": {
       "name": "Karyst Prime Blade",
@@ -157143,7 +157417,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "inaros_prime_blueprint": {
       "name": "Inaros Prime Blueprint",
@@ -157267,7 +157542,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "vectis_prime_stock": {
       "name": "Vectis Prime Stock",
@@ -157410,7 +157686,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "kompressa_prime_barrel": {
       "name": "Kompressa Prime Barrel",
@@ -157496,7 +157773,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "rauta_prime_stock": {
       "name": "Rauta Prime Stock",
@@ -157525,7 +157803,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "steflos_prime_receiver": {
       "name": "Steflos Prime Receiver",
@@ -157573,7 +157852,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "caliban_prime_chassis_blueprint": {
       "name": "Caliban Prime Chassis Blueprint",
@@ -157754,7 +158034,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "kullervo_prime_neuroptics_blueprint": {
       "name": "Kullervo Prime Neuroptics Blueprint",
@@ -157783,7 +158064,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "gyre_prime_chassis_blueprint": {
       "name": "Gyre Prime Chassis Blueprint",
@@ -157850,7 +158132,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "afentis_prime_handle": {
       "name": "Afentis Prime Handle",
@@ -157917,7 +158200,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "kronen_prime_blade": {
       "name": "Kronen Prime Blade",
@@ -158060,7 +158344,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "galatine_prime_handle": {
       "name": "Galatine Prime Handle",
@@ -158222,7 +158507,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "hydroid_prime_blueprint": {
       "name": "Hydroid Prime Blueprint",
@@ -158346,7 +158632,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "equinox_prime_blueprint": {
       "name": "Equinox Prime Blueprint",
@@ -158470,7 +158757,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "ballistica_prime_lower_limb": {
       "name": "Ballistica Prime Lower Limb",
@@ -158632,7 +158920,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "harrow_prime_blueprint": {
       "name": "Harrow Prime Blueprint",
@@ -158775,7 +159064,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "inaros_prime_chassis_blueprint": {
       "name": "Inaros Prime Chassis Blueprint",
@@ -158937,7 +159227,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "octavia_prime_neuroptics_blueprint": {
       "name": "Octavia Prime Neuroptics Blueprint",
@@ -159080,7 +159371,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "corvas_prime_blueprint": {
       "name": "Corvas Prime Blueprint",
@@ -159204,7 +159496,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "khora_prime_neuroptics_blueprint": {
       "name": "Khora Prime Neuroptics Blueprint",
@@ -159290,7 +159583,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "octavia_prime_chassis_blueprint": {
       "name": "Octavia Prime Chassis Blueprint",
@@ -159433,7 +159727,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nagantaka_prime_barrel": {
       "name": "Nagantaka Prime Barrel",
@@ -159595,7 +159890,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "loki_prime_systems_blueprint": {
       "name": "Loki Prime Systems Blueprint",
@@ -159662,7 +159958,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "reaper_prime_blueprint": {
       "name": "Reaper Prime Blueprint",
@@ -159748,7 +160045,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "wyrm_prime_carapace": {
       "name": "Wyrm Prime Carapace",
@@ -159815,7 +160113,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "latron_prime_blueprint": {
       "name": "Latron Prime Blueprint",
@@ -159901,7 +160200,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "limbo_prime_neuroptics_blueprint": {
       "name": "Limbo Prime Neuroptics Blueprint",
@@ -160006,7 +160306,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "tiberon_prime_blueprint": {
       "name": "Tiberon Prime Blueprint",
@@ -160149,7 +160450,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "nami_skyla_prime_blueprint": {
       "name": "Nami Skyla Prime Blueprint",
@@ -160292,7 +160594,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "limbo_prime_chassis_blueprint": {
       "name": "Limbo Prime Chassis Blueprint",
@@ -160416,7 +160719,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "akjagara_prime_receiver": {
       "name": "Akjagara Prime Receiver",
@@ -160578,7 +160882,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zephyr_prime_chassis_blueprint": {
       "name": "Zephyr Prime Chassis Blueprint",
@@ -160721,7 +161026,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "volt_prime_systems_blueprint": {
       "name": "Volt Prime Systems Blueprint",
@@ -160826,7 +161132,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "odonata_prime_blueprint": {
       "name": "Odonata Prime Blueprint",
@@ -160950,7 +161257,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "bo_prime_ornament": {
       "name": "Bo Prime Ornament",
@@ -161017,7 +161325,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "larkspur_prime_barrel": {
       "name": "Larkspur Prime Barrel",
@@ -161122,7 +161431,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "mirage_prime_blueprint": {
       "name": "Mirage Prime Blueprint",
@@ -161227,7 +161537,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "rubico_prime_barrel": {
       "name": "Rubico Prime Barrel",
@@ -161351,7 +161662,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "magnus_prime_barrel": {
       "name": "Magnus Prime Barrel",
@@ -161437,7 +161749,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "panthera_prime_stock": {
       "name": "Panthera Prime Stock",
@@ -161580,7 +161893,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "titania_prime_chassis_blueprint": {
       "name": "Titania Prime Chassis Blueprint",
@@ -161742,7 +162056,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "mesa_prime_neuroptics_blueprint": {
       "name": "Mesa Prime Neuroptics Blueprint",
@@ -161885,7 +162200,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "ballistica_prime_upper_limb": {
       "name": "Ballistica Prime Upper Limb",
@@ -162009,7 +162325,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "magnus_prime_receiver": {
       "name": "Magnus Prime Receiver",
@@ -162171,7 +162488,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akmagnus_prime_link": {
       "name": "Akmagnus Prime Link",
@@ -162200,7 +162518,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akmagnus_prime_blueprint": {
       "name": "Akmagnus Prime Blueprint",
@@ -162229,7 +162548,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "masseter_prime_blade": {
       "name": "Masseter Prime Blade",
@@ -162353,7 +162673,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "cedo_prime_receiver": {
       "name": "Cedo Prime Receiver",
@@ -162458,7 +162779,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "acceltra_prime_blueprint": {
       "name": "Acceltra Prime Blueprint",
@@ -162639,7 +162961,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "akstiletto_prime_link": {
       "name": "Akstiletto Prime Link",
@@ -162744,7 +163067,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "odonata_prime_wings_blueprint": {
       "name": "Odonata Prime Wings Blueprint",
@@ -162849,7 +163173,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "nidus_prime_neuroptics_blueprint": {
       "name": "Nidus Prime Neuroptics Blueprint",
@@ -162935,7 +163260,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "phantasma_prime_blueprint": {
       "name": "Phantasma Prime Blueprint",
@@ -163078,7 +163404,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "harrow_prime_chassis_blueprint": {
       "name": "Harrow Prime Chassis Blueprint",
@@ -163221,7 +163548,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "afuris_prime_barrel": {
       "name": "Afuris Prime Barrel",
@@ -163402,7 +163730,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tatsu_prime_blueprint": {
       "name": "Tatsu Prime Blueprint",
@@ -163583,7 +163912,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nagantaka_prime_blueprint": {
       "name": "Nagantaka Prime Blueprint",
@@ -163707,7 +164037,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "khora_prime_systems_blueprint": {
       "name": "Khora Prime Systems Blueprint",
@@ -163888,7 +164219,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nidus_prime_chassis_blueprint": {
       "name": "Nidus Prime Chassis Blueprint",
@@ -164012,7 +164344,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "saryn_prime_blueprint": {
       "name": "Saryn Prime Blueprint",
@@ -164155,7 +164488,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "strun_prime_barrel": {
       "name": "Strun Prime Barrel",
@@ -164317,7 +164651,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "paris_prime_string": {
       "name": "Paris Prime String",
@@ -165087,7 +165422,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nautilus_prime_cerebrum": {
       "name": "Nautilus Prime Cerebrum",
@@ -165192,7 +165528,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "protea_prime_blueprint": {
       "name": "Protea Prime Blueprint",
@@ -165392,7 +165729,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nami_skyla_prime_blade": {
       "name": "Nami Skyla Prime Blade",
@@ -165497,7 +165835,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "carrier_prime_carapace": {
       "name": "Carrier Prime Carapace",
@@ -165621,7 +165960,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nikana_prime_hilt": {
       "name": "Nikana Prime Hilt",
@@ -165745,7 +166085,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "ash_prime_neuroptics_blueprint": {
       "name": "Ash Prime Neuroptics Blueprint",
@@ -165926,7 +166267,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nyx_prime_neuroptics_blueprint": {
       "name": "Nyx Prime Neuroptics Blueprint",
@@ -166012,7 +166354,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "volt_prime_chassis_blueprint": {
       "name": "Volt Prime Chassis Blueprint",
@@ -166136,7 +166479,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "scindo_prime_blueprint": {
       "name": "Scindo Prime Blueprint",
@@ -166222,7 +166566,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "reaper_prime_handle": {
       "name": "Reaper Prime Handle",
@@ -166308,7 +166653,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nekros_prime_blueprint": {
       "name": "Nekros Prime Blueprint",
@@ -166413,7 +166759,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "volt_prime_blueprint": {
       "name": "Volt Prime Blueprint",
@@ -166537,7 +166884,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "dual_kamas_prime_blueprint": {
       "name": "Dual Kamas Prime Blueprint",
@@ -166699,7 +167047,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "cernos_prime_upper_limb": {
       "name": "Cernos Prime Upper Limb",
@@ -166880,7 +167229,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "galatine_prime_blade": {
       "name": "Galatine Prime Blade",
@@ -167118,7 +167468,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nekros_prime_neuroptics_blueprint": {
       "name": "Nekros Prime Neuroptics Blueprint",
@@ -167204,7 +167555,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nezha_prime_chassis_blueprint": {
       "name": "Nezha Prime Chassis Blueprint",
@@ -167309,7 +167661,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "dethcube_prime_carapace": {
       "name": "Dethcube Prime Carapace",
@@ -167471,7 +167824,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "astilla_prime_receiver": {
       "name": "Astilla Prime Receiver",
@@ -167633,7 +167987,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "octavia_prime_systems_blueprint": {
       "name": "Octavia Prime Systems Blueprint",
@@ -167795,7 +168150,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nezha_prime_neuroptics_blueprint": {
       "name": "Nezha Prime Neuroptics Blueprint",
@@ -167938,7 +168294,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "pandero_prime_blueprint": {
       "name": "Pandero Prime Blueprint",
@@ -168081,7 +168438,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "venka_prime_blueprint": {
       "name": "Venka Prime Blueprint",
@@ -168186,7 +168544,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "octavia_prime_blueprint": {
       "name": "Octavia Prime Blueprint",
@@ -168253,7 +168612,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "nezha_prime_systems_blueprint": {
       "name": "Nezha Prime Systems Blueprint",
@@ -168434,7 +168794,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "okina_prime_blueprint": {
       "name": "Okina Prime Blueprint",
@@ -168539,7 +168900,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "acceltra_prime_receiver": {
       "name": "Acceltra Prime Receiver",
@@ -168720,7 +169082,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "pyrana_prime_blueprint": {
       "name": "Pyrana Prime Blueprint",
@@ -168882,7 +169245,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "ninkondi_prime_chain": {
       "name": "Ninkondi Prime Chain",
@@ -169025,7 +169389,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "perigale_prime_barrel": {
       "name": "Perigale Prime Barrel",
@@ -169092,7 +169457,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "athodai_prime_receiver": {
       "name": "Athodai Prime Receiver",
@@ -169140,7 +169506,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zhuge_prime_grip": {
       "name": "Zhuge Prime Grip",
@@ -169302,7 +169669,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "pangolin_prime_blueprint": {
       "name": "Pangolin Prime Blueprint",
@@ -169426,7 +169794,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "corinth_prime_receiver": {
       "name": "Corinth Prime Receiver",
@@ -169569,7 +169938,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "pandero_prime_receiver": {
       "name": "Pandero Prime Receiver",
@@ -169674,7 +170044,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "hildryn_prime_systems_blueprint": {
       "name": "Hildryn Prime Systems Blueprint",
@@ -169874,7 +170245,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "protea_prime_chassis_blueprint": {
       "name": "Protea Prime Chassis Blueprint",
@@ -169998,7 +170370,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "baruuk_prime_systems_blueprint": {
       "name": "Baruuk Prime Systems Blueprint",
@@ -170160,7 +170533,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "epitaph_prime_barrel": {
       "name": "Epitaph Prime Barrel",
@@ -170303,7 +170677,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "protea_prime_systems_blueprint": {
       "name": "Protea Prime Systems Blueprint",
@@ -170446,7 +170821,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "gauss_prime_neuroptics_blueprint": {
       "name": "Gauss Prime Neuroptics Blueprint",
@@ -170589,7 +170965,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "gunsen_prime_blueprint": {
       "name": "Gunsen Prime Blueprint",
@@ -170751,7 +171128,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "trumna_prime_blueprint": {
       "name": "Trumna Prime Blueprint",
@@ -170913,7 +171291,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "rhino_prime_blueprint": {
       "name": "Rhino Prime Blueprint",
@@ -170999,7 +171378,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "dakra_prime_blueprint": {
       "name": "Dakra Prime Blueprint",
@@ -171104,7 +171484,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "ankyros_prime_blade": {
       "name": "Ankyros Prime Blade",
@@ -171190,7 +171571,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "boltor_prime_stock": {
       "name": "Boltor Prime Stock",
@@ -171276,7 +171658,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "mag_prime_systems_blueprint": {
       "name": "Mag Prime Systems Blueprint",
@@ -171381,7 +171764,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "boar_prime_receiver": {
       "name": "Boar Prime Receiver",
@@ -171486,7 +171870,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "redeemer_prime_handle": {
       "name": "Redeemer Prime Handle",
@@ -171629,7 +172014,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "chroma_prime_chassis_blueprint": {
       "name": "Chroma Prime Chassis Blueprint",
@@ -171772,7 +172158,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "akjagara_prime_link": {
       "name": "Akjagara Prime Link",
@@ -171934,7 +172321,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "ember_prime_systems_blueprint": {
       "name": "Ember Prime Systems Blueprint",
@@ -172039,7 +172427,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "glaive_prime_disc": {
       "name": "Glaive Prime Disc",
@@ -172125,7 +172514,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "scindo_prime_blade": {
       "name": "Scindo Prime Blade",
@@ -172211,7 +172601,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "trinity_prime_blueprint": {
       "name": "Trinity Prime Blueprint",
@@ -172335,7 +172726,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "scourge_prime_barrel": {
       "name": "Scourge Prime Barrel",
@@ -172459,7 +172851,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "guandao_prime_blade": {
       "name": "Guandao Prime Blade",
@@ -172621,7 +173014,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "scourge_prime_blueprint": {
       "name": "Scourge Prime Blueprint",
@@ -172726,7 +173120,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "sybaris_prime_barrel": {
       "name": "Sybaris Prime Barrel",
@@ -172850,7 +173245,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "gara_prime_neuroptics_blueprint": {
       "name": "Gara Prime Neuroptics Blueprint",
@@ -172974,7 +173370,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "knell_prime_receiver": {
       "name": "Knell Prime Receiver",
@@ -173136,7 +173533,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "shade_prime_carapace": {
       "name": "Shade Prime Carapace",
@@ -173222,7 +173620,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "nautilus_prime_systems": {
       "name": "Nautilus Prime Systems",
@@ -173365,7 +173764,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "larkspur_prime_blueprint": {
       "name": "Larkspur Prime Blueprint",
@@ -173527,7 +173927,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "sevagoth_prime_chassis_blueprint": {
       "name": "Sevagoth Prime Chassis Blueprint",
@@ -173632,7 +174033,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "gunsen_prime_handle": {
       "name": "Gunsen Prime Handle",
@@ -173775,7 +174177,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "sicarus_prime_receiver": {
       "name": "Sicarus Prime Receiver",
@@ -173861,7 +174264,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "wyrm_prime_blueprint": {
       "name": "Wyrm Prime Blueprint",
@@ -173947,7 +174351,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "loki_prime_blueprint": {
       "name": "Loki Prime Blueprint",
@@ -174033,7 +174438,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "latron_prime_receiver": {
       "name": "Latron Prime Receiver",
@@ -174119,7 +174525,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "sarofang_prime_blade": {
       "name": "Sarofang Prime Blade",
@@ -174167,7 +174574,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "steflos_prime_barrel": {
       "name": "Steflos Prime Barrel",
@@ -174215,7 +174623,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "gyre_prime_blueprint": {
       "name": "Gyre Prime Blueprint",
@@ -174301,7 +174710,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nova_prime_blueprint": {
       "name": "Nova Prime Blueprint",
@@ -174387,7 +174797,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nyx_prime_systems_blueprint": {
       "name": "Nyx Prime Systems Blueprint",
@@ -174473,7 +174884,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "rhino_prime_systems_blueprint": {
       "name": "Rhino Prime Systems Blueprint",
@@ -174559,7 +174971,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "hikou_prime_stars": {
       "name": "Hikou Prime Stars",
@@ -174664,7 +175077,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "soma_prime_stock": {
       "name": "Soma Prime Stock",
@@ -174769,7 +175183,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "spira_prime_pouch": {
       "name": "Spira Prime Pouch",
@@ -174931,7 +175346,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "nikana_prime_blade": {
       "name": "Nikana Prime Blade",
@@ -175055,7 +175471,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "venka_prime_blades": {
       "name": "Venka Prime Blades",
@@ -175236,7 +175653,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tigris_prime_barrel": {
       "name": "Tigris Prime Barrel",
@@ -175379,7 +175797,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nova_prime_systems_blueprint": {
       "name": "Nova Prime Systems Blueprint",
@@ -175503,7 +175922,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nyx_prime_chassis_blueprint": {
       "name": "Nyx Prime Chassis Blueprint",
@@ -175589,7 +176009,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "tigris_prime_blueprint": {
       "name": "Tigris Prime Blueprint",
@@ -175694,7 +176115,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "tatsu_prime_handle": {
       "name": "Tatsu Prime Handle",
@@ -175799,7 +176221,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "trumna_prime_receiver": {
       "name": "Trumna Prime Receiver",
@@ -175885,7 +176308,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "trumna_prime_barrel": {
       "name": "Trumna Prime Barrel",
@@ -175971,7 +176395,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "xaku_prime_neuroptics_blueprint": {
       "name": "Xaku Prime Neuroptics Blueprint",
@@ -176133,7 +176558,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tipedo_prime_handle": {
       "name": "Tipedo Prime Handle",
@@ -176219,7 +176645,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "mirage_prime_neuroptics_blueprint": {
       "name": "Mirage Prime Neuroptics Blueprint",
@@ -176381,7 +176808,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "corinth_prime_blueprint": {
       "name": "Corinth Prime Blueprint",
@@ -176543,7 +176971,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "titania_prime_systems_blueprint": {
       "name": "Titania Prime Systems Blueprint",
@@ -176667,7 +177096,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "rubico_prime_receiver": {
       "name": "Rubico Prime Receiver",
@@ -176810,7 +177240,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tekko_prime_blade": {
       "name": "Tekko Prime Blade",
@@ -176896,7 +177327,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "tenora_prime_receiver": {
       "name": "Tenora Prime Receiver",
@@ -176982,7 +177414,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "equinox_prime_neuroptics_blueprint": {
       "name": "Equinox Prime Neuroptics Blueprint",
@@ -177087,7 +177520,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "odonata_prime_systems_blueprint": {
       "name": "Odonata Prime Systems Blueprint",
@@ -177211,7 +177645,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vauban_prime_chassis_blueprint": {
       "name": "Vauban Prime Chassis Blueprint",
@@ -177335,7 +177770,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 25
     },
     "volt_prime_neuroptics_blueprint": {
       "name": "Volt Prime Neuroptics Blueprint",
@@ -177440,7 +177876,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "venka_prime_gauntlet": {
       "name": "Venka Prime Gauntlet",
@@ -177545,7 +177982,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "valkyr_prime_systems_blueprint": {
       "name": "Valkyr Prime Systems Blueprint",
@@ -177650,7 +178088,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "volnus_prime_handle": {
       "name": "Volnus Prime Handle",
@@ -177717,7 +178156,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "titania_prime_blueprint": {
       "name": "Titania Prime Blueprint",
@@ -177841,7 +178281,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "astilla_prime_stock": {
       "name": "Astilla Prime Stock",
@@ -177984,7 +178425,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "velox_prime_barrel": {
       "name": "Velox Prime Barrel",
@@ -178108,7 +178550,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "xaku_prime_chassis_blueprint": {
       "name": "Xaku Prime Chassis Blueprint",
@@ -178251,7 +178694,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "venato_prime_blade": {
       "name": "Venato Prime Blade",
@@ -178299,7 +178743,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "voruna_prime_blueprint": {
       "name": "Voruna Prime Blueprint",
@@ -178328,7 +178773,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "valkyr_prime_chassis_blueprint": {
       "name": "Valkyr Prime Chassis Blueprint",
@@ -178433,7 +178879,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "tigris_prime_receiver": {
       "name": "Tigris Prime Receiver",
@@ -178614,7 +179061,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "silva_and_aegis_prime_blueprint": {
       "name": "Silva & Aegis Prime Blueprint",
@@ -178757,7 +179205,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "valkyr_prime_blueprint": {
       "name": "Valkyr Prime Blueprint",
@@ -178957,7 +179406,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "spira_prime_blade": {
       "name": "Spira Prime Blade",
@@ -179081,7 +179531,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "saryn_prime_neuroptics_blueprint": {
       "name": "Saryn Prime Neuroptics Blueprint",
@@ -179224,7 +179675,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "wukong_prime_blueprint": {
       "name": "Wukong Prime Blueprint",
@@ -179348,7 +179800,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "wisp_prime_blueprint": {
       "name": "Wisp Prime Blueprint",
@@ -179453,7 +179906,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "hildryn_prime_neuroptics_blueprint": {
       "name": "Hildryn Prime Neuroptics Blueprint",
@@ -179596,7 +180050,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "fulmin_prime_barrel": {
       "name": "Fulmin Prime Barrel",
@@ -179758,7 +180213,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "yareli_prime_systems_blueprint": {
       "name": "Yareli Prime Systems Blueprint",
@@ -179825,7 +180281,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "yareli_prime_neuroptics_blueprint": {
       "name": "Yareli Prime Neuroptics Blueprint",
@@ -179930,7 +180387,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "akarius_prime_link": {
       "name": "Akarius Prime Link",
@@ -180073,7 +180531,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "kompressa_prime_blueprint": {
       "name": "Kompressa Prime Blueprint",
@@ -180216,7 +180675,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vadarya_prime_barrel": {
       "name": "Vadarya Prime Barrel",
@@ -180321,7 +180781,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "sevagoth_prime_blueprint": {
       "name": "Sevagoth Prime Blueprint",
@@ -180464,7 +180925,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zakti_prime_blueprint": {
       "name": "Zakti Prime Blueprint",
@@ -180550,7 +181012,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "zylok_prime_blueprint": {
       "name": "Zylok Prime Blueprint",
@@ -180655,7 +181118,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "vectis_prime_blueprint": {
       "name": "Vectis Prime Blueprint",
@@ -180760,7 +181224,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akstiletto_prime_blueprint": {
       "name": "Akstiletto Prime Blueprint",
@@ -180865,7 +181330,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "akarius_prime_receiver": {
       "name": "Akarius Prime Receiver",
@@ -180970,7 +181436,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "acceltra_prime_barrel": {
       "name": "Acceltra Prime Barrel",
@@ -181094,7 +181561,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "grendel_prime_chassis_blueprint": {
       "name": "Grendel Prime Chassis Blueprint",
@@ -181199,7 +181667,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "dual_zoren_prime_blueprint": {
       "name": "Dual Zoren Prime Blueprint",
@@ -181323,7 +181792,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "kullervo_prime_chassis_blueprint": {
       "name": "Kullervo Prime Chassis Blueprint",
@@ -181352,7 +181822,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akbolto_prime_barrel": {
       "name": "Akbolto Prime Barrel",
@@ -181457,7 +181928,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "astilla_prime_barrel": {
       "name": "Astilla Prime Barrel",
@@ -181543,7 +182015,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "sevagoth_prime_systems_blueprint": {
       "name": "Sevagoth Prime Systems Blueprint",
@@ -181705,7 +182178,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "rhino_prime_neuroptics_blueprint": {
       "name": "Rhino Prime Neuroptics Blueprint",
@@ -181791,7 +182265,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "boltor_prime_receiver": {
       "name": "Boltor Prime Receiver",
@@ -181877,7 +182352,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "ankyros_prime_blueprint": {
       "name": "Ankyros Prime Blueprint",
@@ -181963,7 +182439,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "phantasma_prime_receiver": {
       "name": "Phantasma Prime Receiver",
@@ -182144,7 +182621,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tigris_prime_stock": {
       "name": "Tigris Prime Stock",
@@ -182268,7 +182746,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "boltor_prime_blueprint": {
       "name": "Boltor Prime Blueprint",
@@ -182354,7 +182833,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "nyx_prime_blueprint": {
       "name": "Nyx Prime Blueprint",
@@ -182459,7 +182939,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "aksomati_prime_barrel": {
       "name": "Aksomati Prime Barrel",
@@ -182583,7 +183064,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "tipedo_prime_blueprint": {
       "name": "Tipedo Prime Blueprint",
@@ -182745,7 +183227,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "carrier_prime_cerebrum": {
       "name": "Carrier Prime Cerebrum",
@@ -182888,7 +183371,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "kavasa_prime_band": {
       "name": "Kavasa Prime Band",
@@ -183031,7 +183515,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nova_prime_neuroptics_blueprint": {
       "name": "Nova Prime Neuroptics Blueprint",
@@ -183136,7 +183621,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "gauss_prime_chassis_blueprint": {
       "name": "Gauss Prime Chassis Blueprint",
@@ -183298,7 +183784,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "cedo_prime_blueprint": {
       "name": "Cedo Prime Blueprint",
@@ -183384,7 +183871,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "kestrel_prime_blade": {
       "name": "Kestrel Prime Blade",
@@ -183508,7 +183996,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "yareli_prime_blueprint": {
       "name": "Yareli Prime Blueprint",
@@ -183632,7 +184121,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "chroma_prime_neuroptics_blueprint": {
       "name": "Chroma Prime Neuroptics Blueprint",
@@ -183699,7 +184189,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "helios_prime_blueprint": {
       "name": "Helios Prime Blueprint",
@@ -183861,7 +184352,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "silva_and_aegis_prime_hilt": {
       "name": "Silva & Aegis Prime Hilt",
@@ -184004,7 +184496,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "valkyr_prime_neuroptics_blueprint": {
       "name": "Valkyr Prime Neuroptics Blueprint",
@@ -184185,7 +184678,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "spira_prime_blueprint": {
       "name": "Spira Prime Blueprint",
@@ -184366,7 +184860,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "mesa_prime_blueprint": {
       "name": "Mesa Prime Blueprint",
@@ -184566,7 +185061,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "dethcube_prime_blueprint": {
       "name": "Dethcube Prime Blueprint",
@@ -184671,7 +185167,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "atlas_prime_blueprint": {
       "name": "Atlas Prime Blueprint",
@@ -184814,7 +185311,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "dethcube_prime_cerebrum": {
       "name": "Dethcube Prime Cerebrum",
@@ -184919,7 +185417,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "ivara_prime_neuroptics_blueprint": {
       "name": "Ivara Prime Neuroptics Blueprint",
@@ -185100,7 +185599,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "zakti_prime_barrel": {
       "name": "Zakti Prime Barrel",
@@ -185262,7 +185762,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "mesa_prime_systems_blueprint": {
       "name": "Mesa Prime Systems Blueprint",
@@ -185405,7 +185906,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "redeemer_prime_blade": {
       "name": "Redeemer Prime Blade",
@@ -185624,7 +186126,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "nagantaka_prime_stock": {
       "name": "Nagantaka Prime Stock",
@@ -185729,7 +186232,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "daikyu_prime_grip": {
       "name": "Daikyu Prime Grip",
@@ -185815,7 +186319,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "rhino_prime_chassis_blueprint": {
       "name": "Rhino Prime Chassis Blueprint",
@@ -185901,7 +186406,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "boltor_prime_barrel": {
       "name": "Boltor Prime Barrel",
@@ -185987,7 +186493,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "epitaph_prime_receiver": {
       "name": "Epitaph Prime Receiver",
@@ -186092,7 +186599,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "venato_prime_blueprint": {
       "name": "Venato Prime Blueprint",
@@ -186197,7 +186705,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "glaive_prime_blueprint": {
       "name": "Glaive Prime Blueprint",
@@ -186283,7 +186792,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "frost_prime_chassis_blueprint": {
       "name": "Frost Prime Chassis Blueprint",
@@ -186369,7 +186879,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "gunsen_prime_blade": {
       "name": "Gunsen Prime Blade",
@@ -186455,7 +186966,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "gyre_prime_neuroptics_blueprint": {
       "name": "Gyre Prime Neuroptics Blueprint",
@@ -186503,7 +187015,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "loki_prime_chassis_blueprint": {
       "name": "Loki Prime Chassis Blueprint",
@@ -186570,7 +187083,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "bo_prime_blueprint": {
       "name": "Bo Prime Blueprint",
@@ -186637,7 +187151,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "wyrm_prime_cerebrum": {
       "name": "Wyrm Prime Cerebrum",
@@ -186704,7 +187219,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "latron_prime_stock": {
       "name": "Latron Prime Stock",
@@ -186790,7 +187306,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "guandao_prime_handle": {
       "name": "Guandao Prime Handle",
@@ -186895,7 +187412,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "titania_prime_neuroptics_blueprint": {
       "name": "Titania Prime Neuroptics Blueprint",
@@ -187057,7 +187575,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "grendel_prime_blueprint": {
       "name": "Grendel Prime Blueprint",
@@ -187162,7 +187681,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "oberon_prime_blueprint": {
       "name": "Oberon Prime Blueprint",
@@ -187305,7 +187825,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "hystrix_prime_receiver": {
       "name": "Hystrix Prime Receiver",
@@ -187429,7 +187950,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "ivara_prime_chassis_blueprint": {
       "name": "Ivara Prime Chassis Blueprint",
@@ -187534,7 +188056,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "kogake_prime_gauntlet": {
       "name": "Kogake Prime Gauntlet",
@@ -187639,7 +188162,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "soma_prime_receiver": {
       "name": "Soma Prime Receiver",
@@ -187744,7 +188268,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "khora_prime_blueprint": {
       "name": "Khora Prime Blueprint",
@@ -187830,7 +188355,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "guandao_prime_blueprint": {
       "name": "Guandao Prime Blueprint",
@@ -187973,7 +188499,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "tekko_prime_blueprint": {
       "name": "Tekko Prime Blueprint",
@@ -188078,7 +188605,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "lavos_prime_systems_blueprint": {
       "name": "Lavos Prime Systems Blueprint",
@@ -188202,7 +188730,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "alternox_prime_barrel": {
       "name": "Alternox Prime Barrel",
@@ -188288,7 +188817,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "perigale_prime_blueprint": {
       "name": "Perigale Prime Blueprint",
@@ -188374,7 +188904,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "mag_prime_blueprint": {
       "name": "Mag Prime Blueprint",
@@ -188479,7 +189010,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "soma_prime_blueprint": {
       "name": "Soma Prime Blueprint",
@@ -188584,7 +189116,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "soma_prime_barrel": {
       "name": "Soma Prime Barrel",
@@ -188670,7 +189203,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "dakra_prime_handle": {
       "name": "Dakra Prime Handle",
@@ -188794,7 +189328,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "stradavar_prime_barrel": {
       "name": "Stradavar Prime Barrel",
@@ -188918,7 +189453,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "euphona_prime_barrel": {
       "name": "Euphona Prime Barrel",
@@ -189004,7 +189540,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nova_prime_chassis_blueprint": {
       "name": "Nova Prime Chassis Blueprint",
@@ -189109,7 +189646,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "ninkondi_prime_handle": {
       "name": "Ninkondi Prime Handle",
@@ -189252,7 +189790,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "baruuk_prime_chassis_blueprint": {
       "name": "Baruuk Prime Chassis Blueprint",
@@ -189414,7 +189953,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "trumna_prime_stock": {
       "name": "Trumna Prime Stock",
@@ -189538,7 +190078,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nautilus_prime_blueprint": {
       "name": "Nautilus Prime Blueprint",
@@ -189643,7 +190184,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "quassus_prime_blueprint": {
       "name": "Quassus Prime Blueprint",
@@ -189786,7 +190328,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nekros_prime_systems_blueprint": {
       "name": "Nekros Prime Systems Blueprint",
@@ -189910,7 +190453,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "oberon_prime_neuroptics_blueprint": {
       "name": "Oberon Prime Neuroptics Blueprint",
@@ -190015,7 +190559,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "loki_prime_neuroptics_blueprint": {
       "name": "Loki Prime Neuroptics Blueprint",
@@ -190082,7 +190627,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ballistica_prime_receiver": {
       "name": "Ballistica Prime Receiver",
@@ -190225,7 +190771,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "panthera_prime_barrel": {
       "name": "Panthera Prime Barrel",
@@ -190330,7 +190877,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "phantasma_prime_barrel": {
       "name": "Phantasma Prime Barrel",
@@ -190416,7 +190964,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "quassus_prime_blade": {
       "name": "Quassus Prime Blade",
@@ -190502,7 +191051,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "revenant_prime_blueprint": {
       "name": "Revenant Prime Blueprint",
@@ -190626,7 +191176,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "rauta_prime_blueprint": {
       "name": "Rauta Prime Blueprint",
@@ -190655,7 +191206,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "stradavar_prime_blueprint": {
       "name": "Stradavar Prime Blueprint",
@@ -190779,7 +191331,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "strun_prime_blueprint": {
       "name": "Strun Prime Blueprint",
@@ -190884,7 +191437,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "saryn_prime_chassis_blueprint": {
       "name": "Saryn Prime Chassis Blueprint",
@@ -190989,7 +191543,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "styanax_prime_neuroptics_blueprint": {
       "name": "Styanax Prime Neuroptics Blueprint",
@@ -191018,7 +191573,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "citrine_prime_systems_blueprint": {
       "name": "Citrine Prime Systems Blueprint",
@@ -191047,7 +191603,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "silva_and_aegis_prime_guard": {
       "name": "Silva & Aegis Prime Guard",
@@ -191152,7 +191709,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "dual_keres_prime_handle": {
       "name": "Dual Keres Prime Handle",
@@ -191257,7 +191815,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "tiberon_prime_stock": {
       "name": "Tiberon Prime Stock",
@@ -191343,7 +191902,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "tenora_prime_barrel": {
       "name": "Tenora Prime Barrel",
@@ -191467,7 +192027,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "vectis_prime_receiver": {
       "name": "Vectis Prime Receiver",
@@ -191553,7 +192114,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "voruna_prime_systems_blueprint": {
       "name": "Voruna Prime Systems Blueprint",
@@ -191658,7 +192220,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "caliban_prime_blueprint": {
       "name": "Caliban Prime Blueprint",
@@ -191801,7 +192364,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "steflos_prime_stock": {
       "name": "Steflos Prime Stock",
@@ -191849,7 +192413,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "vauban_prime_systems_blueprint": {
       "name": "Vauban Prime Systems Blueprint",
@@ -191935,7 +192500,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "wyrm_prime_systems": {
       "name": "Wyrm Prime Systems",
@@ -192002,7 +192568,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "vauban_prime_neuroptics_blueprint": {
       "name": "Vauban Prime Neuroptics Blueprint",
@@ -192107,7 +192674,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "wisp_prime_chassis_blueprint": {
       "name": "Wisp Prime Chassis Blueprint",
@@ -192212,7 +192780,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "xaku_prime_blueprint": {
       "name": "Xaku Prime Blueprint",
@@ -192279,7 +192848,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "zephyr_prime_systems_blueprint": {
       "name": "Zephyr Prime Systems Blueprint",
@@ -192384,7 +192954,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "okina_prime_handle": {
       "name": "Okina Prime Handle",
@@ -192546,7 +193117,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "akarius_prime_blueprint": {
       "name": "Akarius Prime Blueprint",
@@ -192613,7 +193185,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "afentis_prime_blade": {
       "name": "Afentis Prime Blade",
@@ -192642,7 +193215,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "voruna_prime_neuroptics_blueprint": {
       "name": "Voruna Prime Neuroptics Blueprint",
@@ -192709,7 +193283,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "nidus_prime_systems_blueprint": {
       "name": "Nidus Prime Systems Blueprint",
@@ -192871,7 +193446,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ember_prime_chassis_blueprint": {
       "name": "Ember Prime Chassis Blueprint",
@@ -192976,7 +193552,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "banshee_prime_chassis_blueprint": {
       "name": "Banshee Prime Chassis Blueprint",
@@ -193062,7 +193639,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "boar_prime_blueprint": {
       "name": "Boar Prime Blueprint",
@@ -193167,7 +193745,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "corvas_prime_barrel": {
       "name": "Corvas Prime Barrel",
@@ -193253,7 +193832,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "sarofang_prime_blueprint": {
       "name": "Sarofang Prime Blueprint",
@@ -193320,7 +193900,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "gyre_prime_systems_blueprint": {
       "name": "Gyre Prime Systems Blueprint",
@@ -193425,7 +194006,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "equinox_prime_systems_blueprint": {
       "name": "Equinox Prime Systems Blueprint",
@@ -193530,7 +194112,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "bo_prime_handle": {
       "name": "Bo Prime Handle",
@@ -193597,7 +194180,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "sicarus_prime_barrel": {
       "name": "Sicarus Prime Barrel",
@@ -193683,7 +194267,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "kestrel_prime_grip": {
       "name": "Kestrel Prime Grip",
@@ -193750,7 +194335,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "athodai_prime_blueprint": {
       "name": "Athodai Prime Blueprint",
@@ -193817,7 +194403,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "ankyros_prime_gauntlet": {
       "name": "Ankyros Prime Gauntlet",
@@ -193903,7 +194490,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "panthera_prime_receiver": {
       "name": "Panthera Prime Receiver",
@@ -193970,7 +194558,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "rubico_prime_blueprint": {
       "name": "Rubico Prime Blueprint",
@@ -194075,7 +194664,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "kullervo_prime_systems_blueprint": {
       "name": "Kullervo Prime Systems Blueprint",
@@ -194104,7 +194694,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "corufell_prime_blueprint": {
       "name": "Corufell Prime Blueprint",
@@ -194152,7 +194743,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "tiberon_prime_barrel": {
       "name": "Tiberon Prime Barrel",
@@ -194200,7 +194792,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 65
     },
     "limbo_prime_blueprint": {
       "name": "Limbo Prime Blueprint",
@@ -194324,7 +194917,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "vadarya_prime_blueprint": {
       "name": "Vadarya Prime Blueprint",
@@ -194429,7 +195023,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "rauta_prime_barrel": {
       "name": "Rauta Prime Barrel",
@@ -194458,7 +195053,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vitrica_prime_handle": {
       "name": "Vitrica Prime Handle",
@@ -194506,7 +195102,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "styanax_prime_chassis_blueprint": {
       "name": "Styanax Prime Chassis Blueprint",
@@ -194535,7 +195132,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "kullervo_prime_blueprint": {
       "name": "Kullervo Prime Blueprint",
@@ -194564,7 +195162,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "corufell_prime_receiver": {
       "name": "Corufell Prime Receiver",
@@ -194593,7 +195192,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "citrine_prime_chassis_blueprint": {
       "name": "Citrine Prime Chassis Blueprint",
@@ -194641,7 +195241,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 15
     },
     "vitrica_prime_blade": {
       "name": "Vitrica Prime Blade",
@@ -194670,7 +195271,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "rauta_prime_receiver": {
       "name": "Rauta Prime Receiver",
@@ -194699,7 +195301,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "steflos_prime_blueprint": {
       "name": "Steflos Prime Blueprint",
@@ -194728,7 +195331,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 45
     },
     "zhuge_prime_barrel": {
       "name": "Zhuge Prime Barrel",
@@ -194833,7 +195437,8 @@
           }
         }
       ],
-      "directDrops": []
+      "directDrops": [],
+      "ducats": 100
     },
     "lohk": {
       "name": "Lohk",
